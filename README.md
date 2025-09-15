@@ -15,7 +15,7 @@
 
 | Student Name | School Email | GitHub Username |
 |    :---:     |     :---:     |     :---:       |
-| member1      |               |                 |
+| Doris Tsai   | stsai@sfsu.edu|Shuo-WenTsaiDoris|
 | member2      |               |                 |
 | member3      |               |                 |
 | member4      |               |                 |

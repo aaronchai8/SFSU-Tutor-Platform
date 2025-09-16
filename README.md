@@ -16,7 +16,7 @@
 | Student Name | School Email | GitHub Username |
 |    :---:     |     :---:     |     :---:       |
 | Doris Tsai   | stsai@sfsu.edu|Shuo-WenTsaiDoris|
-| member2      | achai@sfsu.edu | aaronchai8     |
+| Aaron Chai   | achai@sfsu.edu | aaronchai8     |
 | member3      |               |                 |
 | member4      |               |                 |
 | member5      |               |                 |

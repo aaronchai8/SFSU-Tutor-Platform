@@ -17,7 +17,7 @@
 |    :---:     |     :---:     |     :---:       |
 | Doris Tsai   | stsai@sfsu.edu|Shuo-WenTsaiDoris|
 | Aaron Chai   | achai@sfsu.edu | aaronchai8     |
-| member3      |               |                 |
+| Ryan Quach   | rquach2@sfsu.edu|RMQuach        |
 | member4      |               |                 |
 | member5      |               |                 |
 | member6      |               |                 |

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Me: Aaron Chai</title>
+  <title>About Me: Aaron Chai (Vue)</title>
   <link rel="stylesheet" href="Chai_Aaron_About.css">
 </head>
 <body>
@@ -12,14 +12,43 @@
   </header>
 
   <main>
-    <h2>Hello, I'm Aaron Chai</h2>
-    <img src="Chai_Aaron_Image.jpg" alt="Profile Picture">
-    
-    <p>
-      Welcome! I'm currently a student at San Francisco State University 
-      studying Computer Science. My goal in the future is to work in Cybersecurity. 
-      During my free time, I like to go out with friends and take care of my guinea pigs. 
-      <p> 
-        <strong>Email:</strong> achai@sfsu.edu 
+    <div id="app">
+      <about-me></about-me>
+    </div>
+  </main>
 
+  <script type="module">
+    import { createApp, ref } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js';
+
+    const AboutMe = {
+      name: 'AboutMe',
+      template: `
+        <section>
+          <h2>Hello, I'm {{ name }}</h2>
+          <img :src="photo" alt="Profile Picture">
+          <p>
+            Welcome! I'm currently a student at {{ university }} studying {{ major }}. 
+            My goal in the future is to work in {{ goal }}. 
+            During my free time, I like to go out with friends and take care of my guinea pigs.
+          </p>
+          <p><strong>Email:</strong> <a :href="mailto">{{ email }}</a></p>
+        </section>
+      `,
+      setup(){
+        const name = ref('Aaron Chai');
+        const university = ref('San Francisco State University');
+        const major = ref('Computer Science');
+        const goal = ref('Cybersecurity');
+        const email = ref('achai@sfsu.edu');
+        const photo = ref('Chai_Aaron_Image.jpg');
+        const mailto = ref('mailto:achai@sfsu.edu');
+
+        return { name, university, major, goal, email, photo, mailto };
+      }
+    };
+
+    createApp({ components: { AboutMe } }).mount('#app');
+  </script>
+</body>
 </html>
+

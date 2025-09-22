@@ -8,7 +8,7 @@
 # Below is a list of items required. Missing items will causes points to be deducted from multiple milestone submissions.
 
 1. Server URL or IP: 3.129.5.139
-2. SSH username
+2. SSH username: ubuntu
 3. SSH password or key.
     <br> If a ssh key is used please upload the key to the credentials folder.
 4. Database URL or IP and port used.
@@ -18,7 +18,7 @@ Port: 3306
 6. Database username: Team03-dbUser
 7. Database password: Soft648$eng
 8. Database name (basically the name that contains all your tables): Team03 
-9. Instructions on how to use the above information.
+9. Instructions on how to use the above information.: To connect to our server, you use the SSH username ubuntu with the SSH key and the server IP 3.129.5.139. Before using the database, you need to open an SSH tunnel (example: ssh -i ~/.ssh/sshKey -L 3306:127.0.0.1:3306) ubuntu@3.129.5.139 and leave that terminal running. After that, you can log into MySQL either through Workbench by using Standard TCP/IP over SSH or from the command line with mysql -u 'Team03-dbUser' -p -h 127.0.0.1 -P 3306 Team03. The database login is Team03-dbUser and the password is Soft648$eng. 
 
 # Most important things to Remember
 ## These values need to kept update to date throughout the semester. <br>

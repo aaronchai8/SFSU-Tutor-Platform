@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me: Rafael Barajas</title>
+    <link rel="stylesheet" href="Rafael%20Barajas.css">
+</head>
+<body>
+<header>
+    <h1>About Me</h1>
+</header>
+
+<main>
+    <div id="app">
+        <about-me></about-me>
+    </div>
+</main>
+
+<script type="module">
+    import { createApp, ref } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js';
+
+    const AboutMe = {
+        name: 'AboutMe',
+        template: `
+        <section>
+          <h2>Hello, I'm {{ name }}</h2>
+          <img :src="photo" alt="Profile Picture">
+          <p>
+            My name is Rafael Barajas, and I am a student in San Francisco pursuing a future career in the AI industry.
+             I am passionate about technology and driven to build skills that will allow me to contribute to the growing field of artificial intelligence.
+             Beyond academics, I enjoy connecting with my cultural roots through my love of Mexican food, which reminds me of tradition and family.
+             I also find balance by spending time in nature, where I can relax and recharge.
+              Music is another passion of mine—I love playing my guitars and expressing creativity through sound.
+          </p>
+          <p><strong>Email:</strong> <a :href="mailto">{{ email }}</a></p>
+        </section>
+      `,
+        setup(){
+            const name = ref('Rafael Barajas');
+            const university = ref('San Francisco State University');
+            const major = ref('Computer Science');
+            const goal = ref('Ai Developer');
+            const email = ref('rbarajasmendoza@mail.sfsu.edu');
+            const photo = ref('Rafael Barajas.jpg);
+            const mailto = ref('mailto:rbarajasmendoza@mail.sfsu.edu');
+
+            return { name, university, major, goal, email, photo, mailto };
+        }
+    };
+
+    createApp({ components: { AboutMe } }).mount('#app');
+</script>
+</body>
+</html>

@@ -10,7 +10,6 @@
 <header>
     <h1>About Me</h1>
 </header>
-
 <main>
     <div id="app">
         <about-me></about-me>
@@ -24,7 +23,7 @@
         name: 'AboutMe',
         template: `
         <section>
-          <h2>Hello, I'm {{ name }}</h2>
+          <h2>Hello, I'm {{ Rafael }}</h2>
           <img :src="photo" alt="Profile Picture">
           <p>
             My name is Rafael Barajas, and I am a student in San Francisco pursuing a future career in the AI industry.
@@ -48,7 +47,6 @@
             return { name, university, major, goal, email, photo, mailto };
         }
     };
-
     createApp({ components: { AboutMe } }).mount('#app');
 </script>
 </body>

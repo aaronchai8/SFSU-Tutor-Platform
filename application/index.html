@@ -90,7 +90,7 @@
                     <div class="header-content">
                         <div class="profile-image">
                             <div class="image-wrapper">
-                                <img src="About me/IanWeng.JPG" alt="Ian Weng">
+                                <img src="Ian_About/IanWeng.JPG" alt="Ian Weng">
                                 <div class="image-overlay">
                                     <i class="fas fa-camera"></i>
                                 </div>
@@ -331,7 +331,7 @@
                 <div id="aaron-app">
                     <section>
                         <h2>Hello, I'm Aaron Chai</h2>
-                        <img src="About Me Aaron Chai/Chai_Aaron_Image.jpg" alt="Profile Picture">
+                        <img src="Aaron_About/Chai_Aaron_Image.jpg" alt="Profile Picture">
                         <p>
                             Welcome! I'm currently a student at San Francisco State University studying Computer Science. 
                             My goal in the future is to work in Cybersecurity. 
@@ -366,7 +366,7 @@
             </header>
             <main>
                 <div class="hero">
-                    <img src="Marco_about/fuecoco.jpg" alt="Marco Lee">
+                    <img src="Marco_About/fuecoco.jpg" alt="Marco Lee">
                     <h1>Marco Lee</h1>
                     <p>Based in San Francisco.</p>
                 </div>
@@ -388,18 +388,55 @@
             </main>
         </div>
 
-        <div v-if="currentView === 'Tej'" class="tej-page">
+        <!-- <div v-if="currentView === 'Tej'" class="tej-page">
             <main>
-                <div class="container">
-                    <img src="Ryan_About/Ryan_about_photo.jpeg" alt="Profile Picture">
-                    <h1>Hello, I'm Ryan Quach</h1>
-                    <p>Hi, I'm Ryan — welcome to my page!</p>
-                    <p><strong>Status:</strong> Student at San Francisco State University</p>
-                    <p><strong>Major:</strong> Computer Science</p>
-                    <p><strong>Email:</strong> rquach2@sfsu.edu</p>
+                <header>
+                    <h1>About Me</h1>
+                </header>
+
+                <div>
+                    <div id="app">
+                    <about-me></about-me>
+                    </div>
                 </div>
+
+                <script>
+                    import { createApp, ref } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js';
+
+                    const AboutMe = {
+                    name: 'AboutMe',
+                    template: `
+                        <section>
+                        <h2>Hello, I'm {{ name }}</h2>
+                        <img :src="photo" alt="Profile Picture">
+                        <p>
+                            Hi, my name is Gurtej Sangha. I’m passionate about sports and love spending my 
+                            time playing soccer and volleyball. When I’m not on the field, you’ll often find 
+                            me enjoying anime, which inspires both my creativity and imagination. I also have 
+                            a strong interest in music—I enjoy playing the guitar and singing as a way to 
+                            express myself. Originally from India, I bring with me a mix of culture, energy, 
+                            and enthusiasm that shapes who I am today.
+                        </p>
+                        <p><strong>Email:</strong> <a :href="mailto">{{ email }}</a></p>
+                        </section>
+                    `,
+                    setup(){
+                        const name = ref('Gurtej Sangha');
+                        const university = ref('San Francisco State University');
+                        const major = ref('Computer Science');
+                        const goal = ref('FullStack Developer');
+                        const email = ref('gsangha@sfsu.edu');
+                        const photo = ref('CGurtej_Sangha_Image.jpg');
+                        const mailto = ref('mailto:gsangha@sfsu.edu');
+
+                        return { name, university, major, goal, email, photo, mailto };
+                    }
+                    };
+
+                    createApp({ components: { AboutMe } }).mount('#app');
+                </script>
             </main>
-        </div>
+        </div> -->
     </div>
 
     <script src="app.js"></script>

@@ -11,14 +11,14 @@ createApp({
                     name: 'Ian Weng',
                     role: 'Frontend Developer',
                     description: 'Passionate about creating beautiful and functional user interfaces with modern web technologies.',
-                    image: 'About me/IanWeng.JPG'
+                    image: 'Ian_About/IanWeng.JPG'
                 },
                 {
                     id: 'aaron',
                     name: 'Aaron Chai',
                     role: 'Cybersecurity Enthusiast',
                     description: 'Computer Science student with a focus on cybersecurity and a love for guinea pigs.',
-                    image: 'About Me Aaron Chai/Chai_Aaron_Image.jpg'
+                    image: 'Aaron_About/Chai_Aaron_Image.jpg'
                 },
                 {
                     id: 'doris',
@@ -40,6 +40,20 @@ createApp({
                     role: 'CS Student',
                     description: 'Computer Science student at SFSU, always eager to learn and grow in the field.',
                     image: 'Ryan_About/Ryan_about_photo.jpeg'
+                },
+                {
+                    id: 'tej',
+                    name: 'Tej Sangha',
+                    role: 'CS Student',
+                    description: 'Computer Science student at SFSU, always eager to learn and grow in the field.',
+                    image: 'Gurtej_Sangha_About/Gurtej_Sangha_Image.jpg'
+                },
+                {
+                    id: 'rafael',
+                    name: 'Rafael Barajas',
+                    role: 'CS Student',
+                    description: 'Computer Science student at SFSU, always eager to learn and grow in the field.',
+                    image: 'Rafael_About/Rafael_Barajas.jpg'
                 }
             ]
         };

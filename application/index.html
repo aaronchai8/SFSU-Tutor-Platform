@@ -388,55 +388,50 @@
             </main>
         </div>
 
-        <!-- <div v-if="currentView === 'Tej'" class="tej-page">
+        <div v-if="currentView === 'tej'" class="tej-page">
             <main>
-                <header>
-                    <h1>About Me</h1>
-                </header>
-
-                <div>
-                    <div id="app">
-                    <about-me></about-me>
-                    </div>
-                </div>
-
-                <script>
-                    import { createApp, ref } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js';
-
-                    const AboutMe = {
-                    name: 'AboutMe',
-                    template: `
-                        <section>
-                        <h2>Hello, I'm {{ name }}</h2>
-                        <img :src="photo" alt="Profile Picture">
-                        <p>
-                            Hi, my name is Gurtej Sangha. I’m passionate about sports and love spending my 
-                            time playing soccer and volleyball. When I’m not on the field, you’ll often find 
-                            me enjoying anime, which inspires both my creativity and imagination. I also have 
-                            a strong interest in music—I enjoy playing the guitar and singing as a way to 
-                            express myself. Originally from India, I bring with me a mix of culture, energy, 
-                            and enthusiasm that shapes who I am today.
-                        </p>
-                        <p><strong>Email:</strong> <a :href="mailto">{{ email }}</a></p>
-                        </section>
-                    `,
-                    setup(){
-                        const name = ref('Gurtej Sangha');
-                        const university = ref('San Francisco State University');
-                        const major = ref('Computer Science');
-                        const goal = ref('FullStack Developer');
-                        const email = ref('gsangha@sfsu.edu');
-                        const photo = ref('CGurtej_Sangha_Image.jpg');
-                        const mailto = ref('mailto:gsangha@sfsu.edu');
-
-                        return { name, university, major, goal, email, photo, mailto };
-                    }
-                    };
-
-                    createApp({ components: { AboutMe } }).mount('#app');
-                </script>
+                <section>
+                    <h1>Hello, I'm Gurtej Sangha</h1>
+                    <img src="Gurtej_Sangha_About/Gurtej_Sangha_Image.jpg" alt="Gurtej Sangha">
+                    <p>
+                        I’m passionate about sports and love soccer and volleyball. I also enjoy anime and music.
+                    </p>
+                    <p><strong>Email:</strong> <a href="mailto:gsangha@sfsu.edu">gsangha@sfsu.edu</a></p>
+                </section>
             </main>
-        </div> -->
+        </div>
+
+        <div v-if="currentView === 'tej'" class="tej-page">
+            <main>
+                <section>
+                    <h1>Hello, I'm Gurtej Sangha</h1>
+                    <img src="Gurtej_Sangha_About/Gurtej_Sangha_Image.jpg" alt="Gurtej Sangha">
+                    <p>
+                         Hi, my name is Gurtej Sangha. I’m passionate about sports and love spending my 
+                        time playing soccer and volleyball. When I’m not on the field, you’ll often find 
+                        me enjoying anime, which inspires both my creativity and imagination. I also have 
+                        a strong interest in music—I enjoy playing the guitar and singing as a way to 
+                        express myself. Originally from India, I bring with me a mix of culture, energy, 
+                        and enthusiasm that shapes who I am today.
+                </section>
+            </main>
+        </div>
+
+        <div v-if="currentView === 'rafael'" class="rafael-page">
+            <main>
+                <section>
+                    <h1>Hello, I'm Rafael</h1>
+                    <img src="Rafael_About/Rafael_Barajas.jpg" alt="Raf Profile">
+                    <p>
+                        My name is Rafael , and I am a student in San Francisco pursuing a future career in the AI industry.
+                        I am passionate about technology and driven to build skills that will allow me to contribute to the growing field of artificial intelligence.
+                        Beyond academics, I enjoy connecting with my cultural roots through my love of Mexican food, which reminds me of tradition and family.
+                        I also find balance by spending time in nature, where I can relax and recharge.
+                        Music is another passion of mine—I love playing my guitars and expressing creativity through sound.
+                    </p>
+                </section>
+            </main>
+        </div>
     </div>
 
     <script src="app.js"></script>

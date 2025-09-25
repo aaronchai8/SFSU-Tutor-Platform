@@ -5,6 +5,21 @@ createApp({
         return {
             currentView: 'home',
             searchQuery: '',
+            isLoggedIn: false,
+            showLoginModal: false,
+            showRegisterModal: false,
+            user: null,
+            loginForm: {
+                email: '',
+                password: ''
+            },
+            registerForm: {
+                email: '',
+                password: '',
+                confirmPassword: '',
+                name: ''
+            },
+            authError: '',
             teamMembers: [
                 {
                     id: 'ian',
@@ -79,6 +94,135 @@ createApp({
         goHome() {
             this.currentView = 'home';
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
+        
+        showLogin() {
+            this.showLoginModal = true;
+            this.showRegisterModal = false;
+            this.authError = '';
+            this.resetForms();
+        },
+        
+        showRegister() {
+            this.showRegisterModal = true;
+            this.showLoginModal = false;
+            this.authError = '';
+            this.resetForms();
+        },
+        
+        closeModals() {
+            this.showLoginModal = false;
+            this.showRegisterModal = false;
+            this.authError = '';
+            this.resetForms();
+        },
+        
+        resetForms() {
+            this.loginForm = { email: '', password: '' };
+            this.registerForm = { email: '', password: '', confirmPassword: '', name: '' };
+        },
+        
+        validateSfsuEmail(email) {
+            return email.toLowerCase().endsWith('@sfsu.edu');
+        },
+        
+        async register() {
+            this.authError = '';
+            
+            if (!this.registerForm.name || !this.registerForm.email || 
+                !this.registerForm.password || !this.registerForm.confirmPassword) {
+                this.authError = 'Please fill in all fields';
+                return;
+            }
+            
+            if (!this.validateSfsuEmail(this.registerForm.email)) {
+                this.authError = 'Only @sfsu.edu email addresses are allowed for registration';
+                return;
+            }
+            
+            if (this.registerForm.password.length < 6) {
+                this.authError = 'Password must be at least 6 characters long';
+                return;
+            }
+            
+            if (this.registerForm.password !== this.registerForm.confirmPassword) {
+                this.authError = 'Password confirmation does not match';
+                return;
+            }
+            
+            try {
+                // Register user using API
+                const response = await apiService.register({
+                    name: this.registerForm.name,
+                    email: this.registerForm.email,
+                    password: this.registerForm.password
+                });
+                
+                // Auto-login after successful registration
+                this.user = response.user;
+                this.isLoggedIn = true;
+                localStorage.setItem('currentUser', JSON.stringify(this.user));
+                
+                this.closeModals();
+                this.resetForms();
+                alert(`Registration successful! Welcome, ${response.user.name}!`);
+                
+            } catch (error) {
+                console.error('Registration error:', error);
+                this.authError = error.message || 'Registration failed';
+            }
+        },
+        
+        async login() {
+            this.authError = '';
+            
+            if (!this.loginForm.email || !this.loginForm.password) {
+                this.authError = 'Please enter your email and password';
+                return;
+            }
+            
+            if (!this.validateSfsuEmail(this.loginForm.email)) {
+                this.authError = 'Only @sfsu.edu email addresses are allowed for login';
+                return;
+            }
+            
+            try {
+                // Login user using API
+                const response = await apiService.login({
+                    email: this.loginForm.email,
+                    password: this.loginForm.password
+                });
+                
+                // Login successful
+                this.user = response.user;
+                this.isLoggedIn = true;
+                localStorage.setItem('currentUser', JSON.stringify(this.user));
+                
+                this.closeModals();
+                this.resetForms();
+                alert(`Welcome back, ${response.user.name}!`);
+                
+            } catch (error) {
+                console.error('Login error:', error);
+                this.authError = error.message || 'Login failed';
+            }
+        },
+        
+        logout() {
+            // Logout using API service
+            apiService.logout();
+            
+            this.isLoggedIn = false;
+            this.user = null;
+            alert('Successfully logged out');
+        }
+    },
+    
+    mounted() {
+        const savedUser = localStorage.getItem('currentUser');
+        if (savedUser) {
+            this.user = JSON.parse(savedUser);
+            this.isLoggedIn = true;
         }
     }
 }).mount('#app');

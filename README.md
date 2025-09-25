@@ -21,5 +21,6 @@
 | Marco Lee    |mlee79@sfsu.edu|     MarcoLe3    |
 | Rafael Barajas|rbarajasmendoza@mail.sfsu.edu |rbarajas1210123|
 | Ian Weng      |  lweng@sfsu.edu           |  IannnWENG                |
+|Gurtej Sangha   |  gsangha@sfsu.edu| Gurtej13|
 
 ## NO code needs to be stored in the root of your repository. You may rename the application folder if you like to your team's application name. But all source code related to your team's application should be stored inside the application folder.

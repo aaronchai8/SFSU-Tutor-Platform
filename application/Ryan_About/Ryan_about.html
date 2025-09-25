@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Me: Ryan Quach</title>
+  <link rel="stylesheet" href="Ryan_about.css">
+
+  <!-- Vue -->
+  <script type="module">
+    import { createApp, ref } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js';
+
+    const AboutMe = {
+      name: 'AboutMe',
+      template: `
+        <section>
+          <img :src="photo" alt="Profile Picture" width="200">
+          <h1>Hello, I'm {{ name }}</h1>
+          <p>{{ description }}</p>
+          <p><strong>Status:</strong> {{ status }}</p>
+          <p><strong>Major:</strong> {{ major }}</p>
+          <p><strong>Email:</strong> {{ email }}</p>
+        </section>
+      `,
+      setup() {
+        const name = ref("Ryan Quach");
+        const description = ref("Hi, I'm Ryan — welcome to my page!");
+        const status = ref("Student at San Francisco State University");
+        const major = ref("Computer Science");
+        const email = ref("rquach2@sfsu.edu");
+        const photo = ref("Ryan_about_photo.jpeg");
+
+        const goHome = () => {
+          window.location.href = "../index.html";
+        };
+
+        return { name, description, status, major, email, photo, goHome };
+      }
+    };
+
+    createApp({ components: { AboutMe } }).mount("#app");
+  </script>
+</head>
+<body>
+  <main>
+    <div id="app">
+      <about-me></about-me>
+    </div>
+  </main>
+</body>
+</html>

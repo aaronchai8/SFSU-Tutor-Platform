@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Me: Gurtej Sangha</title>
+  <link rel="stylesheet" href="Gurtej_Sangha_About.css">
+</head>
+<body>
+  <header>
+    <h1>About Me</h1>
+  </header>
+
+  <main>
+    <div id="app">
+      <about-me></about-me>
+    </div>
+  </main>
+
+  <script type="module">
+    import { createApp, ref } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js';
+
+    const AboutMe = {
+      name: 'AboutMe',
+      template: `
+        <section>
+          <h2>Hello, I'm {{ name }}</h2>
+          <img :src="photo" alt="Profile Picture">
+          <p>
+            Hi, my name is Gurtej Sangha. I’m passionate about sports and love spending my 
+            time playing soccer and volleyball. When I’m not on the field, you’ll often find 
+            me enjoying anime, which inspires both my creativity and imagination. I also have 
+            a strong interest in music—I enjoy playing the guitar and singing as a way to 
+            express myself. Originally from India, I bring with me a mix of culture, energy, 
+            and enthusiasm that shapes who I am today.
+          </p>
+          <p><strong>Email:</strong> <a :href="mailto">{{ email }}</a></p>
+        </section>
+      `,
+      setup(){
+        const name = ref('Gurtej Sangha');
+        const university = ref('San Francisco State University');
+        const major = ref('Computer Science');
+        const goal = ref('FullStack Developer');
+        const email = ref('gsangha@sfsu.edu');
+        const photo = ref('Gurtej_Sangha_Image.jpg');
+        const mailto = ref('mailto:gsangha@sfsu.edu');
+
+        return { name, university, major, goal, email, photo, mailto };
+      }
+    };
+
+    createApp({ components: { AboutMe } }).mount('#app');
+  </script>
+</body>
+</html>

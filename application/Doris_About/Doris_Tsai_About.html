@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Me: Doris</title>
+  <link rel="stylesheet" href="Doris_About.css">
+
+  <!-- Load Vue -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+  <main>
+    <div id="app">
+      <section>
+        <h1>Hello, I'm {{ name }}</h1>
+        <img :src="photo" alt="Profile Picture" width="200">
+        <p>{{ description }}</p>
+        <p><strong>Status:</strong> {{ status }}</p>
+        <p><strong>Major:</strong> {{ major }}</p>
+        <p><strong>Email:</strong> <a :href="'mailto:' + email">{{ email }}</a></p>
+        <button @click="goHome">Go Back Home</button>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const app = Vue.createApp({
+      data() {
+        return {
+          name: "Doris",
+          description: "Hello! This is my About Me page, and this is my dog Gordon!",
+          status: "Senior student at San Francisco State University",
+          major: "Computer Science",
+          email: "stsai@sfsu.edu",
+          photo: "gordon.jpg"  
+        };
+      },
+      methods: {
+        goHome() {
+          window.location.href = "index.html"; 
+        }
+      }
+    });
+
+    app.mount("#app");
+  </script>
+</body>
+</html>

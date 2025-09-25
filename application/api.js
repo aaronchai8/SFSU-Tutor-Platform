@@ -1,4 +1,3 @@
-// API Service Class for handling Node.js backend communication
 class ApiService {
     constructor() {
         this.baseURL = 'http://localhost:8001/api';
@@ -79,27 +78,22 @@ class ApiService {
         return response;
     }
 
-    // Get all users
     async getUsers() {
         return await this.request('/users');
     }
 
-    // Get user profile
     async getProfile() {
         return await this.request('/profile');
     }
 
-    // Health check
     async healthCheck() {
         return await this.request('/health');
     }
 
-    // User logout
     logout() {
         this.setToken(null);
         localStorage.removeItem('currentUser');
     }
 }
 
-// Create global API service instance
 window.apiService = new ApiService();

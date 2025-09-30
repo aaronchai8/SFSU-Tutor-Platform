@@ -1038,35 +1038,7 @@ body {
 }
 
 /* Marco's Page Styles */
-.marco-page {
-    font-family: 'Inter';
-    background: white;
-    min-height: 100vh;
-    padding-top: 80px;
-}
 
-.marco-page .hero {
-    text-align: center;
-    padding-top: 100px;
-}
-
-.marco-page .hero h1 {
-    font-size: 60px;
-    font-weight: 700;
-    color: #333;
-}
-
-.marco-page .hero p {
-    font-size: 30px;
-    color: #666;
-}
-
-.marco-page .hero img {
-    width: 200px;
-    height: 200px;
-    border-radius: 10px;
-    margin-bottom: 2rem;
-}
 
 /* Ryan's Page Styles */
 .ryan-page {

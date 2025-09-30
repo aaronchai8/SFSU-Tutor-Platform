@@ -1,56 +1,217 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-TW">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Me: Gurtej Sangha</title>
-  <link rel="stylesheet" href="Gurtej_Sangha_About.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me</title>
+    <link rel="stylesheet" href="../Ian_About/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <header>
-    <h1>About Me</h1>
-  </header>
-
-  <main>
-    <div id="app">
-      <about-me></about-me>
+    <!-- Background animation elements -->
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
     </div>
-  </main>
 
-  <script type="module">
-    import { createApp, ref } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js';
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="profile-image">
+                    <div class="image-wrapper">
+                        <img src="Gurtej_Sangha_Image.jpg" alt="">
+                        <div class="image-overlay">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-text">
+                    <h1 class="name">
+                        <span class="name-text">Gurtej Sangha</span>
+                        <span class="name-underline"></span>
+                    </h1>
+                    <p class="title">
+                        <i class="fas fa-code"></i>
+                        SFSU CS STUDENT
+                    </p>
+                    <div class="social-links">
+                        <a href="mailto:gsangha@sfsu.edu" class="social-link"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </header>
 
-    const AboutMe = {
-      name: 'AboutMe',
-      template: `
-        <section>
-          <h2>Hello, I'm {{ name }}</h2>
-          <img :src="photo" alt="Profile Picture">
-          <p>
-            Hi, my name is Gurtej Sangha. I’m passionate about sports and love spending my 
-            time playing soccer and volleyball. When I’m not on the field, you’ll often find 
-            me enjoying anime, which inspires both my creativity and imagination. I also have 
-            a strong interest in music—I enjoy playing the guitar and singing as a way to 
-            express myself. Originally from India, I bring with me a mix of culture, energy, 
-            and enthusiasm that shapes who I am today.
-          </p>
-          <p><strong>Email:</strong> <a :href="mailto">{{ email }}</a></p>
-        </section>
-      `,
-      setup(){
-        const name = ref('Gurtej Sangha');
-        const university = ref('San Francisco State University');
-        const major = ref('Computer Science');
-        const goal = ref('FullStack Developer');
-        const email = ref('gsangha@sfsu.edu');
-        const photo = ref('Gurtej_Sangha_Image.jpg');
-        const mailto = ref('mailto:gsangha@sfsu.edu');
+        <main class="main-content">
+            <section class="about-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-user"></i>About me</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="about-content">
+                    <div class="intro-card">
+                        <p class="intro">
+                            Hi, my name is Gurtej Sangha. I'm passionate about sports and love spending my 
+                            time playing soccer and volleyball. When I'm not on the field, you'll often find 
+                            me enjoying anime, which inspires both my creativity and imagination. I also have 
+                            a strong interest in music—I enjoy playing the guitar and singing as a way to 
+                            express myself. Originally from India, I bring with me a mix of culture, energy, 
+                            and enthusiasm that shapes who I am today.
+                        </p>
+                    </div>
+                </div>
+            </section>
 
-        return { name, university, major, goal, email, photo, mailto };
-      }
-    };
+            <section class="skills-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-cogs"></i>Skills</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="skills-container">
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <div class="skill-icon">
+                                    <i class="fab fa-html5"></i>
+                                </div>
+                                <h3>Frontend Development</h3>
+                            </div>
+                            <div class="skill-bars">
+                                <div class="skill-bar">
+                                    <span class="skill-name">HTML & CSS</span>
+                                    <div class="progress">
+                                        <div class="progress-bar" data-width="90%"></div>
+                                    </div>
+                                </div>
+                                <div class="skill-bar">
+                                    <span class="skill-name">JavaScript</span>
+                                    <div class="progress">
+                                        <div class="progress-bar" data-width="85%"></div>
+                                    </div>
+                                </div>
+                                <div class="skill-bar">
+                                    <span class="skill-name">React.js</span>
+                                    <div class="progress">
+                                        <div class="progress-bar" data-width="80%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <div class="skill-icon">
+                                    <i class="fas fa-server"></i>
+                                </div>
+                                <h3>Backend Development</h3>
+                            </div>
+                            <div class="skill-tags">
+                                <span class="skill-tag">Node.js</span>
+                                <span class="skill-tag">Python</span>
+                                <span class="skill-tag">Java</span>
+                                <span class="skill-tag">MySQL</span>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <div class="skill-icon">
+                                    <i class="fas fa-music"></i>
+                                </div>
+                                <h3>Hobbies & Interests</h3>
+                            </div>
+                            <div class="skill-tags">
+                                <span class="skill-tag">Soccer</span>
+                                <span class="skill-tag">Volleyball</span>
+                                <span class="skill-tag">Guitar</span>
+                                <span class="skill-tag">Anime</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-    createApp({ components: { AboutMe } }).mount('#app');
-  </script>
+            <section class="experience-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-briefcase"></i>Experience</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-marker">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <h3>Computer Science Student</h3>
+                                <span class="timeline-date">2021/9/ - now</span>
+                            </div>
+                            <p class="description">
+                                Currently pursuing a Bachelor's degree in Computer Science at San Francisco State University. 
+                                Working towards becoming a FullStack Developer with focus on both frontend and backend technologies.
+                            </p>
+                            <div class="achievement-tags">
+                                <span class="achievement-tag">Programming</span>
+                                <span class="achievement-tag">FullStack Development</span>
+                                <span class="achievement-tag">Team Projects</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="education-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-graduation-cap"></i>Education</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="education-card">
+                    <div class="education-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div class="education-content">
+                        <h3>Computer Science</h3>
+                        <p class="school">
+                            <i class="fas fa-map-marker-alt"></i>
+                            San Francisco State University
+                        </p>
+                        <p class="education-date">
+                            <i class="fas fa-calendar-alt"></i>
+                            2021/9/ - 2025/5/
+                        </p>
+                        <p class="description">
+                            Major in Computer Science, specializing in full-stack development and software engineering.
+                            Participated in multiple team projects and gained hands-on experience with various programming languages.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="contact-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-envelope"></i>Contact</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <a href="mailto:gsangha@sfsu.edu">gsangha@sfsu.edu</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2025 Gurtej Sangha. All rights reserved.</p>
+        </footer>
+    </div>
 </body>
 </html>

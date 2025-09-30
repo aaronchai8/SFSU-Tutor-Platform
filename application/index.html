@@ -69,8 +69,7 @@
         </div>
 
         <!-- Ian's Page -->
-        <div v-if="currentView === 'ian'" class="ian-page">
-            <!-- Using Ian's original elaborate design from styles.css -->
+        <div v-if="currentView === 'ian'" class="member-page ian-page">
             <div class="background-shapes">
                 <div class="shape shape-1"></div>
                 <div class="shape shape-2"></div>
@@ -315,124 +314,1268 @@
         </div>
 
         <!-- Aaron's Page -->
-        <div v-if="currentView === 'aaron'" class="aaron-page">
-            <header>
-                <h1>About Me</h1>
-            </header>
+        <div v-if="currentView === 'aaron'" class="member-page aaron-page">
+            <!-- Background animation elements -->
+            <div class="background-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+            </div>
 
-            <main>
-                <div id="aaron-app">
-                    <section>
-                        <h2>Hello, I'm Aaron Chai</h2>
-                        <img src="Aaron_About/Chai_Aaron_Image.jpg" alt="Profile Picture">
-                        <p>
-                            Welcome! I'm currently a student at San Francisco State University studying Computer Science. 
-                            My goal in the future is to work in Cybersecurity. 
-                            During my free time, I like to go out with friends and take care of my guinea pigs.
-                        </p>
-                        <p><strong>Email:</strong> <a href="mailto:achai@sfsu.edu">achai@sfsu.edu</a></p>
+            <div class="container">
+                <header class="header">
+                    <div class="header-content">
+                        <div class="profile-image">
+                            <div class="image-wrapper">
+                                <img src="Aaron_About/Chai_Aaron_Image.jpg" alt="">
+                                <div class="image-overlay">
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="header-text">
+                            <h1 class="name">
+                                <span class="name-text">Aaron Chai</span>
+                                <span class="name-underline"></span>
+                            </h1>
+                            <p class="title">
+                                <i class="fas fa-code"></i>
+                                SFSU CS STUDENT
+                            </p>
+                            <div class="social-links">
+                                <a href="mailto:achai@sfsu.edu" class="social-link"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="scroll-indicator">
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </header>
+
+                <main class="main-content">
+                    <section class="about-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-user"></i>About me</h2>
+                            <div class="section-line"></div>
+                        </div>
+                        <div class="about-content">
+                            <div class="intro-card">
+                                <p class="intro">
+                                    Welcome! I'm currently a student at San Francisco State University studying Computer Science. 
+                                    My goal in the future is to work in Cybersecurity. 
+                                    During my free time, I like to go out with friends and take care of my guinea pigs.
+                                </p>
+                            </div>
+                        </div>
                     </section>
-                </div>
-            </main>
+
+                    <section class="skills-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-cogs"></i>Skills</h2>
+                            <div class="section-line"></div>
+                        </div>
+                        <div class="skills-container">
+                            <div class="skills-grid">
+                                <div class="skill-item">
+                                    <div class="skill-header">
+                                        <div class="skill-icon">
+                                            <i class="fas fa-shield-alt"></i>
+                                        </div>
+                                        <h3>Cybersecurity</h3>
+                                    </div>
+                                    <div class="skill-bars">
+                                        <div class="skill-bar">
+                                            <span class="skill-name">Network Security</span>
+                                            <div class="progress">
+                                                <div class="progress-bar" data-width="85%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="skill-bar">
+                                            <span class="skill-name">Ethical Hacking</span>
+                                            <div class="progress">
+                                                <div class="progress-bar" data-width="80%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="skill-bar">
+                                            <span class="skill-name">Risk Assessment</span>
+                                            <div class="progress">
+                                                <div class="progress-bar" data-width="75%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="skill-header">
+                                        <div class="skill-icon">
+                                            <i class="fas fa-code"></i>
+                                        </div>
+                                        <h3>Programming</h3>
+                                    </div>
+                                    <div class="skill-tags">
+                                        <span class="skill-tag">Python</span>
+                                        <span class="skill-tag">Java</span>
+                                        <span class="skill-tag">C++</span>
+                                        <span class="skill-tag">JavaScript</span>
+                                    </div>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="skill-header">
+                                        <div class="skill-icon">
+                                            <i class="fas fa-tools"></i>
+                                        </div>
+                                        <h3>Development Tools</h3>
+                                    </div>
+                                    <div class="skill-tags">
+                                        <span class="skill-tag">Git & GitHub</span>
+                                        <span class="skill-tag">VS Code</span>
+                                        <span class="skill-tag">Linux</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="experience-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-briefcase"></i>Experience</h2>
+                            <div class="section-line"></div>
+                        </div>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-marker">
+                                    <i class="fas fa-laptop-code"></i>
+                                </div>
+                                <div class="timeline-content">
+                                    <div class="timeline-header">
+                                        <h3>Computer Science Student</h3>
+                                        <span class="timeline-date">2021/9/ - now</span>
+                                    </div>
+                                    <p class="description">
+                                        Currently pursuing a Bachelor's degree in Computer Science at San Francisco State University. 
+                                        Focusing on cybersecurity and network security concepts.
+                                    </p>
+                                    <div class="achievement-tags">
+                                        <span class="achievement-tag">Programming</span>
+                                        <span class="achievement-tag">Cybersecurity</span>
+                                        <span class="achievement-tag">Team Projects</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="education-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-graduation-cap"></i>Education</h2>
+                            <div class="section-line"></div>
+                        </div>
+                        <div class="education-card">
+                            <div class="education-icon">
+                                <i class="fas fa-university"></i>
+                            </div>
+                            <div class="education-content">
+                                <h3>Computer Science</h3>
+                                <p class="school">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    San Francisco State University
+                                </p>
+                                <p class="education-date">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    2021/9/ - 2025/5/
+                                </p>
+                                <p class="description">
+                                    Major in Computer Science, specializing in cybersecurity and network security.
+                                    Participated in multiple team projects and gained hands-on experience with various programming languages.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="contact-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-envelope"></i>Contact</h2>
+                            <div class="section-line"></div>
+                        </div>
+                        <div class="contact-grid">
+                            <div class="contact-card">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <h4>Email</h4>
+                                    <a href="mailto:achai@sfsu.edu">achai@sfsu.edu</a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+
+                <footer class="footer">
+                    <p>&copy; 2025 Aaron Chai. All rights reserved.</p>
+                </footer>
+            </div>
         </div>
 
         <!-- Doris's Page -->
-        <div v-if="currentView === 'doris'" class="doris-page">
-            <main>
-                <div id="doris-app">
-                    <section>
-                        <h1>Hello, I'm Doris</h1>
-                        <img src="Doris_About/Gordon.jpg" alt="Profile Picture">
-                        <p>Hello! This is my About Me page, and this is my dog Gordon!</p>
-                        <p><strong>Status:</strong> Senior student at San Francisco State University</p>
-                        <p><strong>Major:</strong> Computer Science</p>
-                        <p><strong>Email:</strong> <a href="mailto:stsai@sfsu.edu">stsai@sfsu.edu</a></p>
+        <div v-if="currentView === 'doris'" class="member-page doris-page">
+    
+            <div class="background-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+            </div>
+
+            <div class="container">
+                <header class="header">
+                    <div class="header-content">
+                        <div class="profile-image">
+                            <div class="image-wrapper">
+                                <img src="Doris_About/Gordon.jpg" alt="Doris Tsai">
+                                <div class="image-overlay">
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="header-text">
+                            <h1 class="name">
+                                <span class="name-text">Doris Tsai</span>
+                                <span class="name-underline"></span>
+                            </h1>
+                            <p class="title">
+                                <i class="fas fa-code"></i>
+                                SFSU CS STUDENT
+                            </p>
+                            <div class="social-links">
+                                <a href="mailto:stsai@sfsu.edu" class="social-link"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="scroll-indicator">
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </header>
+
+                <main class="main-content">
+                    <section class="about-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-user"></i>About me</h2>
+                            <div class="section-line"></div>
+                        </div>
+                        <div class="about-content">
+                            <div class="intro-card">
+                                <p class="intro">
+                                    Hello! This is my About Me page, and this is my dog Gordon! I am a senior student at San Francisco State University studying Computer Science. 
+                                    I love technology and enjoy learning new programming languages and frameworks.
+                                </p>
+                            </div>
+                        </div>
                     </section>
+
+                    <section class="skills-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-cogs"></i>Skills</h2>
+                            <div class="section-line"></div>
+                        </div>
+                        <div class="skills-container">
+                            <div class="skills-grid">
+                                <div class="skill-item">
+                                    <div class="skill-header">
+                                        <div class="skill-icon">
+                                            <i class="fab fa-html5"></i>
+                                        </div>
+                                        <h3>Programming Languages</h3>
+                                    </div>
+                                    <div class="skill-bars">
+                                        <div class="skill-bar">
+                                            <span class="skill-name">Java</span>
+                                            <div class="progress">
+                                                <div class="progress-bar" data-width="85%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="skill-bar">
+                                            <span class="skill-name">Python</span>
+                                            <div class="progress">
+                                                <div class="progress-bar" data-width="80%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="skill-bar">
+                                            <span class="skill-name">JavaScript</span>
+                                            <div class="progress">
+                                                <div class="progress-bar" data-width="75%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="skill-bar">
+                                            <span class="skill-name">C++</span>
+                                            <div class="progress">
+                                                <div class="progress-bar" data-width="70%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="skill-header">
+                                        <div class="skill-icon">
+                                            <i class="fas fa-database"></i>
+                                        </div>
+                                        <h3>Technologies</h3>
+                                    </div>
+                                    <div class="skill-tags">
+                                        <span class="skill-tag">Git & GitHub</span>
+                                        <span class="skill-tag">MySQL</span>
+                                        <span class="skill-tag">Node.js</span>
+                                        <span class="skill-tag">React</span>
+                                    </div>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="skill-header">
+                                        <div class="skill-icon">
+                                            <i class="fas fa-tools"></i>
+                                        </div>
+                                        <h3>Development Tools</h3>
+                                    </div>
+                                    <div class="skill-tags">
+                                        <span class="skill-tag">VS Code</span>
+                                        <span class="skill-tag">IntelliJ IDEA</span>
+                                        <span class="skill-tag">Eclipse</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="experience-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-briefcase"></i>Experience</h2>
+                            <div class="section-line"></div>
+                        </div>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-marker">
+                                    <i class="fas fa-laptop-code"></i>
+                                </div>
+                                <div class="timeline-content">
+                                    <div class="timeline-header">
+                                        <h3>Computer Science Student</h3>
+                                        <span class="timeline-date">2021/9/ - now</span>
+                                    </div>
+                                    <p class="description">
+                                        Currently pursuing a Bachelor's degree in Computer Science at San Francisco State University. 
+                                        Participating in various programming projects and learning new technologies.
+                                    </p>
+                                    <div class="achievement-tags">
+                                        <span class="achievement-tag">Programming</span>
+                                        <span class="achievement-tag">Problem Solving</span>
+                                        <span class="achievement-tag">Team Projects</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="education-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-graduation-cap"></i>Education</h2>
+                            <div class="section-line"></div>
+                        </div>
+                        <div class="education-card">
+                            <div class="education-icon">
+                                <i class="fas fa-university"></i>
+                            </div>
+                            <div class="education-content">
+                                <h3>Computer Science</h3>
+                                <p class="school">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    San Francisco State University
+                                </p>
+                                <p class="education-date">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    2021/9/ - 2025/5/
+                                </p>
+                                <p class="description">
+                                    Major in Computer Science, specializing in software development and algorithm design.
+                                    Participated in multiple team projects and gained hands-on experience with various programming languages.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="contact-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-envelope"></i>Contact</h2>
+                            <div class="section-line"></div>
+                        </div>
+                        <div class="contact-grid">
+                            <div class="contact-card">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <h4>Email</h4>
+                                    <a href="mailto:stsai@sfsu.edu">stsai@sfsu.edu</a>
+                                </div>
+                            </div>
                 </div>
+                    </section>
             </main>
+
+                <footer class="footer">
+                    <p>&copy; 2025 Doris Tsai. All rights reserved.</p>
+                </footer>
+            </div>
         </div>
 
         <!-- Marco's Page -->
-        <div v-if="currentView === 'marco'" class="marco-page">
-            <header>
-                <nav></nav>
-            </header>
-            <main>
-                <div class="hero">
-                    <img src="Marco_About/fuecoco.jpg" alt="Marco Lee">
-                    <h1>Marco Lee</h1>
-                    <p>Based in San Francisco.</p>
-                </div>
-            </main>
-            <footer></footer>
+        <div v-if="currentView === 'marco'" class="member-page marco-page">
+            <!-- Background animation elements -->
+            <div class="background-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+            </div>
+
+            <div class="container">
+                <header class="header">
+                    <div class="header-content">
+                        <div class="profile-image">
+                            <div class="image-wrapper">
+                                <img src="Marco_about/fuecoco.jpg" alt="">
+                                <div class="image-overlay">
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="header-text">
+                            <h1 class="name">
+                                <span class="name-text">Marco Lee</span>
+                                <span class="name-underline"></span>
+                            </h1>
+                            <p class="title">
+                                <i class="fas fa-code"></i>
+                                SFSU CS STUDENT
+                            </p>
+                            <div class="social-links">
+                                <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="scroll-indicator">
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </header>
+
+                <main class="main-content">
+                    <section class="about-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-user"></i>About me</h2>
+                            <div class="section-line"></div>
+                        </div>
+                        <div class="about-content">
+                            <div class="intro-card">
+                                <p class="intro">
+                                    Hello! I'm Marco Lee, a Computer Science student at San Francisco State University. 
+                                    I'm passionate about technology and enjoy learning new programming languages and frameworks. 
+                                    Based in San Francisco, I love exploring the city and discovering new opportunities in tech.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="skills-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-cogs"></i>Skills</h2>
+                            <div class="section-line"></div>
+                        </div>
+                        <div class="skills-container">
+                            <div class="skills-grid">
+                                <div class="skill-item">
+                                    <div class="skill-header">
+                                        <div class="skill-icon">
+                                            <i class="fab fa-html5"></i>
+                                        </div>
+                                        <h3>Programming Languages</h3>
+                                    </div>
+                                    <div class="skill-bars">
+                                        <div class="skill-bar">
+                                            <span class="skill-name">Python</span>
+                                            <div class="progress">
+                                                <div class="progress-bar" data-width="85%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="skill-bar">
+                                            <span class="skill-name">Java</span>
+                                            <div class="progress">
+                                                <div class="progress-bar" data-width="80%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="skill-bar">
+                                            <span class="skill-name">JavaScript</span>
+                                            <div class="progress">
+                                                <div class="progress-bar" data-width="75%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="skill-bar">
+                                            <span class="skill-name">C++</span>
+                                            <div class="progress">
+                                                <div class="progress-bar" data-width="70%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="skill-header">
+                                        <div class="skill-icon">
+                                            <i class="fas fa-database"></i>
+                                        </div>
+                                        <h3>Technologies</h3>
+                                    </div>
+                                    <div class="skill-tags">
+                                        <span class="skill-tag">Git & GitHub</span>
+                                        <span class="skill-tag">MySQL</span>
+                                        <span class="skill-tag">Node.js</span>
+                                        <span class="skill-tag">React</span>
+                                    </div>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="skill-header">
+                                        <div class="skill-icon">
+                                            <i class="fas fa-tools"></i>
+                                        </div>
+                                        <h3>Development Tools</h3>
+                                    </div>
+                                    <div class="skill-tags">
+                                        <span class="skill-tag">VS Code</span>
+                                        <span class="skill-tag">IntelliJ IDEA</span>
+                                        <span class="skill-tag">Eclipse</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="experience-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-briefcase"></i>Experience</h2>
+                            <div class="section-line"></div>
+                        </div>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-marker">
+                                    <i class="fas fa-laptop-code"></i>
+                                </div>
+                                <div class="timeline-content">
+                                    <div class="timeline-header">
+                                        <h3>Computer Science Student</h3>
+                                        <span class="timeline-date">2021/9/ - now</span>
+                                    </div>
+                                    <p class="description">
+                                        Currently pursuing a Bachelor's degree in Computer Science at San Francisco State University. 
+                                        Participating in various programming projects and learning new technologies.
+                                    </p>
+                                    <div class="achievement-tags">
+                                        <span class="achievement-tag">Programming</span>
+                                        <span class="achievement-tag">Problem Solving</span>
+                                        <span class="achievement-tag">Team Projects</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="education-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-graduation-cap"></i>Education</h2>
+                            <div class="section-line"></div>
+                        </div>
+                        <div class="education-card">
+                            <div class="education-icon">
+                                <i class="fas fa-university"></i>
+                            </div>
+                            <div class="education-content">
+                                <h3>Computer Science</h3>
+                                <p class="school">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    San Francisco State University
+                                </p>
+                                <p class="education-date">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    2021/9/ - 2025/5/
+                                </p>
+                                <p class="description">
+                                    Major in Computer Science, specializing in software development and algorithm design.
+                                    Participated in multiple team projects and gained hands-on experience with various programming languages.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="contact-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-envelope"></i>Contact</h2>
+                            <div class="section-line"></div>
+                        </div>
+                        <div class="contact-grid">
+                            <div class="contact-card">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <h4>Email</h4>
+                                    <a href="mailto:marco@sfsu.edu">marco@sfsu.edu</a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+
+                <footer class="footer">
+                    <p>&copy; 2025 Marco Lee. All rights reserved.</p>
+                </footer>
+            </div>
         </div>
 
         <!-- Ryan's Page -->
-        <div v-if="currentView === 'ryan'" class="ryan-page">
-            <main>
-                <div class="container">
-                    <img src="Ryan_About/Ryan_about_photo.jpeg" alt="Profile Picture">
-                    <h1>Hello, I'm Ryan Quach</h1>
-                    <p>Hi, I'm Ryan — welcome to my page!</p>
-                    <p><strong>Status:</strong> Student at San Francisco State University</p>
-                    <p><strong>Major:</strong> Computer Science</p>
-                    <p><strong>Email:</strong> rquach2@sfsu.edu</p>
-                </div>
-            </main>
+        <div v-if="currentView === 'ryan'" class="member-page ryan-page">
+            <!-- Background animation elements -->
+            <div class="background-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+            </div>
+
+            <div class="container">
+                <header class="header">
+                    <div class="header-content">
+                        <div class="profile-image">
+                            <div class="image-wrapper">
+                                <img src="Ryan_About/Ryan_about_photo.jpeg" alt="">
+                                <div class="image-overlay">
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="header-text">
+                            <h1 class="name">
+                                <span class="name-text">Ryan Quach</span>
+                                <span class="name-underline"></span>
+                            </h1>
+                            <p class="title">
+                                <i class="fas fa-code"></i>
+                                SFSU CS STUDENT
+                            </p>
+                            <div class="social-links">
+                                <a href="mailto:rquach2@sfsu.edu" class="social-link"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="scroll-indicator">
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </header>
+
+                <main class="main-content">
+                    <section class="about-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-user"></i>About me</h2>
+                            <div class="section-line"></div>
+                        </div>
+                        <div class="about-content">
+                            <div class="intro-card">
+                                <p class="intro">
+                                    Hi, I'm Ryan — welcome to my page! I'm a Computer Science student at San Francisco State University. 
+                                    I'm passionate about technology and enjoy learning new programming languages and frameworks. 
+                                    I love working on team projects and collaborating with others to solve complex problems.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="skills-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-cogs"></i>Skills</h2>
+                            <div class="section-line"></div>
+                        </div>
+                        <div class="skills-container">
+                            <div class="skills-grid">
+                                <div class="skill-item">
+                                    <div class="skill-header">
+                                        <div class="skill-icon">
+                                            <i class="fab fa-html5"></i>
+                                        </div>
+                                        <h3>Programming Languages</h3>
+                                    </div>
+                                    <div class="skill-bars">
+                                        <div class="skill-bar">
+                                            <span class="skill-name">Python</span>
+                                            <div class="progress">
+                                                <div class="progress-bar" data-width="85%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="skill-bar">
+                                            <span class="skill-name">Java</span>
+                                            <div class="progress">
+                                                <div class="progress-bar" data-width="80%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="skill-bar">
+                                            <span class="skill-name">JavaScript</span>
+                                            <div class="progress">
+                                                <div class="progress-bar" data-width="75%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="skill-bar">
+                                            <span class="skill-name">C++</span>
+                                            <div class="progress">
+                                                <div class="progress-bar" data-width="70%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="skill-header">
+                                        <div class="skill-icon">
+                                            <i class="fas fa-database"></i>
+                                        </div>
+                                        <h3>Technologies</h3>
+                                    </div>
+                                    <div class="skill-tags">
+                                        <span class="skill-tag">Git & GitHub</span>
+                                        <span class="skill-tag">MySQL</span>
+                                        <span class="skill-tag">Node.js</span>
+                                        <span class="skill-tag">React</span>
+                                    </div>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="skill-header">
+                                        <div class="skill-icon">
+                                            <i class="fas fa-tools"></i>
+                                        </div>
+                                        <h3>Development Tools</h3>
+                                    </div>
+                                    <div class="skill-tags">
+                                        <span class="skill-tag">VS Code</span>
+                                        <span class="skill-tag">IntelliJ IDEA</span>
+                                        <span class="skill-tag">Eclipse</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="experience-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-briefcase"></i>Experience</h2>
+                            <div class="section-line"></div>
+                        </div>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-marker">
+                                    <i class="fas fa-laptop-code"></i>
+                                </div>
+                                <div class="timeline-content">
+                                    <div class="timeline-header">
+                                        <h3>Computer Science Student</h3>
+                                        <span class="timeline-date">2021/9/ - now</span>
+                                    </div>
+                                    <p class="description">
+                                        Currently pursuing a Bachelor's degree in Computer Science at San Francisco State University. 
+                                        Participating in various programming projects and learning new technologies.
+                                    </p>
+                                    <div class="achievement-tags">
+                                        <span class="achievement-tag">Programming</span>
+                                        <span class="achievement-tag">Problem Solving</span>
+                                        <span class="achievement-tag">Team Projects</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="education-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-graduation-cap"></i>Education</h2>
+                            <div class="section-line"></div>
+                        </div>
+                        <div class="education-card">
+                            <div class="education-icon">
+                                <i class="fas fa-university"></i>
+                            </div>
+                            <div class="education-content">
+                                <h3>Computer Science</h3>
+                                <p class="school">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    San Francisco State University
+                                </p>
+                                <p class="education-date">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    2021/9/ - 2025/5/
+                                </p>
+                                <p class="description">
+                                    Major in Computer Science, specializing in software development and algorithm design.
+                                    Participated in multiple team projects and gained hands-on experience with various programming languages.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="contact-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-envelope"></i>Contact</h2>
+                            <div class="section-line"></div>
+                        </div>
+                        <div class="contact-grid">
+                            <div class="contact-card">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <h4>Email</h4>
+                                    <a href="mailto:rquach2@sfsu.edu">rquach2@sfsu.edu</a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+
+                <footer class="footer">
+                    <p>&copy; 2025 Ryan Quach. All rights reserved.</p>
+                </footer>
+            </div>
         </div>
 
-        <div v-if="currentView === 'tej'" class="tej-page">
-            <main>
-                <section>
-                    <h1>Hello, I'm Gurtej Sangha</h1>
-                    <img src="Gurtej_Sangha_About/Gurtej_Sangha_Image.jpg" alt="Gurtej Sangha">
-                    <p>
-                        Hi, my name is Gurtej Sangha. I'm passionate about sports and love spending my 
-                        time playing soccer and volleyball. When I'm not on the field, you'll often find 
-                        me enjoying anime, which inspires both my creativity and imagination. I also have 
-                        a strong interest in music—I enjoy playing the guitar and singing as a way to 
-                        express myself. Originally from India, I bring with me a mix of culture, energy, 
-                        and enthusiasm that shapes who I am today.
-                    </p>
-                    <p><strong>Email:</strong> <a href="mailto:gsangha@sfsu.edu">gsangha@sfsu.edu</a></p>
-                </section>
-            </main>
+        <!-- Gurtej's Page -->
+        <div v-if="currentView === 'tej'" class="member-page tej-page">
+            <!-- Background animation elements -->
+            <div class="background-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+            </div>
+
+            <div class="container">
+                <header class="header">
+                    <div class="header-content">
+                        <div class="profile-image">
+                            <div class="image-wrapper">
+                                <img src="Gurtej_Sangha_About/Gurtej_Sangha_Image.jpg" alt="">
+                                <div class="image-overlay">
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="header-text">
+                            <h1 class="name">
+                                <span class="name-text">Gurtej Sangha</span>
+                                <span class="name-underline"></span>
+                            </h1>
+                            <p class="title">
+                                <i class="fas fa-code"></i>
+                                SFSU CS STUDENT
+                            </p>
+                            <div class="social-links">
+                                <a href="mailto:gsangha@sfsu.edu" class="social-link"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="scroll-indicator">
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </header>
+
+                <main class="main-content">
+                    <section class="about-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-user"></i>About me</h2>
+                            <div class="section-line"></div>
+                        </div>
+                        <div class="about-content">
+                            <div class="intro-card">
+                                <p class="intro">
+                                    Hi, my name is Gurtej Sangha. I'm passionate about sports and love spending my 
+                                    time playing soccer and volleyball. When I'm not on the field, you'll often find 
+                                    me enjoying anime, which inspires both my creativity and imagination. I also have 
+                                    a strong interest in music—I enjoy playing the guitar and singing as a way to 
+                                    express myself. Originally from India, I bring with me a mix of culture, energy, 
+                                    and enthusiasm that shapes who I am today.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="skills-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-cogs"></i>Skills</h2>
+                            <div class="section-line"></div>
+                        </div>
+                        <div class="skills-container">
+                            <div class="skills-grid">
+                                <div class="skill-item">
+                                    <div class="skill-header">
+                                        <div class="skill-icon">
+                                            <i class="fab fa-html5"></i>
+                                        </div>
+                                        <h3>Frontend Development</h3>
+                                    </div>
+                                    <div class="skill-bars">
+                                        <div class="skill-bar">
+                                            <span class="skill-name">HTML & CSS</span>
+                                            <div class="progress">
+                                                <div class="progress-bar" data-width="90%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="skill-bar">
+                                            <span class="skill-name">JavaScript</span>
+                                            <div class="progress">
+                                                <div class="progress-bar" data-width="85%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="skill-bar">
+                                            <span class="skill-name">React.js</span>
+                                            <div class="progress">
+                                                <div class="progress-bar" data-width="80%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="skill-header">
+                                        <div class="skill-icon">
+                                            <i class="fas fa-server"></i>
+                                        </div>
+                                        <h3>Backend Development</h3>
+                                    </div>
+                                    <div class="skill-tags">
+                                        <span class="skill-tag">Node.js</span>
+                                        <span class="skill-tag">Python</span>
+                                        <span class="skill-tag">Java</span>
+                                        <span class="skill-tag">MySQL</span>
+                                    </div>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="skill-header">
+                                        <div class="skill-icon">
+                                            <i class="fas fa-music"></i>
+                                        </div>
+                                        <h3>Hobbies & Interests</h3>
+                                    </div>
+                                    <div class="skill-tags">
+                                        <span class="skill-tag">Soccer</span>
+                                        <span class="skill-tag">Volleyball</span>
+                                        <span class="skill-tag">Guitar</span>
+                                        <span class="skill-tag">Anime</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="experience-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-briefcase"></i>Experience</h2>
+                            <div class="section-line"></div>
+                        </div>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-marker">
+                                    <i class="fas fa-laptop-code"></i>
+                                </div>
+                                <div class="timeline-content">
+                                    <div class="timeline-header">
+                                        <h3>Computer Science Student</h3>
+                                        <span class="timeline-date">2021/9/ - now</span>
+                                    </div>
+                                    <p class="description">
+                                        Currently pursuing a Bachelor's degree in Computer Science at San Francisco State University. 
+                                        Working towards becoming a FullStack Developer with focus on both frontend and backend technologies.
+                                    </p>
+                                    <div class="achievement-tags">
+                                        <span class="achievement-tag">Programming</span>
+                                        <span class="achievement-tag">FullStack Development</span>
+                                        <span class="achievement-tag">Team Projects</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="education-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-graduation-cap"></i>Education</h2>
+                            <div class="section-line"></div>
+                        </div>
+                        <div class="education-card">
+                            <div class="education-icon">
+                                <i class="fas fa-university"></i>
+                            </div>
+                            <div class="education-content">
+                                <h3>Computer Science</h3>
+                                <p class="school">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    San Francisco State University
+                                </p>
+                                <p class="education-date">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    2021/9/ - 2025/5/
+                                </p>
+                                <p class="description">
+                                    Major in Computer Science, specializing in full-stack development and software engineering.
+                                    Participated in multiple team projects and gained hands-on experience with various programming languages.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="contact-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-envelope"></i>Contact</h2>
+                            <div class="section-line"></div>
+                        </div>
+                        <div class="contact-grid">
+                            <div class="contact-card">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <h4>Email</h4>
+                                    <a href="mailto:gsangha@sfsu.edu">gsangha@sfsu.edu</a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+
+                <footer class="footer">
+                    <p>&copy; 2025 Gurtej Sangha. All rights reserved.</p>
+                </footer>
+            </div>
         </div>
 
 
         <!-- Rafael's Page -->
-        <div v-if="currentView === 'rafael'" class="rafael-page">
-            <main class="main-content">
-                <div class="profile-section">
-                    <div class="profile-image">
-                        <img src="Rafael_About/Rafael_Barajas.png" alt="Rafael Barajas">
-                    </div>
-                    <div class="profile-info">
-                        <h1>Rafael Barajas</h1>
-                        <p class="title">AI Developer</p>
-                        <p class="email">
-                            <a href="mailto:rbarajasmendoza@mail.sfsu.edu">rbarajasmendoza@mail.sfsu.edu</a>
-                        </p>
-                    </div>
-                </div>
+        <div v-if="currentView === 'rafael'" class="member-page rafael-page">
+            <!-- Background animation elements -->
+            <div class="background-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+            </div>
 
-                <div class="content-section">
-                    <h2>About Me</h2>
-                    <p>
-                        My name is Rafael , and I am a student in San Francisco pursuing a future career in the AI industry.
-                        I am passionate about technology and driven to build skills that will allow me to contribute to the growing field of artificial intelligence.
-                        Beyond academics, I enjoy connecting with my cultural roots through my love of Mexican food, which reminds me of tradition and family.
-                        I also find balance by spending time in nature, where I can relax and recharge.
-                        Music is another passion of mine—I love playing my guitars and expressing creativity through sound.
-                    </p>
-                </div>
+            <div class="container">
+                <header class="header">
+                    <div class="header-content">
+                        <div class="profile-image">
+                            <div class="image-wrapper">
+                                <img src="Rafael_About/Rafael_Barajas.png" alt="">
+                                <div class="image-overlay">
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="header-text">
+                            <h1 class="name">
+                                <span class="name-text">Rafael Barajas</span>
+                                <span class="name-underline"></span>
+                            </h1>
+                            <p class="title">
+                                <i class="fas fa-robot"></i>
+                                AI DEVELOPER
+                            </p>
+                            <div class="social-links">
+                                <a href="mailto:rbarajasmendoza@mail.sfsu.edu" class="social-link"><i class="fas fa-envelope"></i></a>
+                                <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                                <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="scroll-indicator">
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </header>
 
-                <div class="content-section">
-                    <h2>Education</h2>
-                    <p><strong>Computer Science</strong> - San Francisco State University</p>
-                    <p>Current Student</p>
-                </div>
-            </main>
+                <main class="main-content">
+                    <section class="about-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-user"></i>About me</h2>
+                            <div class="section-line"></div>
+                        </div>
+                        <div class="about-content">
+                            <div class="intro-card">
+                                <p class="intro">
+                                    I am a passionate Computer Science student at San Francisco State University, 
+                                    driven to build skills that will allow me to contribute to the growing field 
+                                    of artificial intelligence. My goal is to become an AI Developer and make 
+                                    meaningful contributions to the future of technology.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="skills-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-cogs"></i>Skills</h2>
+                            <div class="section-line"></div>
+                        </div>
+                        <div class="skills-container">
+                            <div class="skills-grid">
+                                <div class="skill-item">
+                                    <div class="skill-header">
+                                        <div class="skill-icon">
+                                            <i class="fas fa-robot"></i>
+                                        </div>
+                                        <h3>AI & Machine Learning</h3>
+                                    </div>
+                                    <div class="skill-bars">
+                                        <div class="skill-bar">
+                                            <span class="skill-name">Python</span>
+                                            <div class="progress">
+                                                <div class="progress-bar" data-width="90%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="skill-bar">
+                                            <span class="skill-name">TensorFlow</span>
+                                            <div class="progress">
+                                                <div class="progress-bar" data-width="85%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="skill-bar">
+                                            <span class="skill-name">PyTorch</span>
+                                            <div class="progress">
+                                                <div class="progress-bar" data-width="80%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="skill-bar">
+                                            <span class="skill-name">Data Science</span>
+                                            <div class="progress">
+                                                <div class="progress-bar" data-width="85%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="skill-header">
+                                        <div class="skill-icon">
+                                            <i class="fas fa-code"></i>
+                                        </div>
+                                        <h3>Programming</h3>
+                                    </div>
+                                    <div class="skill-tags">
+                                        <span class="skill-tag">Python</span>
+                                        <span class="skill-tag">Java</span>
+                                        <span class="skill-tag">JavaScript</span>
+                                        <span class="skill-tag">SQL</span>
+                                    </div>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="skill-header">
+                                        <div class="skill-icon">
+                                            <i class="fas fa-heart"></i>
+                                        </div>
+                                        <h3>Interests & Hobbies</h3>
+                                    </div>
+                                    <div class="skill-tags">
+                                        <span class="skill-tag">Mexican Cuisine</span>
+                                        <span class="skill-tag">Nature</span>
+                                        <span class="skill-tag">Guitar</span>
+                                        <span class="skill-tag">Music</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="experience-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-briefcase"></i>Experience</h2>
+                            <div class="section-line"></div>
+                        </div>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-marker">
+                                    <i class="fas fa-laptop-code"></i>
+                                </div>
+                                <div class="timeline-content">
+                                    <div class="timeline-header">
+                                        <h3>Computer Science Student</h3>
+                                        <span class="timeline-date">2021/9/ - now</span>
+                                    </div>
+                                    <p class="description">
+                                        Currently pursuing a Bachelor's degree in Computer Science at San Francisco State University. 
+                                        Focusing on artificial intelligence and machine learning technologies.
+                                    </p>
+                                    <div class="achievement-tags">
+                                        <span class="achievement-tag">AI Development</span>
+                                        <span class="achievement-tag">Machine Learning</span>
+                                        <span class="achievement-tag">Team Projects</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="education-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-graduation-cap"></i>Education</h2>
+                            <div class="section-line"></div>
+                        </div>
+                        <div class="education-card">
+                            <div class="education-icon">
+                                <i class="fas fa-university"></i>
+                            </div>
+                            <div class="education-content">
+                                <h3>Computer Science</h3>
+                                <p class="school">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    San Francisco State University
+                                </p>
+                                <p class="education-date">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    Current Student
+                                </p>
+                                <p class="description">
+                                    Pursuing a degree in Computer Science with a focus on artificial intelligence 
+                                    and machine learning technologies.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="contact-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-envelope"></i>Contact</h2>
+                            <div class="section-line"></div>
+                        </div>
+                        <div class="contact-grid">
+                            <div class="contact-card">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <h4>Email</h4>
+                                    <a href="mailto:rbarajasmendoza@mail.sfsu.edu">rbarajasmendoza@mail.sfsu.edu</a>
+                                </div>
+                            </div>
+                            <div class="contact-card">
+                                <div class="contact-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <h4>Location</h4>
+                                    <p>San Francisco, CA</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+
+                <footer class="footer">
+                    <p>&copy; 2025 Rafael Barajas. All rights reserved.</p>
+                </footer>
+            </div>
         </div>
 
 

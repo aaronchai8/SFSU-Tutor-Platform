@@ -353,18 +353,9 @@
         </div>
 
         <!-- Marco's Page -->
-        <div v-if="currentView === 'marco'" class="marco-page">
-            <header>
-                <nav></nav>
-            </header>
-            <main>
-                <div class="hero">
-                    <img src="Marco_About/fuecoco.jpg" alt="Marco Lee">
-                    <h1>Marco Lee</h1>
-                    <p>Based in San Francisco.</p>
-                </div>
-            </main>
-            <footer></footer>
+        <div v-if="currentView === 'marco'" class="marco-page" v-html="marcoTemplate"></div>
+            <!-- Using Ian's original elaborate design from styles.css -->
+            
         </div>
 
         <!-- Ryan's Page -->

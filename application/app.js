@@ -68,7 +68,7 @@ createApp({
                     name: 'Rafael Barajas',
                     role: 'CS Student',
                     description: 'Computer Science student at SFSU, always eager to learn and grow in the field.',
-                    image: 'Rafael_About/Rafael_Barajas.jpg'
+                    image: 'Rafael_About/Rafael_Barajas.png'
                 }
             ]
         };
@@ -88,8 +88,24 @@ createApp({
     },
     methods: {
         showMember(memberId) {
+            console.log('showMember called with:', memberId);
+            console.log('Current view before:', this.currentView);
             this.currentView = memberId;
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            console.log('Current view after:', this.currentView);
+            
+            // Mobile scroll optimization
+            if (window.innerWidth <= 768) {
+                // Use requestAnimationFrame to ensure DOM updates before scrolling
+                this.$nextTick(() => {
+                    window.scrollTo({ 
+                        top: 0, 
+                        behavior: 'smooth',
+                        left: 0
+                    });
+                });
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
         },
         goHome() {
             this.currentView = 'home';
@@ -215,6 +231,32 @@ createApp({
             this.isLoggedIn = false;
             this.user = null;
             alert('Successfully logged out');
+        },
+        
+        // Initialize mobile scroll functionality
+        initMobileScroll() {
+            if (window.innerWidth <= 768) {
+                // Add touch scroll optimization
+                document.body.style.webkitOverflowScrolling = 'touch';
+                document.body.style.overscrollBehavior = 'contain';
+                
+                // Listen to scroll events for performance optimization
+                let scrollTimeout;
+                window.addEventListener('scroll', () => {
+                    clearTimeout(scrollTimeout);
+                    scrollTimeout = setTimeout(() => {
+                        this.handleMobileScroll();
+                    }, 10);
+                }, { passive: true });
+            }
+        },
+        
+        // Handle mobile scroll
+        handleMobileScroll() {
+            // Prevent over-scrolling
+            if (window.scrollY < 0) {
+                window.scrollTo(0, 0);
+            }
         }
     },
     
@@ -224,5 +266,8 @@ createApp({
             this.user = JSON.parse(savedUser);
             this.isLoggedIn = true;
         }
+        
+        // Mobile scroll optimization
+        this.initMobileScroll();
     }
 }).mount('#app');

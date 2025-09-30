@@ -40,16 +40,6 @@
                 </div>
             </header>
 
-            <section class="hero" id="hero">
-                <h1>Team 03</h1>
-                <p>CSC 648 - Software Engineering</p>
-                <div class="cta">
-                    <button class="btn primary" @click="document.getElementById('team').scrollIntoView({ behavior: 'smooth' })">
-                        Meet the Team
-                    </button>
-                </div>
-            </section>
-
             <section class="team-section" id="team">
                 <div class="team-header">
                     <h2><i class="fas fa-users"></i> Our Team</h2>
@@ -73,7 +63,6 @@
                         <img :src="member.image" :alt="member.name">
                         <h3>{{ member.name }}</h3>
                         <p class="role">{{ member.role }}</p>
-                        <p class="description">{{ member.description }}</p>
                     </div>
                 </div>
             </section>
@@ -398,34 +387,37 @@
                     <h1>Hello, I'm Gurtej Sangha</h1>
                     <img src="Gurtej_Sangha_About/Gurtej_Sangha_Image.jpg" alt="Gurtej Sangha">
                     <p>
-                        I’m passionate about sports and love soccer and volleyball. I also enjoy anime and music.
+                        Hi, my name is Gurtej Sangha. I'm passionate about sports and love spending my 
+                        time playing soccer and volleyball. When I'm not on the field, you'll often find 
+                        me enjoying anime, which inspires both my creativity and imagination. I also have 
+                        a strong interest in music—I enjoy playing the guitar and singing as a way to 
+                        express myself. Originally from India, I bring with me a mix of culture, energy, 
+                        and enthusiasm that shapes who I am today.
                     </p>
                     <p><strong>Email:</strong> <a href="mailto:gsangha@sfsu.edu">gsangha@sfsu.edu</a></p>
                 </section>
             </main>
         </div>
 
-        <div v-if="currentView === 'tej'" class="tej-page">
-            <main>
-                <section>
-                    <h1>Hello, I'm Gurtej Sangha</h1>
-                    <img src="Gurtej_Sangha_About/Gurtej_Sangha_Image.jpg" alt="Gurtej Sangha">
-                    <p>
-                         Hi, my name is Gurtej Sangha. I’m passionate about sports and love spending my 
-                        time playing soccer and volleyball. When I’m not on the field, you’ll often find 
-                        me enjoying anime, which inspires both my creativity and imagination. I also have 
-                        a strong interest in music—I enjoy playing the guitar and singing as a way to 
-                        express myself. Originally from India, I bring with me a mix of culture, energy, 
-                        and enthusiasm that shapes who I am today.
-                </section>
-            </main>
-        </div>
 
+        <!-- Rafael's Page -->
         <div v-if="currentView === 'rafael'" class="rafael-page">
-            <main>
-                <section>
-                    <h1>Hello, I'm Rafael</h1>
-                    <img src="Rafael_About/Rafael_Barajas.jpg" alt="Raf Profile">
+            <main class="main-content">
+                <div class="profile-section">
+                    <div class="profile-image">
+                        <img src="Rafael_About/Rafael_Barajas.png" alt="Rafael Barajas">
+                    </div>
+                    <div class="profile-info">
+                        <h1>Rafael Barajas</h1>
+                        <p class="title">AI Developer</p>
+                        <p class="email">
+                            <a href="mailto:rbarajasmendoza@mail.sfsu.edu">rbarajasmendoza@mail.sfsu.edu</a>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2>About Me</h2>
                     <p>
                         My name is Rafael , and I am a student in San Francisco pursuing a future career in the AI industry.
                         I am passionate about technology and driven to build skills that will allow me to contribute to the growing field of artificial intelligence.
@@ -433,7 +425,13 @@
                         I also find balance by spending time in nature, where I can relax and recharge.
                         Music is another passion of mine—I love playing my guitars and expressing creativity through sound.
                     </p>
-                </section>
+                </div>
+
+                <div class="content-section">
+                    <h2>Education</h2>
+                    <p><strong>Computer Science</strong> - San Francisco State University</p>
+                    <p>Current Student</p>
+                </div>
             </main>
         </div>
 

@@ -1,4 +1,4 @@
-/* 重置和基本樣式 */
+/* Reset and basic styles */
 * {
     margin: 0;
     padding: 0;
@@ -30,7 +30,7 @@ body {
     overflow-x: hidden;
 }
 
-/* 背景動畫形狀 */
+/* Background animation shapes */
 .background-shapes {
     position: fixed;
     top: 0;
@@ -86,7 +86,7 @@ body {
     66% { transform: translateY(20px) rotate(240deg); }
 }
 
-/* 容器樣式 */
+/* Container styles */
 .container {
     max-width: 1000px;
     margin: 2rem auto;
@@ -109,7 +109,7 @@ body {
     }
 }
 
-/* 頭部樣式 */
+/* Header styles */
 .header {
     background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
     color: white;
@@ -289,7 +289,7 @@ body {
     60% { transform: translateX(-50%) translateY(-5px); }
 }
 
-/* 主要內容樣式 */
+/* Main content styles */
 .main-content {
     padding: 3rem 2rem;
 }
@@ -343,7 +343,7 @@ section:nth-child(5) { animation-delay: 1.0s; }
     margin: 0 auto;
 }
 
-/* 關於我區塊 */
+/* About me section */
 .about-content {
     display: grid;
     gap: 2rem;
@@ -707,7 +707,7 @@ section:nth-child(5) { animation-delay: 1.0s; }
     gap: 0.5rem;
 }
 
-/* 聯絡方式 */
+/* Contact information */
 .contact-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));

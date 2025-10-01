@@ -1,3 +1,4 @@
+import TeamMemberPage from './template_about.js';
 const { createApp } = Vue;
 
 createApp({
@@ -8,6 +9,7 @@ createApp({
             isLoggedIn: false,
             showLoginModal: false,
             showRegisterModal: false,
+            selectedMember: null,
             user: null,
             loginForm: {
                 email: '',
@@ -26,52 +28,56 @@ createApp({
                     name: 'Ian Weng',
                     role: 'Frontend Developer',
                     description: 'Passionate about creating beautiful and functional user interfaces with modern web technologies.',
-                    image: 'Ian_About/IanWeng.JPG'
+                    image: 'About_Designs/Ian_About/IanWeng.JPG'
                 },
                 {
                     id: 'aaron',
                     name: 'Aaron Chai',
                     role: 'Cybersecurity Enthusiast',
                     description: 'Computer Science student with a focus on cybersecurity and a love for guinea pigs.',
-                    image: 'Aaron_About/Chai_Aaron_Image.jpg'
+                    image: 'About_Designs/Aaron_About/Chai_Aaron_Image.jpg'
                 },
                 {
                     id: 'doris',
                     name: 'Doris',
                     role: 'Senior CS Student',
                     description: 'Senior Computer Science student at SFSU with a passion for technology and her dog Gordon.',
-                    image: 'Doris_About/Gordon.jpg'
+                    image: 'About_Designs/Doris_About/Gordon.jpg'
                 },
                 {
-                    id: 'marco',
-                    name: 'Marco Lee',
-                    role: 'Developer',
-                    description: 'Creative developer based in San Francisco, passionate about exploring new technologies.',
-                    image: 'Marco_about/fuecoco.jpg'
+                    id: "marco",
+                    name: "Marco Lee",
+                    role: "Frontend Developer",
+                    description: "Passionate about creating beautiful and functional user interfaces with modern web technologies.",
+                    image: "About_Designs/Marco_about/fuecoco.jpg",
+                    linkedin: "https://www.linkedin.com/in/weng-li-en/"
                 },
                 {
                     id: 'ryan',
                     name: 'Ryan Quach',
                     role: 'CS Student',
                     description: 'Computer Science student at SFSU, always eager to learn and grow in the field.',
-                    image: 'Ryan_About/Ryan_about_photo.jpeg'
+                    image: 'About_Designs/Ryan_About/Ryan_about_photo.jpeg'
                 },
                 {
                     id: 'tej',
                     name: 'Tej Sangha',
                     role: 'CS Student',
                     description: 'Computer Science student at SFSU, always eager to learn and grow in the field.',
-                    image: 'Gurtej_Sangha_About/Gurtej_Sangha_Image.jpg'
+                    image: 'About_Designs/Gurtej_Sangha_About/Gurtej_Sangha_Image.jpg'
                 },
                 {
                     id: 'rafael',
                     name: 'Rafael Barajas',
                     role: 'CS Student',
                     description: 'Computer Science student at SFSU, always eager to learn and grow in the field.',
-                    image: 'Rafael_About/Rafael_Barajas.png'
+                    image: 'About_Designs/Rafael_About/Rafael_Barajas.jpg'
                 }
             ]
         };
+    },
+    components: {
+        TeamMemberPage
     },
     computed: {
         filteredMembers() {
@@ -88,27 +94,14 @@ createApp({
     },
     methods: {
         showMember(memberId) {
-            console.log('showMember called with:', memberId);
-            console.log('Current view before:', this.currentView);
-            this.currentView = memberId;
-            console.log('Current view after:', this.currentView);
-            
-            // Mobile scroll optimization
-            if (window.innerWidth <= 768) {
-                // Use requestAnimationFrame to ensure DOM updates before scrolling
-                this.$nextTick(() => {
-                    window.scrollTo({ 
-                        top: 0, 
-                        behavior: 'smooth',
-                        left: 0
-                    });
-                });
-            } else {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
+        this.selectedMember = this.teamMembers.find(m => m.id === memberId);
+        this.currentView = 'member';
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
         },
         goHome() {
             this.currentView = 'home';
+            this.selectedMember = null;
             window.scrollTo({ top: 0, behavior: 'smooth' });
         },
         
@@ -267,7 +260,8 @@ createApp({
             this.isLoggedIn = true;
         }
         
-        // Mobile scroll optimization
         this.initMobileScroll();
-    }
+    },
+    
+
 }).mount('#app');

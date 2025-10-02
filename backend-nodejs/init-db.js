@@ -2,11 +2,15 @@
 const mysql = require('mysql2/promise');
 require('dotenv').config();
 
+const DB_NAME = process.env.DB_NAME || 'Team03';
+
 const dbConfig = {
-  host: process.env.DB_HOST || 'localhost',
-  user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || 'your_mysql_password',
-};
+  host: process.env.DB_HOST || '127.0.0.1',
+  user: process.env.DB_USER || 'Team03-dbUser',
+  password: process.env.DB_PASSWORD || 'Soft648$eng',
+port: process.env.DB_port || 3306,
+database: DB_NAME, 
+}; 
 
 async function initializeDatabase() {
   let connection;
@@ -14,18 +18,7 @@ async function initializeDatabase() {
   try {
     // Connect to MySQL server
     connection = await mysql.createConnection(dbConfig);
-    console.log('Connected to MySQL server');
-
-    // Create database
-    await connection.execute(`
-      CREATE DATABASE IF NOT EXISTS team03_db 
-      CHARACTER SET utf8mb4 
-      COLLATE utf8mb4_unicode_ci
-    `);
-    console.log('Database created or already exists');
-
-    // Use the database
-    await connection.execute('USE team03_db');
+    console.log('Connected to MySQL server, db:', DB_NAME);
 
     // Create users table
     await connection.execute(`

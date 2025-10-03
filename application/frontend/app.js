@@ -71,7 +71,7 @@ createApp({
                     name: 'Rafael Barajas',
                     role: 'CS Student',
                     description: 'Computer Science student at SFSU, always eager to learn and grow in the field.',
-                    image: 'About_Designs/Rafael_About/Rafael_Barajas.jpg'
+                    image: 'About_Designs/Rafael_About/Rafael.png'
                 }
             ]
         };

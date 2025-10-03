@@ -1,5 +1,3 @@
-// import './style_comp/template_about.css';
-
 export default {
     name: "TeamMemberPage",
     props: ["member"],
@@ -16,7 +14,7 @@ export default {
                         <div class="header-content">
                             <div class="profile-image">
                                 <div class="image-wrapper">
-                                    <img src="member.image" alt="member.name" />
+                                    <img :src="member.image" :alt="member.name" />
                                     <div class="image-overlay">
                                         <i class="fas fa-camera"></i>
                                     </div>

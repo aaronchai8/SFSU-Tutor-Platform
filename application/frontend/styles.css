@@ -126,3 +126,13 @@ body {
   color: var(--p);
   font-size: 0.9rem;
 }
+.home-btn{
+  background-color: #77A2DC;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 20px;
+}

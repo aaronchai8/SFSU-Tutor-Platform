@@ -33,13 +33,36 @@
                         <span>Team 03</span>
                     </div>
                     <div class="nav-actions">
-                        <a href="#team" class="link">Team</a>
-                        <a href="#about" class="link">Course</a>
-                        <button v-if="!isLoggedIn" @click="showLogin" class="link auth-btn">Login</button>
-                        <button v-if="!isLoggedIn" @click="showRegister" class="link auth-btn">Register</button>
-                        <div v-if="isLoggedIn" class="user-menu">
-                            <span class="user-name">{{ user.name }}</span>
-                            <button @click="logout" class="link auth-btn">Logout</button>
+                        <div class="dropdown-menu" :class="{ 'active': showDropdown }">
+                            <button @click="toggleDropdown" class="dropdown-toggle">
+                                <i class="fas fa-bars"></i>
+                                <span>Menu</span>
+                                <i class="fas fa-chevron-down" :class="{ 'rotated': showDropdown }"></i>
+                            </button>
+                            <div class="dropdown-content">
+                                <a href="#team" @click="closeDropdown" class="dropdown-item">
+                                    <i class="fas fa-users"></i> Team
+                                </a>
+                                <a href="#" @click="goToCoursePage" class="dropdown-item">
+                                    <i class="fas fa-book"></i> Course Page
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <button v-if="!isLoggedIn" @click="showLogin" class="dropdown-item auth-btn">
+                                    <i class="fas fa-sign-in-alt"></i> Login
+                                </button>
+                                <button v-if="!isLoggedIn" @click="showRegister" class="dropdown-item auth-btn">
+                                    <i class="fas fa-user-plus"></i> Register
+                                </button>
+                                <div v-if="isLoggedIn" class="user-menu">
+                                    <div class="user-info">
+                                        <i class="fas fa-user"></i>
+                                        <span class="user-name">{{ user.name }}</span>
+                                    </div>
+                                    <button @click="logout" class="dropdown-item auth-btn">
+                                        <i class="fas fa-sign-out-alt"></i> Logout
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -47,13 +70,20 @@
 
             <!-- Team Section -->
             <section class="team-section" id="team">
+                <div class="background-shapes">
+                    <div class="shape shape-1"></div>
+                    <div class="shape shape-2"></div>
+                    <div class="shape shape-3"></div>
+                    <div class="shape shape-4"></div>
+                </div>
+                
                 <div class="team-header">
-                    <h2> Our Team</h2>
+                    <h2>Our Team</h2>
                     <div class="search">
                         <input
                             type="text"
                             v-model="searchQuery"
-                            placeholder="Search"
+                            placeholder="Search team members..."
                             aria-label="Search team members"
                         />
                     </div>
@@ -80,8 +110,14 @@
             @go-home="goHome">
         </team-member-page>
 
+        <!-- Course Page -->
+        <course-page 
+            v-if="currentView === 'course'" 
+            @go-home="goHome">
+        </course-page>
+
         <!-- Login Modal -->
-        <!-- <div v-if="showLoginModal" class="modal-overlay" @click="closeModals">
+        <div v-if="showLoginModal" class="modal-overlay" @click="closeModals">
             <div class="modal-content" @click.stop>
                 <div class="modal-header">
                     <h2><i class="fas fa-sign-in-alt"></i> Login</h2>
@@ -109,9 +145,9 @@
             </div>
         </div>
 
-        <-- Register Modal -->
+        <!-- Register Modal -->
         <div v-if="showRegisterModal" class="modal-overlay" @click="closeModals">
-            <!-- <div class="modal-content" @click.stop>
+            <div class="modal-content" @click.stop>
                 <div class="modal-header">
                     <h2><i class="fas fa-user-plus"></i> Register</h2>
                     <button @click="closeModals" class="close-btn">
@@ -145,7 +181,7 @@
                     </div>
                 </form>
             </div>
-        </div> -->
+        </div>
 
     </div>
 

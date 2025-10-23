@@ -1,4 +1,5 @@
 import TeamMemberPage from './template_about.js';
+import CoursePage from './course_page.js';
 const { createApp } = Vue;
 
 createApp({
@@ -9,6 +10,7 @@ createApp({
             isLoggedIn: false,
             showLoginModal: false,
             showRegisterModal: false,
+            showDropdown: false,
             selectedMember: null,
             user: null,
             loginForm: {
@@ -77,7 +79,8 @@ createApp({
         };
     },
     components: {
-        TeamMemberPage
+        TeamMemberPage,
+        CoursePage
     },
     computed: {
         filteredMembers() {
@@ -102,7 +105,22 @@ createApp({
         goHome() {
             this.currentView = 'home';
             this.selectedMember = null;
+            this.closeDropdown();
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
+        
+        goToCoursePage() {
+            this.currentView = 'course';
+            this.closeDropdown();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
+        
+        toggleDropdown() {
+            this.showDropdown = !this.showDropdown;
+        },
+        
+        closeDropdown() {
+            this.showDropdown = false;
         },
         
         showLogin() {

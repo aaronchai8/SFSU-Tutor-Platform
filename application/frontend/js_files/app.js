@@ -1,5 +1,6 @@
-import TeamMemberPage from './template_about.js';
-import CoursePage from './course_page.js';
+import TeamMemberPage from './components/template_about.js';
+import CoursePage from './components/course_page.js';
+
 const { createApp } = Vue;
 
 createApp({

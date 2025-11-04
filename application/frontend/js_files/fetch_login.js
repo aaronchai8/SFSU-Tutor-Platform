@@ -1,3 +1,4 @@
+// API Service for Team 03 Tutoring Platform
 class ApiService {
     constructor() {
         this.baseURL = 'http://localhost:8001/api';
@@ -14,24 +15,28 @@ class ApiService {
         }
     }
 
-    // Get authentication headers
-    getAuthHeaders() {
+    // Clear authentication token
+    clearToken() {
+        this.token = null;
+        localStorage.removeItem('authToken');
+    }
+
+    // Get headers with authentication
+    getHeaders() {
         const headers = {
-            'Content-Type': 'application/json',
+            'Content-Type': 'application/json'
         };
-        
         if (this.token) {
             headers['Authorization'] = `Bearer ${this.token}`;
         }
-        
         return headers;
     }
 
-    // Generic API request method
+    // Make API request
     async request(endpoint, options = {}) {
         const url = `${this.baseURL}${endpoint}`;
         const config = {
-            headers: this.getAuthHeaders(),
+            headers: this.getHeaders(),
             ...options
         };
 
@@ -50,7 +55,7 @@ class ApiService {
         }
     }
 
-    // User registration
+    // Authentication endpoints
     async register(userData) {
         const response = await this.request('/register', {
             method: 'POST',
@@ -64,7 +69,6 @@ class ApiService {
         return response;
     }
 
-    // User login
     async login(credentials) {
         const response = await this.request('/login', {
             method: 'POST',
@@ -78,22 +82,100 @@ class ApiService {
         return response;
     }
 
-    async getUsers() {
-        return await this.request('/users');
-    }
-
-    async getProfile() {
-        return await this.request('/profile');
-    }
-
-    async healthCheck() {
-        return await this.request('/health');
-    }
-
     logout() {
         this.setToken(null);
         localStorage.removeItem('currentUser');
     }
+
+    // User management endpoints
+    async getProfile() {
+        return this.request('/profile');
+    }
+
+    async updateProfile(userData) {
+        return this.request('/profile', {
+            method: 'PUT',
+            body: JSON.stringify(userData)
+        });
+    }
+
+    async getUsers() {
+        return this.request('/users');
+    }
+
+    // Health check
+    async healthCheck() {
+        return this.request('/health');
+    }
+
+
+    // Utility methods
+    async isAuthenticated() {
+        if (!this.token) return false;
+        
+        try {
+            await this.getProfile();
+            return true;
+        } catch (error) {
+            this.clearToken();
+            return false;
+        }
+    }
+
+    async getCurrentUser() {
+        if (!this.token) return null;
+        
+        try {
+            const response = await this.getProfile();
+            return response.user;
+        } catch (error) {
+            this.clearToken();
+            return null;
+        }
+    }
+
+    // Tutors: browse/search
+    async getTutors(query = '') {
+        const qs = query ? `?q=${encodeURIComponent(query)}` : '';
+        return this.request(`/tutors${qs}`);
+    }
+
+    // Tutor requests (student)
+    async createTutorRequest({ tutorId, message }) {
+        return this.request('/tutor-requests', {
+            method: 'POST',
+            body: JSON.stringify({ tutorId, message })
+        });
+    }
+
+    // Tutor posts (tutor)
+    async createTutorPost({ title, content }) {
+        return this.request('/tutor-posts', {
+            method: 'POST',
+            body: JSON.stringify({ title, content })
+        });
+    }
+
+    async getTutorPosts({ status } = {}) {
+        const qs = status ? `?status=${encodeURIComponent(status)}` : '';
+        return this.request(`/tutor-posts${qs}`);
+    }
+
+    // Admin approve/deny
+    async reviewTutorPost(id, action) {
+        return this.request(`/tutor-posts/${encodeURIComponent(id)}`, {
+            method: 'PATCH',
+            body: JSON.stringify({ action })
+        });
+    }
 }
 
-window.apiService = new ApiService();
+// Create global instance
+const apiService = new ApiService();
+
+// Export for use in modules
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = ApiService;
+} else {
+    window.apiService = apiService;
+}

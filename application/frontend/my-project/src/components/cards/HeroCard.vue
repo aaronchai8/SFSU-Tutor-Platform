@@ -11,7 +11,7 @@
                 Find Tutors
             </router-link>
         </div>
-        <img src="../../../public/sfsu_csc_648.jpg" alt="">
+        <img src="../../../public/yuh.png" alt="">
     </div>
 </template>
 
@@ -25,8 +25,8 @@
     }
 
     img{
-        width: 60%;
-        height: 120%;
+        width: 100%;
+        height: 150%;
         object-fit: cover;
         border-radius: 4px;
     }
@@ -37,8 +37,7 @@
     }
 
     h1 {
-        font-size: 70px;
-        font-style: italic;
+        font-size: 80px;
         color: #253D2C;
         margin: 0;
     }
@@ -46,17 +45,16 @@
     p {
         font-size: 25px;
         color: #2E6F40;
-        font-weight: 700;
-        font-style: italic;
+        font-weight: 600;
     }
 
     .find-tutors-button {
-        padding: 10px 15px;
+        padding: 15px 15px;
         background-color: #253D2C;
         color: white;
         border: none;
         width: 100px;
-        border-radius: 5px;
+        border-radius: 6px;
         text-decoration: none;
         display: inline-block;
         cursor: pointer;

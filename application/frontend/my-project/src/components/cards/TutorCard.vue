@@ -11,7 +11,7 @@ const props = defineProps({
   <div class="tutor-card">
     <h2>{{ tutor.name }}</h2>
     <p>Class: {{ tutor.subject }}</p>
-    <p>Schedule: {{ tutor.schedule }}</p>
+    <p>Availability: {{ tutor.schedule }}</p>
     <p>Professor: {{ tutor.professor }}</p>
   </div>
 </template>

@@ -1,5 +1,5 @@
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: Inter, Helvetica, Arial, sans-serif;
 
   background-color: white;
   font-synthesis: none;
@@ -8,6 +8,9 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+body {
+  margin: 0;
+}
 
 h1 {
   font-size: 3.2em;
@@ -15,5 +18,5 @@ h1 {
 }
 
 #app {
-  max-width: 1400px;
+  margin: 0;
 }

@@ -9,7 +9,7 @@ const props = defineProps({
 
 <template>
   <div class="tutor-card">
-    <h1>{{ tutor.name }}</h1>
+    <h2>{{ tutor.name }}</h2>
     <p>Class: {{ tutor.subject }}</p>
     <p>Schedule: {{ tutor.schedule }}</p>
     <p>Professor: {{ tutor.professor }}</p>
@@ -29,7 +29,7 @@ const props = defineProps({
   color: #68BA7F;
 }
 
-.tutor-card h1 {
+.tutor-card h2 {
   font-size: 24px;
   color: #CFFFDC;
   font-weight: 700;

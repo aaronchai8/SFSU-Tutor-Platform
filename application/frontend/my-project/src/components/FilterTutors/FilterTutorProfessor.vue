@@ -42,4 +42,7 @@ select {
   border: 1px solid #ccc;
   font-size: 16px;
 }
+.dropdown :hover {
+  cursor: pointer;
+}
 </style>

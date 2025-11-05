@@ -1,9 +1,9 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue'
-import FilterTutorProfessor from './Student/FilterTutorProfessor.vue'
-import FilterTutorClass from './Student/FilterTutorClass.vue'
+import FilterTutorProfessor from '../FilterTutors/FilterTutorProfessor.vue'
+import FilterTutorClass from '../FilterTutors/FilterTutorClass.vue'
 import TutorCard from './TutorCard.vue'
-import SearchTutorBar from './Student/SearchTutorBar.vue'
+import SearchTutorBar from '../FilterTutors/SearchTutorBar.vue'
 
 const tutors = ref([])
 const selectedProfessor = ref('')
@@ -11,12 +11,16 @@ const selectedClass = ref('')
 
 const API_URL = 'https://your-backend.com/api/tutors'
 
+const loading = ref(true)
 const getTutorsData = async () => {
+  loading.value = true
   try {
     const res = await fetch(API_URL)
     tutors.value = await res.json()
   } catch (err) {
-    console.error('Error fetching tutors data:', err)
+    console.error(err)
+  } finally {
+    loading.value = false
   }
 }
 
@@ -43,8 +47,11 @@ const filteredTutors = computed(() => {
       <SearchTutorBar />
     </div>
 
-    <div v-for="tutor in filteredTutors" :key="tutor.id">
-      <TutorCard :tutor="tutor" />
+    <div v-if="loading">Loading tutors...</div>
+    <div v-else>
+      <div v-for="tutor in filteredTutors" :key="tutor.id">
+        <TutorCard :tutor="tutor" />
+      </div>
     </div>
   </div>
 </template>
@@ -72,11 +79,13 @@ p {
   display: flex;
   align-items: center;
   gap: 16px;
+  flex-grow: 1; 
 }
 
 .tutorFindDashboard {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  padding: 0 20px;
 }
 </style>

@@ -5,8 +5,10 @@
 <template>
   <nav class="NaviagationApp">
     <router-link to="/" class="app-title">EduGator</router-link>
-    <h3>Login</h3>
-    <h3>Sign Up</h3>
+    <div class="nav-links">
+        <h3>Login</h3>
+        <h3>Sign Up</h3>
+    </div>
   </nav>
 </template>
 
@@ -20,13 +22,17 @@
   margin: 0;
   padding: 0 20px;
   color: #ecf8e0;
-  gap: 24px;
+  justify-content: space-between;
+}
+.nav-links {
+    display: flex;
+    gap: 24px;
+    align-items: center;
 }
 
 .app-title {
     font-size: 30px;
     font-weight: 800;
-    flex-grow: 1;
     text-decoration: none;
     color: inherit;
 }

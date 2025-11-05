@@ -13,6 +13,7 @@
         background-color: #F5F9F1;
         text-align: center;
         padding: 40px 20px;
+        height: 20vh;
     }
 
     h1 {

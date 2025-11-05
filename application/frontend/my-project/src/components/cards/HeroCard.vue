@@ -11,6 +11,7 @@
                 Find Tutors
             </router-link>
         </div>
+        <img src="../../../public/sfsu_csc_648.jpg" alt="">
     </div>
 </template>
 
@@ -19,7 +20,15 @@
         display: flex;
         padding: 17vh 20vw;
         background-color: #F5F9F1;
-        height: 40vh;
+        height: 30vh;
+        gap: 100px;
+    }
+
+    img{
+        width: 60%;
+        height: 120%;
+        object-fit: cover;
+        border-radius: 4px;
     }
 
     .hero-card{
@@ -51,7 +60,7 @@
         text-decoration: none;
         display: inline-block;
         cursor: pointer;
-        font-weight: 500;
+        font-weight: 600;
         text-align: center;
     }
 </style>

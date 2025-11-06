@@ -1,0 +1,25 @@
+<script setup>
+    import DashBoardTutor from '../cards/DashBoardTutor.vue';
+    import Nav from '../Nav.vue';
+    import UserSideDashboard from '../UserSideDashboard.vue';
+</script>
+
+<template>
+    <Nav />
+    <div class="dashboard-container">
+        <UserSideDashboard />
+        <div class="main-content"> 
+            <DashBoardTutor />
+        </div>
+    </div>
+</template>
+
+<style scoped>
+.dashboard-container {
+    display: flex;
+    width: 100%;
+}
+.main-content {
+    flex-grow: 1;
+}
+</style>

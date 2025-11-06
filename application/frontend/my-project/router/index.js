@@ -1,0 +1,33 @@
+import { createRouter, createWebHistory } from 'vue-router'
+import HomePage from '../src/components/pages/HomePage.vue'
+import PageStudFindTutor from '../src/components/pages/PageStudFindTutor.vue'
+import LoginPage from '../src/components/pages/LoginPage.vue'
+import RegisterPage from '../src/components/pages/RegisterPage.vue'
+
+const routes = [
+  { path: '/', name: 'home', component: HomePage },
+  { path: '/find-tutor', name: 'findTutor', component: PageStudFindTutor },
+  { path: '/login', name: 'login', component: LoginPage },
+  { path: '/register', name: 'register', component: RegisterPage }
+]
+
+const router = createRouter({
+  history: createWebHistory(),
+  routes
+})
+
+//protect routes that require authentication
+router.beforeEach((to, from, next) => {
+  const token = localStorage.getItem('token')
+  const isAuthenticated = !!token
+
+  // If accessing login or register page and already logged in, redirect to home page
+  if ((to.name === 'login' || to.name === 'register') && isAuthenticated) {
+    next('/')
+    return
+  }
+
+  next()
+})
+
+export default router

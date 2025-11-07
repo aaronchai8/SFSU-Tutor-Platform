@@ -6,8 +6,8 @@
   <nav class="NaviagationApp">
     <router-link to="/" class="app-title">EduGator</router-link>
     <div class="nav-links">
-        <h3>Login</h3>
-        <h3>Sign Up</h3>
+        <router-link to="/login" class="nav-link">Login</router-link>
+        <router-link to="/register" class="nav-link">Sign Up</router-link>
     </div>
   </nav>
 </template>
@@ -37,16 +37,19 @@
     color: inherit;
 }
 
-h3{
+.nav-link {
     font-size: 18px;
     font-weight: 600;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.nav-link:hover {
+    opacity: 0.8;
 }
 
 .app-title:hover {
-  cursor: pointer;
-}
-
-.NaviagationApp h3:hover {
   cursor: pointer;
 }
 </style>

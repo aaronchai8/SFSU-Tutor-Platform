@@ -4,32 +4,48 @@ import FilterTutorProfessor from '../FilterTutors/FilterTutorProfessor.vue'
 import FilterTutorClass from '../FilterTutors/FilterTutorClass.vue'
 import TutorCard from './TutorCard.vue'
 import SearchTutorBar from '../FilterTutors/SearchTutorBar.vue'
+import axios from 'axios';
 
 const tutors = ref([])
-const selectedProfessor = ref('')
+const selectedProfessor = ref('') 
 const selectedClass = ref('')
+const courses = ref([]);
+const professors = ref([]);
+const loading = ref(true);
 
-const API_URL = 'https://your-backend.com/api/tutors'
-
-const loading = ref(true)
-const getTutorsData = async () => {
-  loading.value = true
+const fetchData = async () => {
+  loading.value = true;
   try {
-    const res = await fetch(API_URL)
-    tutors.value = await res.json()
-  } catch (err) {
-    console.error(err)
-  } finally {
-    loading.value = false
-  }
-}
+    const [tutorRes, courseRes, profRes] = await Promise.all([
+      axios.get('http://localhost:8001/api/tutors'),
+      axios.get('http://localhost:8001/api/courses'),
+      axios.get('http://localhost:8001/api/professors')
+    ]);
 
-onMounted(getTutorsData)
+    tutors.value = Array.isArray(tutorRes.data) ? tutorRes.data : tutorRes.data.tutors || [];
+    courses.value = Array.isArray(courseRes.data) ? courseRes.data : [];
+    professors.value = Array.isArray(profRes.data) ? profRes.data : [];
+
+  } catch (err) {
+    console.error("Error fetching data:", err);
+    tutors.value = [];
+  } finally {
+    loading.value = false;
+  }
+};
+
+onMounted(fetchData);
 
 const filteredTutors = computed(() => {
+  if (!Array.isArray(tutors.value)) return [];
+
   return tutors.value.filter(tutor => {
-    const matchProfessor = selectedProfessor.value ? tutor.professor === selectedProfessor.value : true
-    const matchClass = selectedClass.value ? tutor.subject === selectedClass.value : true
+    const matchProfessor = selectedProfessor.value 
+      ? tutor.professor.includes(selectedProfessor.value) 
+      : true
+    const matchClass = selectedClass.value 
+      ? tutor.subject.includes(selectedClass.value) 
+      : true
     return matchProfessor && matchClass
   })
 })
@@ -47,14 +63,16 @@ const filteredTutors = computed(() => {
       <SearchTutorBar />
     </div>
 
-    <div v-if="loading">Loading tutors...</div>
+    <div v-if="loading">Loading tutors</div>
     <div v-else>
       <div v-for="tutor in filteredTutors" :key="tutor.id">
         <TutorCard :tutor="tutor" />
       </div>
+      <div v-if="filteredTutors.length === 0">No tutors found.</div>
     </div>
   </div>
 </template>
+
 
 <style scoped>
 h1 {

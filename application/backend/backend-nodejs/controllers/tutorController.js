@@ -6,17 +6,19 @@ exports.getTutors = async (req, res) => {
   try {
     const [rows] = await pool.execute(`
       SELECT 
-        p.post_id AS id,
-        r.name AS name,
-        p.subject_expertise AS subject,
-        p.availability AS schedule,
-        p.professors_taken AS professor
-      FROM Tutor_Post p
-      JOIN Tutor_Profile tp ON p.tutor_id = tp.tutor_id
-      JOIN Registration_Record r ON tp.tutor_id = r.user_id
-      WHERE p.post_status = 'Accepted'
-      ORDER BY r.name ASC
+        post_id AS id,
+        tutor_id,
+        subject_expertise AS subject,
+        availability AS schedule,
+        professors_taken AS professors,
+        notes,
+        post_status,
+        created_at
+      FROM tutor_post
+      WHERE post_status = 'Accepted'
+      ORDER BY created_at DESC
     `);
+
     res.json(rows);
   } catch (err) {
     console.error('Error fetching tutors:', err);
@@ -24,13 +26,14 @@ exports.getTutors = async (req, res) => {
   }
 };
 
+
 // GET /api/courses
 exports.getCourses = async (req, res) => {
   try {
     const [rows] = await pool.execute(`
-      SELECT course_id, name
-      FROM Course
-      ORDER BY name ASC
+      SELECT class_code
+      FROM class_list
+      ORDER BY class_code ASC
     `);
     res.json(rows);
   } catch (err) {
@@ -43,9 +46,9 @@ exports.getCourses = async (req, res) => {
 exports.getProfessors = async (req, res) => {
   try {
     const [rows] = await pool.execute(`
-      SELECT professor_id, name
-      FROM Professor
-      ORDER BY name ASC
+      SELECT professor_name
+      FROM professor_list
+      ORDER BY professor_name ASC
     `);
     res.json(rows);
   } catch (err) {
@@ -56,36 +59,25 @@ exports.getProfessors = async (req, res) => {
 
 // Search tutors by name, subject, or professor taken
 exports.searchTutors = async (req, res) => {
-  const { q } = req.query;
-
-  if (!q || q.trim() === '') {
-    return res.json([]); // return empty if no input
-  }
+  const q = (req.query.q || '').trim();
+  if (!q) return res.json([]);
 
   try {
-    const searchQuery = `%${q}%`;
-    const [rows] = await pool.execute(`
-      SELECT 
-        p.post_id AS id,
-        r.name AS name,
-        p.subject_expertise AS subject,
-        p.availability AS schedule,
-        p.professors_taken AS professor
-      FROM Tutor_Post p
-      JOIN Tutor_Profile tp ON p.tutor_id = tp.tutor_id
-      JOIN Registration_Record r ON tp.tutor_id = r.user_id
-      WHERE p.post_status = 'Accepted'
-        AND (
-          r.name LIKE ?
-          OR p.subject_expertise LIKE ?
-          OR p.professors_taken LIKE ?
-        )
-      ORDER BY r.name ASC
-    `, [searchQuery, searchQuery, searchQuery]);
+    const searchTerm = `%${q.toLowerCase()}%`;
 
-    res.json(rows);
+    const [rows] = await pool.execute(`
+      SELECT professor_name
+      FROM professor_list
+      WHERE LOWER(professor_name) LIKE ?
+      ORDER BY professor_name ASC
+      LIMIT 20
+    `, [searchTerm]);
+
+    // Return array of just names
+    res.json(rows.map(r => r.professor_name));
+
   } catch (err) {
-    console.error('Search error:', err);
-    res.status(500).json({ error: 'DB error during search' });
+    console.error('Search professors error:', err);
+    res.status(500).json({ error: 'DB error' });
   }
 };

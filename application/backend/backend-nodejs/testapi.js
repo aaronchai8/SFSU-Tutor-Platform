@@ -1,11 +1,11 @@
-// test-api.js
+
 require('dotenv').config();
 const express = require('express');
 const mysql = require('mysql2/promise');
 
 const DB_NAME = process.env.DB_NAME || 'Team03';
 
-// *** Use the SAME config you used in init-db.js ***
+
 const dbConfig = {
   host: process.env.DB_HOST || '127.0.0.1',
   user: process.env.DB_USER || 'Team03-dbUser',
@@ -15,7 +15,7 @@ const dbConfig = {
 };
 
 async function main() {
-  // one shared pool
+
   const pool = mysql.createPool({
     ...dbConfig,
     waitForConnections: true,
@@ -26,7 +26,7 @@ async function main() {
   const app = express();
   const PORT = process.env.PORT || 8001;
 
-  // --- Health checks ---
+
   app.get('/api/health', (req, res) => {
     res.json({ status: 'OK', msg: 'Node running', t: new Date().toISOString() });
   });
@@ -41,51 +41,100 @@ async function main() {
     }
   });
 
-  // --- Minimal course dropdown (only class_code) ---
-  // GET /api/courses -> ["CSC 210", "CSC 220", ...]
-  app.get('/api/courses', async (req, res) => {
-    try {
-      // If your table/column names differ, adjust here:
-      // Example options:
-      //   SELECT class_code FROM Course ORDER BY class_code ASC
-      //   SELECT course_id, name FROM Course ORDER BY name ASC
-      const [rows] = await pool.execute(`
-        SELECT class_code
-        FROM class_list
-        ORDER BY class_code ASC
-      `);
-      res.json(rows.map(r => r.class_code));
-    } catch (err) {
-      console.error('Error fetching courses:', err.message);
-      res.status(500).json({ error: 'DB error' });
-    }
-  });
+  
+  // GET /api/courses
+app.get('/api/courses', async (req, res) => {
+  try {
+    const [rows] = await pool.execute(`
+      SELECT class_id, class_code, class_name
+      FROM class_list
+      ORDER BY class_code ASC
+    `);
 
-  // --- Professors search (case-insensitive substring, e.g., 'john' -> 'Alice Johnson') ---
-  // GET /api/professors/search?q=jo
-  app.get('/api/professors/search', async (req, res) => {
-    const q = (req.query.q || '').trim();
-    if (!q) return res.json([]);
-    try {
-      // Most MySQL setups already use a *_ci collation; to force case-insensitive:
-      // Use LOWER() on both sides or append a CI collation explicitly.
-      const like = `%${q.toLowerCase()}%`;
-      const [rows] = await pool.execute(`
-        SELECT professor_name
-        FROM professor_list
-        WHERE LOWER(professor_name) LIKE ?
-        ORDER BY professor_name ASC
-        LIMIT 20
-      `, [like]);
-      res.json(rows.map(r => r.professor_name));
-    } catch (err) {
-      console.error('Search professors error:', err.message);
-      res.status(500).json({ error: 'DB error' });
-    }
-  });
+    // Return objects with both id and label
+    const courses = rows.map(r => ({
+      id: r.class_id,
+      code: r.class_code,
+      name: r.class_name,
+      label: `${r.class_code} — ${r.class_name}`,
+    }));
 
-  // --- Tutors list using ONLY Tutor_Post (as you requested) ---
-  // GET /api/tutors
+    res.json(courses);
+  } catch (err) {
+    console.error('Error fetching courses:', err.message);
+    res.status(500).json({ error: 'DB error' });
+  }
+});
+
+
+  app.get('/api/professors', async (req, res) => {
+  try {
+    const [rows] = await pool.execute(`
+      SELECT professor_id, professor_name
+      FROM professor_list
+      ORDER BY professor_name ASC
+    `);
+
+    // Return clean objects for frontend dropdown + search
+    const professors = rows.map(p => ({
+      id: p.professor_id,
+      name: p.professor_name,
+    }));
+
+    res.json(professors);
+  } catch (err) {
+    console.error('Error fetching professors:', err);
+    res.status(500).json({ error: 'DB error' });
+  }
+});
+
+
+  router.get('/tutors/search', async (req, res) => {
+  const q = req.query.q || '';
+
+  if (!q.trim()) {
+    try {
+      const [rows] = await pool.query("SELECT * FROM tutor_post ORDER BY id DESC");
+      return res.json({
+        results: rows,
+        emptySearch: true
+      });
+    } catch (err) {
+      console.error(err);
+      return res.status(500).json({ error: "Failed to load posts" });
+    }
+  }
+
+  const sql = `
+    SELECT *
+    FROM tutor_post
+    WHERE LOWER(professors_taken) LIKE CONCAT('%', LOWER(?), '%')
+    ORDER BY id DESC;
+  `;
+
+  try {
+    const [rows] = await pool.query(sql, [q]);
+
+    if (rows.length === 0) {
+      return res.json({
+        results: [],
+        notFound: true
+      });
+    }
+
+    res.json({
+      results: rows,
+      notFound: false
+    });
+
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Search failed" });
+  }
+});
+
+
+  
   app.get('/api/tutors', async (req, res) => {
     try {
         const [rows] = await pool.execute(`
@@ -112,13 +161,12 @@ async function main() {
 
   
 
-  // start
   const server = app.listen(PORT, () => {
     console.log(`Test API on http://localhost:${PORT}`);
     console.log(`Health:        http://localhost:${PORT}/api/health`);
     console.log(`DB Health:     http://localhost:${PORT}/api/health/db`);
     console.log(`Courses:       http://localhost:${PORT}/api/courses`);
-    console.log(`Prof search:   http://localhost:${PORT}/api/professors/search?q=ali`);
+    console.log(`Tutor search:   http://localhost:${PORT}/api/tutors/search?q=ali`);
     console.log(`Tutors:        http://localhost:${PORT}/api/tutors`);
    
   });

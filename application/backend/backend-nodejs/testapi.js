@@ -132,7 +132,7 @@ async function main() {
     console.log(`Health:        http://localhost:${PORT}/api/health`);
     console.log(`DB Health:     http://localhost:${PORT}/api/health/db`);
     console.log(`Courses:       http://localhost:${PORT}/api/courses`);
-    console.log(`Prof search:   http://localhost:${PORT}/api/professors/search?q=ali`);
+    console.log(`Prof :   http://localhost:${PORT}/api/professors`);
     console.log(`Tutors:        http://localhost:${PORT}/api/tutors`);
     console.log(`Tutors search: http://localhost:${PORT}/api/tutors/search?q=math`);
   });

@@ -50,7 +50,7 @@ async function main() {
       //   SELECT course_id, name FROM Course ORDER BY name ASC
       const [rows] = await pool.execute(`
         SELECT class_code
-        FROM Course
+        FROM class_list
         ORDER BY class_code ASC
       `);
       res.json(rows.map(r => r.class_code));

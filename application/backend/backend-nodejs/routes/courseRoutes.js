@@ -1,4 +1,3 @@
-// routes/courseRoutes.js
 const router = require("express").Router();
 const pool = require("../db");
 

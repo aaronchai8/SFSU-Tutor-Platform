@@ -8,11 +8,7 @@ router.get("/courses", async (req, res) => {
       FROM class_list
       ORDER BY class_code ASC
     `);
-    res.json(rows.map(r => ({
-        label: `${r.class_code} - ${r.class_name}`,
-        value: r.class_code
-     })));
-
+    res.json(rows);
   } catch {
     res.status(500).json({ error: "DB error" });
   }

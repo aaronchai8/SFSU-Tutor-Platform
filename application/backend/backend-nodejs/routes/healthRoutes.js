@@ -1,17 +1,18 @@
-const express = require('express');
 
-module.exports = (pool) => {
-  const r = express.Router();
+const router = require("express").Router();
+const pool = require("../db");
 
-  r.get('/health/db', async (req, res) => {
-    try {
-      const [rows] = await pool.query('SELECT 1 AS ok');
-      res.json({ ok: rows[0]?.ok === 1 });
-    } catch (e) {
-      console.error(e);
-      res.status(500).json({ ok: false });
-    }
-  });
+router.get("/health", (req, res) => {
+  res.json({ status: "OK", msg: "Node running", time: new Date().toISOString() });
+});
 
-  return r;
-};
+router.get("/health/db", async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT 1 AS ok");
+    res.json({ ok: rows[0]?.ok === 1 });
+  } catch (err) {
+    res.status(500).json({ ok: false, error: err.code || "DB_ERROR" });
+  }
+});
+
+module.exports = router;

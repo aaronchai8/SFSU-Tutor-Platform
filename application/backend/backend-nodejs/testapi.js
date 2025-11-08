@@ -67,7 +67,7 @@ async function main() {
         FROM professor_list
         ORDER BY professor_name ASC
       `);
-      res.json(rows.map(r => r.class_code));
+      res.json(rows.map(r => r.professor_name));
     } catch (err) {
       console.error('professors name error:', err.message);
       res.status(500).json({ error: 'DB error' });

@@ -44,10 +44,7 @@ async function main() {
   
   app.get('/api/courses', async (req, res) => {
     try {
-      // If your table/column names differ, adjust here:
-      // Example options:
-      //   SELECT class_code FROM Course ORDER BY class_code ASC
-      //   SELECT course_id, name FROM Course ORDER BY name ASC
+     
       const [rows] = await pool.execute(`
         SELECT class_code
         FROM class_list
@@ -62,23 +59,17 @@ async function main() {
 
   // --- Professors search (case-insensitive substring, e.g., 'john' -> 'Alice Johnson') ---
   // GET /api/professors/search?q=jo
-  app.get('/api/professors/search', async (req, res) => {
-    const q = (req.query.q || '').trim();
-    if (!q) return res.json([]);
+  app.get('/api/professors', async (req, res) => {
     try {
-      // Most MySQL setups already use a *_ci collation; to force case-insensitive:
-      // Use LOWER() on both sides or append a CI collation explicitly.
-      const like = `%${q.toLowerCase()}%`;
+       //   SELECT course_id, name FROM Course ORDER BY name ASC
       const [rows] = await pool.execute(`
         SELECT professor_name
         FROM professor_list
-        WHERE LOWER(professor_name) LIKE ?
         ORDER BY professor_name ASC
-        LIMIT 20
-      `, [like]);
-      res.json(rows.map(r => r.professor_name));
+      `);
+      res.json(rows.map(r => r.class_code));
     } catch (err) {
-      console.error('Search professors error:', err.message);
+      console.error('professors name error:', err.message);
       res.status(500).json({ error: 'DB error' });
     }
   });

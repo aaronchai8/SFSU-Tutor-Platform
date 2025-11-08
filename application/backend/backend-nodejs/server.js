@@ -6,6 +6,7 @@ const helmet = require('helmet');
 const { limiter } = require('./middleware/rateLimit');
 const routes = require('./routes');            // mounts all /api routes
 const { errorHandler, notFound } = require('./middleware/error'); // tiny built-ins below
+const { pool } = require('./config/database');        // <-- get pool here
 
 const app = express();
 const PORT = process.env.PORT || 8001;

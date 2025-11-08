@@ -1,11 +1,19 @@
+// routes/index.js
 const express = require('express');
-const router = express.Router();
 
-const authRoutes = require('./authRoutes');
+const authRoutes = require('./authRoutes');       
 const userRoutes = require('./userRoutes');
-const tutorRoutes = require('./tutorRoutes');
+const tutorRoutes = require('./tutorRoutes');     
+const createHealthRoutes = require('./healthRoutes'); 
 
-router.use('/', authRoutes);         // /api/register, /api/login
-router.use('/users', userRoutes);    // /api/users, /api/users/me
-router.use('/api', tutorRoutes); 
-module.exports = router;
+module.exports = (pool) => {
+  const router = express.Router();
+
+  
+  router.use('/', createHealthRoutes(pool));
+
+  router.use('/', authRoutes);          
+  router.use('/users', userRoutes);     
+  router.use('/', tutorRoutes);         
+  return router;
+};

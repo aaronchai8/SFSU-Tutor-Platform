@@ -5,7 +5,7 @@ const professors = ref([])
 
 onMounted(async () => {
   try {
-    const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/professors`)
+    const res = await fetch(`/api/professors`)
     if (!res.ok) throw new Error('Failed to fetch professors')
     professors.value = await res.json()
   } catch (err) {

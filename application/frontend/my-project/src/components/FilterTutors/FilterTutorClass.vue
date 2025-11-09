@@ -1,30 +1,34 @@
 <script setup>
-import { computed } from 'vue'
+import { ref, onMounted } from 'vue'
 
-const props = defineProps({
-  tutors: {
-    type: Array,
-    default: () => []
+const courses = ref([])
+
+onMounted(async () => {
+  try {
+    const res = await fetch('http://localhost:8001/api/courses')
+    if (!res.ok) throw new Error('Failed to fetch courses')
+    courses.value = await res.json()
+    console.log('Fetched courses in Vue:', courses.value) // 👈 debug line
+  } catch (err) {
+    console.error('Error fetching courses:', err)
   }
 })
 
 const emit = defineEmits(['update:selected'])
 
-const classes = computed(() => {
-  return [...new Set(props.tutors.map(t => t.subject))]
-})
-
 const onSelect = (event) => {
-  emit('update:selected', event.target.value)
+  const selectedCourse = event.target.value
+  emit('update:selected', selectedCourse)
+  console.log('Selected course:', selectedCourse) // 👈 debug selected value
 }
 </script>
 
 <template>
   <div class="dropdown">
     <select @change="onSelect">
-      <option value="" hidden>Class</option>
-      <option v-for="cls in classes" :key="cls" :value="cls">
-        {{ cls }}
+      <option value="">All Courses</option> <!-- make visible -->
+      <option v-for="course in courses" :key="course.course_id" :value="course.name">
+        {{ course.name }}
       </option>
     </select>
   </div>
@@ -43,7 +47,7 @@ select {
   font-size: 16px;
 }
 
-.dropdown :hover {
+select:hover {
   cursor: pointer;
 }
 </style>

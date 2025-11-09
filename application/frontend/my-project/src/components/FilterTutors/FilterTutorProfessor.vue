@@ -1,18 +1,19 @@
 <script setup>
-import { computed } from 'vue'
+import { ref, onMounted } from 'vue'
 
-const props = defineProps({
-  tutors: {
-    type: Array,
-    default: () => []
+const professors = ref([])
+
+onMounted(async () => {
+  try {
+    const res = await fetch('http://localhost:8001/api/professors')
+    if (!res.ok) throw new Error('Failed to fetch professors')
+    professors.value = await res.json()
+  } catch (err) {
+    console.error('Error fetching professors:', err)
   }
 })
 
 const emit = defineEmits(['update:selected'])
-
-const professors = computed(() => {
-  return [...new Set(props.tutors.map(t => t.professor))]
-})
 
 const onSelect = (event) => {
   emit('update:selected', event.target.value)
@@ -22,7 +23,7 @@ const onSelect = (event) => {
 <template>
   <div class="dropdown">
     <select @change="onSelect">
-      <option value="" hidden>Professor</option>
+      <option value="">All Professors</option> <!-- make visible -->
       <option v-for="prof in professors" :key="prof" :value="prof">
         {{ prof }}
       </option>
@@ -42,6 +43,7 @@ select {
   border: 1px solid #ccc;
   font-size: 16px;
 }
+
 .dropdown :hover {
   cursor: pointer;
 }

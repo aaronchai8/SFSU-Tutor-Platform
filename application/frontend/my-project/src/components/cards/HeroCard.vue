@@ -7,9 +7,11 @@
         <div class="hero-card">
             <h1>EduGator</h1>
             <p>Let us help your studies.</p>
-            <router-link to="/find-tutor" class="find-tutors-button">
-                Find Tutors
-            </router-link>
+            <div>
+                <router-link to="/find-tutor" class="find-tutors-button">
+                    Find Tutors
+                </router-link>
+            </div>
         </div>
         <img src="../../../public/yuh.png" alt="">
     </div>
@@ -49,16 +51,17 @@
     }
 
     .find-tutors-button {
-        padding: 15px 15px;
+        padding: 15px 25px;
         background-color: #253D2C;
         color: white;
         border: none;
         width: 100px;
-        border-radius: 6px;
+        border-radius: 30px;
         text-decoration: none;
         display: inline-block;
         cursor: pointer;
         font-weight: 600;
         text-align: center;
+        font-size: 17px;
     }
 </style>

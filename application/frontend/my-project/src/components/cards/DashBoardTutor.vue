@@ -1,91 +1,82 @@
 <script setup>
-import { ref, onMounted, computed } from 'vue'
-import FilterTutorProfessor from '../FilterTutors/FilterTutorProfessor.vue'
-import FilterTutorClass from '../FilterTutors/FilterTutorClass.vue'
-import TutorCard from './TutorCard.vue'
-import SearchTutorBar from '../FilterTutors/SearchTutorBar.vue'
+import { ref, onMounted, computed } from 'vue';
+import axios from 'axios';
 
-const tutors = ref([])
-const selectedProfessor = ref('')
-const selectedClass = ref('')
+import FilterTutorClass from '../FilterTutors/FilterTutorClass.vue';
+import FilterTutorProfessor from '../FilterTutors/FilterTutorProfessor.vue';
+import SearchTutorBar from '../FilterTutors/SearchTutorBar.vue';
+import TutorCard from './TutorCard.vue';
 
-const API_URL = 'https://your-backend.com/api/tutors'
+// State
+const tutors = ref([]);
+const loading = ref(true);
 
-const loading = ref(true)
-const getTutorsData = async () => {
-  loading.value = true
+// Filters
+const selectedClass = ref('');
+const selectedProfessor = ref('');
+const searchQuery = ref('');
+
+// Fetch all tutors initially
+const fetchTutors = async () => {
+  loading.value = true;
   try {
-    const res = await fetch(API_URL)
-    tutors.value = await res.json()
+    const res = await axios.get('http://localhost:8001/api/tutors');
+    tutors.value = Array.isArray(res.data) ? res.data : [];
   } catch (err) {
-    console.error(err)
+    console.error('Error fetching tutors:', err);
+    tutors.value = [];
   } finally {
-    loading.value = false
+    loading.value = false;
   }
-}
+};
 
-onMounted(getTutorsData)
+onMounted(fetchTutors);
 
+// Computed filtered tutors
 const filteredTutors = computed(() => {
   return tutors.value.filter(tutor => {
-    const matchProfessor = selectedProfessor.value ? tutor.professor === selectedProfessor.value : true
-    const matchClass = selectedClass.value ? tutor.subject === selectedClass.value : true
-    return matchProfessor && matchClass
-  })
-})
+    const matchesClass = selectedClass.value
+      ? tutor.subject.toLowerCase().includes(selectedClass.value.toLowerCase())
+      : true;
+    const matchesProfessor = selectedProfessor.value
+      ? tutor.professor.toLowerCase().includes(selectedProfessor.value.toLowerCase())
+      : true;
+    const matchesSearch = searchQuery.value
+      ? tutor.name.toLowerCase().includes(searchQuery.value.toLowerCase())
+      : true;
+
+    return matchesClass && matchesProfessor && matchesSearch;
+  });
+});
 </script>
 
 <template>
-  <div class="tutorFindDashboard">
-    <h1>Tutors</h1>
+  <div class="tutor-dashboard">
     <div class="filters">
-      <div class="filters-left">
-        <FilterTutorProfessor :tutors="tutors" @update:selected="selectedProfessor = $event" />
-        <FilterTutorClass :tutors="tutors" @update:selected="selectedClass = $event" />
-        <p>{{ filteredTutors.length }} results</p>
-      </div>
-      <SearchTutorBar />
+      <FilterTutorClass @update:selected="selectedClass = $event" />
+      <FilterTutorProfessor @update:selected="selectedProfessor = $event" />
+      <SearchTutorBar @update:searchQuery="searchQuery = $event" />
     </div>
 
     <div v-if="loading">Loading tutors...</div>
     <div v-else>
-      <div v-for="tutor in filteredTutors" :key="tutor.id">
-        <TutorCard :tutor="tutor" />
+      <div v-if="filteredTutors.length === 0">No tutors found.</div>
+      <div v-else class="tutor-list">
+        <TutorCard v-for="tutor in filteredTutors" :key="tutor.id" :tutor="tutor" />
       </div>
     </div>
   </div>
 </template>
 
 <style scoped>
-h1 {
-  font-size: 36px;
-  color: #253D2C;
-  font-weight: 800;
-}
-
-p {
-  font-size: 18px;
-  color: #253D2C;
-  font-weight: 600;
-}
-
 .filters {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.filters-left {
-  display: flex;
-  align-items: center;
   gap: 16px;
-  flex-grow: 1; 
+  margin-bottom: 16px;
 }
-
-.tutorFindDashboard {
+.tutor-list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 0 20px;
+  gap: 12px;
 }
 </style>

@@ -6,25 +6,24 @@ router.get("/tutors", async (req, res) => {
     const [rows] = await pool.execute(`
       SELECT 
         p.post_id AS id,
-        r.name    AS name,
+        r.name AS name,
         p.subject_expertise AS subject,
-        p.availability      AS schedule,
-        p.professors_taken  AS professor
+        p.availability AS schedule,
+        p.professors_taken AS professor
       FROM Tutor_Post p
-      JOIN Tutor_Profile tp 
-        ON p.tutor_id = tp.tutor_id
-      JOIN Registration_Record r 
-        ON tp.tutor_id = r.user_id
+      JOIN Tutor_Profile tp ON p.tutor_id = tp.tutor_id
+      JOIN Registration_Record r ON tp.tutor_id = r.user_id
       WHERE p.post_status = 'Accepted'
       ORDER BY r.name ASC
     `);
 
     res.json(rows);
   } catch (err) {
-    console.error("Error in /tutors:", err);
+    console.error(err);
     res.status(500).json({ error: "DB error" });
   }
 });
+
 
 router.get("/tutors/search", async (req, res) => {
   const q = (req.query.q || "").trim();

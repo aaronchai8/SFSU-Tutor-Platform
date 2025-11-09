@@ -1,12 +1,11 @@
 require("dotenv").config();
 const express = require("express");
-const cors = require("cors");  // ✅ import cors
+const cors = require("cors");
 const app = express();
 const PORT = process.env.PORT || 8001;
 
-// Enable CORS for your frontend
 app.use(cors({
-  origin: "http://localhost:5173"  // replace with your frontend URL
+  origin: process.env.FRONTEND_URL
 }));
 
 app.use(express.json());

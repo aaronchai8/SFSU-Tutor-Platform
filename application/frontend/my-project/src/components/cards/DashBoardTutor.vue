@@ -20,7 +20,7 @@ const searchQuery = ref('');
 const fetchTutors = async () => {
   loading.value = true;
   try {
-    const res = await axios.get('http://localhost:8001/api/tutors');
+    const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/api/tutors`);
     tutors.value = Array.isArray(res.data) ? res.data : [];
   } catch (err) {
     console.error('Error fetching tutors:', err);

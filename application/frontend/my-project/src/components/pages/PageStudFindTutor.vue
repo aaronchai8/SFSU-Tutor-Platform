@@ -21,5 +21,6 @@
 }
 .main-content {
     flex-grow: 1;
+    padding-left: 20px;
 }
 </style>

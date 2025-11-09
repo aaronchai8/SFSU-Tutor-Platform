@@ -52,13 +52,14 @@ const filteredTutors = computed(() => {
 
 <template>
   <div class="tutor-dashboard">
+    <h1>Tutors</h1>
     <div class="filters">
       <FilterTutorClass @update:selected="selectedClass = $event" />
       <FilterTutorProfessor @update:selected="selectedProfessor = $event" />
       <SearchTutorBar @update:searchQuery="searchQuery = $event" />
     </div>
 
-    <div v-if="loading">Loading tutors...</div>
+    <div v-if="loading">Loading tutors</div>
     <div v-else>
       <div v-if="filteredTutors.length === 0">No tutors found.</div>
       <div v-else class="tutor-list">
@@ -73,10 +74,10 @@ const filteredTutors = computed(() => {
   display: flex;
   gap: 16px;
   margin-bottom: 16px;
+  align-items: center;
 }
 .tutor-list {
   display: flex;
-  flex-direction: column;
   gap: 12px;
 }
 </style>

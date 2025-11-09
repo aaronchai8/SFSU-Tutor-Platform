@@ -58,7 +58,6 @@ async function handleLogin() {
   const result = await login(email.value, password.value);
   
   if (result.success) {
-    // Login successful, redirect to home page
     router.push('/');
   }
 }

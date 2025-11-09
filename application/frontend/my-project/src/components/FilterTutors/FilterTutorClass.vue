@@ -5,7 +5,7 @@ const courses = ref([])
 
 onMounted(async () => {
   try {
-    const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/courses`)
+    const res = await fetch(`/api/courses`)
     if (!res.ok) throw new Error('Failed to fetch courses')
     courses.value = await res.json()
     console.log('Fetched courses in Vue:', courses.value)

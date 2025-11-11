@@ -30,12 +30,12 @@ export function useAuth() {
   const isAuthenticated = computed(() => !!token.value && !!user.value);
 
   // Login
-  async function login(email, password) {
+  async function login(email, password, role) {
     loading.value = true;
     error.value = null;
 
     try {
-      const response = await apiLogin(email, password);
+      const response = await apiLogin(email, password, role);
       
       // Save token and user data
       token.value = response.token;
@@ -54,12 +54,12 @@ export function useAuth() {
   }
 
   // Register
-  async function register(name, email, password) {
+  async function register(name, email, password, role) {
     loading.value = true;
     error.value = null;
 
     try {
-      const response = await apiRegister(name, email, password);
+      const response = await apiRegister(name, email, password, role);
       
       // Save token and user data
       token.value = response.token;
@@ -92,7 +92,7 @@ export function useAuth() {
   // Get user data
   async function fetchProfile() {
     if (!token.value) {
-      return { success: false, error: '未登入' };
+      return { success: false, error: 'Not logged in' };
     }
 
     loading.value = true;

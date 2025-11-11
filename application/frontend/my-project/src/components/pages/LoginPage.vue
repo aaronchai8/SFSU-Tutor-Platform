@@ -15,6 +15,21 @@
       </div>
 
       <div class="form-group">
+        <label for="role">Role:</label>
+        <select
+          id="role"
+          v-model="role"
+          required
+          class="role-select"
+        >
+          <option value="">Select a role</option>
+          <option value="student">Student</option>
+          <option value="tutor">Tutor</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+
+      <div class="form-group">
         <label for="password">Password:</label>
         <input
           id="password"
@@ -42,20 +57,31 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { useAuth } from '../../composables/useAuth.js';
 
 const router = useRouter();
-const { login, loading, error, clearError } = useAuth();
+const { login, loading, error: authError, clearError } = useAuth();
 
 const email = ref('');
+const role = ref('');
 const password = ref('');
+const localError = ref('');
+
+const error = computed(() => localError.value || authError.value);
 
 async function handleLogin() {
   clearError();
+  localError.value = '';
   
-  const result = await login(email.value, password.value);
+  // Validate role selection
+  if (!role.value) {
+    localError.value = 'Please select a role';
+    return;
+  }
+  
+  const result = await login(email.value, password.value, role.value);
   
   if (result.success) {
     router.push('/');
@@ -80,12 +106,18 @@ async function handleLogin() {
   font-weight: bold;
 }
 
-.form-group input {
+.form-group input,
+.form-group select {
   width: 100%;
   padding: 8px;
   border: 1px solid #ddd;
   border-radius: 4px;
   box-sizing: border-box;
+}
+
+.role-select {
+  font-size: 16px;
+  cursor: pointer;
 }
 
 button {

@@ -35,18 +35,18 @@ async function apiRequest(endpoint, options = {}) {
 }
 
 // User registration
-export async function register(name, email, password) {
+export async function register(name, email, password, role) {
   return apiRequest('/api/register', {
     method: 'POST',
-    body: { name, email, password },
+    body: { name, email, password, role },
   });
 }
 
 // User login
-export async function login(email, password) {
+export async function login(email, password, role) {
   return apiRequest('/api/login', {
     method: 'POST',
-    body: { email, password },
+    body: { email, password, role },
   });
 }
 
@@ -61,6 +61,36 @@ export async function getProfile() {
 export async function getUsers() {
   return apiRequest('/api/users', {
     method: 'GET',
+  });
+}
+
+// Tutor Requests
+export async function getTutorRequests({ tutorId } = {}) {
+  const query = tutorId ? `?tutor_id=${encodeURIComponent(tutorId)}` : '';
+  return apiRequest(`/api/tutor/requests${query}`, {
+    method: 'GET',
+  });
+}
+
+// Tutor Posts
+export async function getTutorPosts({ tutorId } = {}) {
+  const query = tutorId ? `?tutor_id=${encodeURIComponent(tutorId)}` : '';
+  return apiRequest(`/api/tutor/posts${query}`, {
+    method: 'GET',
+  });
+}
+
+export async function createTutorPost(postData) {
+  return apiRequest('/api/tutor/posts', {
+    method: 'POST',
+    body: postData,
+  });
+}
+
+export async function deleteTutorPost(postId, { tutorId } = {}) {
+  const query = tutorId ? `?tutor_id=${encodeURIComponent(tutorId)}` : '';
+  return apiRequest(`/api/tutor/posts/${postId}${query}`, {
+    method: 'DELETE',
   });
 }
 

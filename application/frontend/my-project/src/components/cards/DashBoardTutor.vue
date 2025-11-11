@@ -32,22 +32,30 @@ const fetchTutors = async () => {
 
 onMounted(fetchTutors);
 
-// Computed filtered tutors
+// Computed filtered tutors (updated to search across name, subject, and professor)
 const filteredTutors = computed(() => {
   return tutors.value.filter(tutor => {
     const matchesClass = selectedClass.value
       ? tutor.subject.toLowerCase().includes(selectedClass.value.toLowerCase())
       : true;
+
     const matchesProfessor = selectedProfessor.value
       ? tutor.professor.toLowerCase().includes(selectedProfessor.value.toLowerCase())
       : true;
+
     const matchesSearch = searchQuery.value
-      ? tutor.name.toLowerCase().includes(searchQuery.value.toLowerCase())
+      ? (
+          tutor.name.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
+          tutor.subject.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
+          tutor.professor.toLowerCase().includes(searchQuery.value.toLowerCase())
+        )
       : true;
 
     return matchesClass && matchesProfessor && matchesSearch;
   });
 });
+
+
 </script>
 
 <template>

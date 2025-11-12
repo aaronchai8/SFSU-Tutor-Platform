@@ -1,10 +1,10 @@
 <template>
+  <Nav/>
   <div class="register-page">
-    <h1>Register</h1>
+    <h1>Sign Up</h1>
     
     <form @submit.prevent="handleRegister">
       <div class="form-group">
-        <label for="name">Name:</label>
         <input
           id="name"
           v-model="name"
@@ -12,41 +12,48 @@
           required
           minlength="2"
           maxlength="100"
-          placeholder="Enter your name"
+          placeholder="Full Name"
         />
       </div>
 
       <div class="form-group">
-        <label for="email">Email (@sfsu.edu):</label>
         <input
           id="email"
           v-model="email"
           type="email"
           required
-          placeholder="yourname@sfsu.edu"
+          placeholder="School Email"
         />
       </div>
 
       <div class="form-group">
-        <label for="password">Password:</label>
         <input
           id="password"
           v-model="password"
           type="password"
           required
           minlength="6"
-          placeholder="At least 6 characters"
+          placeholder="Password"
         />
       </div>
 
       <div class="form-group">
-        <label for="confirmPassword">Confirm Password:</label>
         <input
           id="confirmPassword"
           v-model="confirmPassword"
           type="password"
           required
-          placeholder="Enter your password again"
+          placeholder="Re-Type Password"
+        />
+      </div>
+
+      <div class="form-group">
+        <input
+          id="confirmPassword"
+          v-model="confirmPassword"
+          type="password"
+          required
+          placeholder="Role"
         />
       </div>
 
@@ -69,6 +76,7 @@
 <script setup>
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
+import Nav from '../Nav.vue';
 import { useAuth } from '../../composables/useAuth.js';
 
 const router = useRouter();
@@ -105,9 +113,9 @@ async function handleRegister() {
 
 <style scoped>
 .register-page {
-  max-width: 400px;
-  margin: 50px auto;
   padding: 20px;
+  height: calc(100vh - 80px);
+  background-color: #F5F9F1;
 }
 
 .form-group {

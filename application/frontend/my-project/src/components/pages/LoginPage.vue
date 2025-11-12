@@ -1,27 +1,25 @@
 <template>
+  <Nav/>
   <div class="login-page">
     <h1>Login</h1>
     
     <form @submit.prevent="handleLogin">
       <div class="form-group">
-        <label for="email">Email (@sfsu.edu):</label>
         <input
           id="email"
           v-model="email"
           type="email"
           required
-          placeholder="yourname@sfsu.edu"
+          placeholder="School Email"
         />
       </div>
-
       <div class="form-group">
-        <label for="password">Password:</label>
         <input
           id="password"
           v-model="password"
           type="password"
           required
-          placeholder="Enter your password"
+          placeholder="Password"
         />
       </div>
 
@@ -30,7 +28,7 @@
       </div>
 
       <button type="submit" :disabled="loading">
-        {{ loading ? 'Logging in...' : 'Login' }}
+        {{ loading ? 'Logging In' : 'Login' }}
       </button>
     </form>
 
@@ -44,6 +42,7 @@
 <script setup>
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
+import Nav from '../Nav.vue';
 import { useAuth } from '../../composables/useAuth.js';
 
 const router = useRouter();
@@ -65,24 +64,21 @@ async function handleLogin() {
 
 <style scoped>
 .login-page {
-  max-width: 400px;
-  margin: 50px auto;
-  padding: 20px;
-}
-
-.form-group {
-  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: calc(100vh - 80px);
+  background-color: #F5F9F1;
 }
 
 .form-group label {
   display: block;
   margin-bottom: 5px;
-  font-weight: bold;
 }
 
 .form-group input {
   width: 100%;
-  padding: 8px;
+  padding: 14px;
   border: 1px solid #ddd;
   border-radius: 4px;
   box-sizing: border-box;

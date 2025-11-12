@@ -3,12 +3,14 @@ import HomePage from '../src/components/pages/HomePage.vue'
 import PageStudFindTutor from '../src/components/pages/PageStudFindTutor.vue'
 import LoginPage from '../src/components/pages/LoginPage.vue'
 import RegisterPage from '../src/components/pages/RegisterPage.vue'
+import TutorNewPost from '../src/components/pages/TutorNewPost.vue'
 
 const routes = [
   { path: '/', name: 'home', component: HomePage },
   { path: '/find-tutor', name: 'findTutor', component: PageStudFindTutor },
   { path: '/login', name: 'login', component: LoginPage },
-  { path: '/register', name: 'register', component: RegisterPage }
+  { path: '/register', name: 'register', component: RegisterPage },
+  { path: '/tutor/new-post', name: 'tutorNewPost', component: TutorNewPost }
 ]
 
 const router = createRouter({

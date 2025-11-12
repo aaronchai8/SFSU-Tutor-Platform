@@ -1,7 +1,7 @@
 <script setup>
     import DashBoardTutor from '../cards/DashBoardTutor.vue';
     import Nav from '../Nav.vue';
-    import UserSideDashboard from '../UserSideDashboard.vue';
+    import UserSideDashboard from '../SideComponents/UserSideDashboard.vue';
 </script>
 
 <template>

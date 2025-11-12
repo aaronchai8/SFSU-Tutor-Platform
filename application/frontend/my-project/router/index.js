@@ -6,13 +6,16 @@ import RegisterPage from '../src/components/pages/RegisterPage.vue'
 import TutorNewPost from '../src/components/pages/TutorNewPost.vue'
 import AdminRequestPage from '../src/components/pages/AdminRequestPage.vue'
 
+import ProfilePage from '../src/components/pages/ProfilePage.vue'
+
 const routes = [
   { path: '/', name: 'home', component: HomePage },
   { path: '/find-tutor', name: 'findTutor', component: PageStudFindTutor },
   { path: '/login', name: 'login', component: LoginPage },
   { path: '/register', name: 'register', component: RegisterPage },
   { path: '/tutor/new-post', name: 'tutorNewPost', component: TutorNewPost },
-  { path: '/admin-request', name: 'adminRequest', component: AdminRequestPage }
+  { path: '/admin-request', name: 'adminRequest', component: AdminRequestPage },
+  { path: '/profile', name: 'profile', component: ProfilePage }
 ]
 
 const router = createRouter({

@@ -58,7 +58,7 @@ import AdminUserSideDashboard from '../SideComponents/AdminUserSideDashboard.vue
   align-items: center;
 }
 
-/* Page title */
+<!-- Page title -->
 .page-title {
   width: 100%;
   max-width: 1100px;
@@ -68,7 +68,7 @@ import AdminUserSideDashboard from '../SideComponents/AdminUserSideDashboard.vue
   margin: 0 0 16px;
 }
 
-/* Request card */
+<!-- Request card -->
 .request-card {
   width: 100%;
   max-width: 1100px;
@@ -81,7 +81,7 @@ import AdminUserSideDashboard from '../SideComponents/AdminUserSideDashboard.vue
   gap: 16px;
 }
 
-/* Header row: tutor name + buttons */
+<!-- Tutor name (left) , buttons (right) -->
 .request-header {
   display: flex;
   align-items: center;
@@ -89,7 +89,7 @@ import AdminUserSideDashboard from '../SideComponents/AdminUserSideDashboard.vue
   gap: 16px;
 }
 
-/* Tutor name styling */
+<!-- Tutor name styling -->
 .tutor-name {
   font-size: 20px;
   font-weight: 700;
@@ -97,13 +97,13 @@ import AdminUserSideDashboard from '../SideComponents/AdminUserSideDashboard.vue
   margin: 0;
 }
 
-/* Buttons container */
+<!-- Buttons container -->
 .actions {
   display: flex;
   gap: 12px;
 }
 
-/* Shared button styles */
+<!-- Button styles -->
 .btn {
   border-radius: 9999px;
   padding: 8px 20px;
@@ -117,7 +117,7 @@ import AdminUserSideDashboard from '../SideComponents/AdminUserSideDashboard.vue
     transform 0.1s ease;
 }
 
-/* Accept */
+<!-- Accept -->
 .btn-accept {
   background-color: #ffffff;
   color: #253d2c;
@@ -129,7 +129,7 @@ import AdminUserSideDashboard from '../SideComponents/AdminUserSideDashboard.vue
   transform: translateY(-1px);
 }
 
-/* Deny */
+<!-- Deny -->
 .btn-deny {
   background-color: #d9d9d9;
   color: #253d2c;
@@ -140,7 +140,7 @@ import AdminUserSideDashboard from '../SideComponents/AdminUserSideDashboard.vue
   transform: translateY(-1px);
 }
 
-/* Request details */
+<!-- Request details -->
 .request-info {
   display: flex;
   flex-direction: column;

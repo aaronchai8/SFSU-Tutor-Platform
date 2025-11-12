@@ -10,7 +10,10 @@ const routes = [
   { path: '/find-tutor', name: 'findTutor', component: PageStudFindTutor },
   { path: '/login', name: 'login', component: LoginPage },
   { path: '/register', name: 'register', component: RegisterPage },
-  { path: '/tutor/new-post', name: 'tutorNewPost', component: TutorNewPost }
+  { path: '/tutor/new-post', name: 'tutorNewPost', component: TutorNewPost },
+  { path: '/admin-request', name: 'adminRequest', component: () => import('../src/components/pages/AdminRequestPage.vue') }
+
+  
 ]
 
 const router = createRouter({

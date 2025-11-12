@@ -4,14 +4,16 @@ const pool = require("../db");
 router.get("/courses", async (req, res) => {
   try {
     const [rows] = await pool.execute(`
-      SELECT class_code, class_name
-      FROM class_list
-      ORDER BY class_code ASC
+      SELECT course_id, name
+      FROM Course
+      ORDER BY name ASC
     `);
     res.json(rows);
-  } catch {
+  } catch (err) {
+    console.error("DB error:", err);
     res.status(500).json({ error: "DB error" });
   }
 });
 
 module.exports = router;
+

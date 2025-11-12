@@ -1,11 +1,19 @@
 <script setup>
-
+    import SelectedButton from '../buttons/SelectedButton.vue';
 </script>
 
 <template>
   <nav class="UserSideDashboardApp">
-    <h2>Roles</h2>
-    <h2>Request Status</h2>
+    <div class="role-selection">
+        <h2>Selected Roles</h2>
+        <SelectedButton :isSelected="false">Student</SelectedButton>
+        <SelectedButton :isSelected="true">tutor</SelectedButton>
+    </div>
+    <div class="request-status">
+        <h2>Request Status</h2>
+        <p>Denied: Tutor name</p>
+        <p>Accepted: Tutor name</p>
+    </div>
   </nav>
 </template>
 
@@ -14,7 +22,8 @@
         width: 250px;
         background-color: #F5F9F1;
         height: calc(100vh - 80px);
-        padding: 0 20px;
+        padding: 20px 20px;
+        margin: 0;
         display: flex;
         flex-direction: column;
         gap: 24px;
@@ -23,6 +32,29 @@
     h2{
         color: #253D2C;
         font-size: 24px;
+        margin: 0;
+    }
+
+    .role-selection {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .request-status p {
+        font-size: 18px;
+        color: white;
+        font-weight: 600;
+        background-color: #253D2C;
+        padding: 6px 12px;
+        border-radius: 4px;
+        margin: 0;
+    }
+
+    .request-status {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
     }
 
 </style>

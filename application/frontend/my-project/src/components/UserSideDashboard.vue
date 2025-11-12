@@ -11,7 +11,7 @@
 
 <style scoped>
     .UserSideDashboardApp {
-        width: 250px;
+        width: 320px;
         background-color: #F5F9F1;
         height: calc(100vh - 80px);
         padding: 0 20px;

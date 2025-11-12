@@ -48,7 +48,7 @@ const filteredTutors = computed(() => {
     </div>
 
     <div v-if="loading">Loading tutors...</div>
-    <div v-else>
+    <div v-else  class="tutor-cards">
       <div v-for="tutor in filteredTutors" :key="tutor.id">
         <TutorCard :tutor="tutor" />
       </div>
@@ -87,5 +87,11 @@ p {
   flex-direction: column;
   gap: 16px;
   padding: 0 20px;
+}
+
+.tutor-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* exactly 4 per row */
+  gap: 20px; /* spacing between cards */
 }
 </style>

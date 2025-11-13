@@ -6,8 +6,20 @@
   <nav class="NaviagationApp">
     <router-link to="/" class="app-title">EduGator</router-link>
     <div class="nav-links">
-        <router-link to="/login" class="nav-link">Login</router-link>
+      <div class="search-box">
+        <input
+        type="text"
+        v-model="searchQuery"
+        placeholder="Search Tutor Assistant"
+        class="search-input"
+        />
+      </div>
+
         <router-link to="/register" class="nav-link">Sign Up</router-link>
+        <router-link to="/login" class="nav-link">Login</router-link>
+        <router-link to="/user" class="nav-link">Jet</router-link>
+
+
     </div>
   </nav>
 </template>
@@ -28,6 +40,20 @@
     display: flex;
     gap: 24px;
     align-items: center;
+}
+
+.search-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 300px;
+}
+
+.search-input {
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
 }
 
 .app-title {

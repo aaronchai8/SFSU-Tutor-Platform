@@ -1,6 +1,6 @@
 <script setup>
 import Nav from '../Nav.vue'
-import UserSideDashboard from '../UserSideDashboard.vue'
+import UserSideDashboard from '../SideComponents/TutorUserSideDashboard.vue';
 import TutorProfile from '../cards/TutorProfile.vue'
 
 // Added a dummy just to test display

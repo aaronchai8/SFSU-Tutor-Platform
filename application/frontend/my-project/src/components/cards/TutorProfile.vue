@@ -60,8 +60,10 @@ const props = defineProps({
     background-color: #F5F9F1;
     padding: 16px;
     border-radius: 8px;
-    min-height: 400px;
-    height: fit-content;
+    min-height: calc(100vh - 80px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
 }
 
 .right-column h2 {
@@ -83,7 +85,8 @@ const props = defineProps({
     display: flex;
     flex-direction: column;
     gap: 12px;
-
+    margin-left: 240px;
+    margin-top: 50px;
     max-width: 500px;
     word-wrap: break-word;
 }
@@ -99,13 +102,6 @@ const props = defineProps({
 .tutor-info {
     background-color: #68BA7F;
     color: #253D2C;
-}
-
-.profile-pic {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    margin-top: 10px;
 }
 
 .post-info {

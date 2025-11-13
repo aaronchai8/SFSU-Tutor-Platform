@@ -46,8 +46,7 @@ import AdminUserSideDashboard from '../SideComponents/AdminUserSideDashboard.vue
 .admin-layout {
   display: grid;
   grid-template-columns: 310px 1fr;
-  gap: 12px;
-  padding: 16px 12px 40px;
+  padding: 16px 10px;
   background-color: #f4f4f4;
   min-height: calc(100vh - 80px);
 }
@@ -78,7 +77,7 @@ import AdminUserSideDashboard from '../SideComponents/AdminUserSideDashboard.vue
   padding: 16px 20px 20px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 6px;
 }
 
 /* Tutor name + buttons header row */
@@ -86,12 +85,12 @@ import AdminUserSideDashboard from '../SideComponents/AdminUserSideDashboard.vue
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 1px;
 }
 
 /* Tutor name styling */
 .tutor-name {
-  font-size: 20px;
+  font-size: 25px;
   font-weight: 700;
   color: #253d2c;
   margin: 0;
@@ -103,41 +102,36 @@ import AdminUserSideDashboard from '../SideComponents/AdminUserSideDashboard.vue
   gap: 12px;
 }
 
-/* Shared button styles */
-.btn {
-  border-radius: 9999px;
-  padding: 8px 20px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition:
-    background-color 0.15s ease,
-    color 0.15s ease,
-    box-shadow 0.15s ease,
-    transform 0.1s ease;
-}
-
 /* Accept */
 .btn-accept {
-  background-color: #ffffff;
-  color: #253d2c;
-  border: 1px solid #253d2c;
-}
-.btn-accept:hover {
-  background-color: #253d2c;
-  color: #ffffff;
-  transform: translateY(-1px);
+  padding: 8px 15px;
+  background-color: #253D2C;
+  color: white;
+  border: none;
+  width: auto;
+  border-radius: 30px;
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+  font-weight: 600;
+  text-align: center;
+  font-size: 17px;
 }
 
 /* Deny */
 .btn-deny {
-  background-color: #d9d9d9;
-  color: #253d2c;
-  border: none;
-}
-.btn-deny:hover {
-  background-color: #b0b0b0;
-  transform: translateY(-1px);
+  padding: 8px 15px;
+  background-color: #F5F9F1;
+  color: #253D2C;
+  border: 2px solid #253D2C;
+  width: auto;
+  border-radius: 30px;
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+  font-weight: 600;
+  text-align: center;
+  font-size: 17px;
 }
 
 /* Request details */

@@ -6,8 +6,8 @@
   <nav class="UserSideDashboardApp">
     <div class="role-selection">
         <h2>Selected Roles</h2>
-        <SelectedButton :isSelected="false">Student</SelectedButton>
-        <SelectedButton :isSelected="true">tutor</SelectedButton>
+        <SelectedButton :isSelected="true">Student</SelectedButton>
+        <SelectedButton :isSelected="false">tutor</SelectedButton>
     </div>
     <div class="request-status">
         <h2>Request Status</h2>

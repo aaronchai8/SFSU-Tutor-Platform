@@ -18,22 +18,11 @@
 
 <template>
   <nav class="UserSideDashboardApp">
-    <!-- User Avatar -->
-    <div class="user-avatar">
-        <div class="avatar-circle">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="#253D2C"/>
-                <path d="M12 14C7.58172 14 4 16.6863 4 20V22H20V20C20 16.6863 16.4183 14 12 14Z" fill="#253D2C"/>
-            </svg>
-        </div>
-    </div>
-
     <!-- Role Selection -->
     <div class="role-selection">
         <h2>Selected Roles</h2>
         <SelectedButton :isSelected="false">Student</SelectedButton>
         <SelectedButton :isSelected="true">Tutor</SelectedButton>
-        <SelectedButton :isSelected="false">Admin</SelectedButton>
     </div>
 
     <!-- My Tutor Posts -->
@@ -66,24 +55,6 @@
         display: flex;
         flex-direction: column;
         gap: 24px;
-    }
-
-    .user-avatar {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        margin-bottom: 8px;
-    }
-
-    .avatar-circle {
-        width: 60px;
-        height: 60px;
-        border-radius: 50%;
-        background-color: #E8F5E9;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        border: 2px solid #253D2C;
     }
 
     h2{

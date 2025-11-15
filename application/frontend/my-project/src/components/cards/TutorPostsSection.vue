@@ -1,8 +1,8 @@
 <script setup>
 import { ref, computed, watch } from 'vue';
-import FillForm from './FormsComponents/FillForm.vue';
-import DropdownForm from './FormsComponents/DropdownForm.vue';
-import InputForm from './FormsComponents/InputForm.vue';
+import FillForm from '../FormsComponents/FillForm.vue';
+import DropdownForm from '../FormsComponents/DropdownForm.vue';
+import InputForm from '../FormsComponents/InputForm.vue';
 
 const props = defineProps({
     selectedPost: {

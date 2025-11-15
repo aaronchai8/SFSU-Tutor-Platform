@@ -2,8 +2,8 @@
 import { ref, onMounted } from 'vue';
 import Nav from '../Nav.vue';
 import TutorUserSideDashboard from '../SideComponents/TutorUserSideDashboard.vue';
-import TutorRequestList from '../TutorRequestList.vue';
-import TutorPostsSection from '../TutorPostsSection.vue';
+import TutorRequestList from '../cards/TutorRequestList.vue';
+import TutorPostsSection from '../cards/TutorPostsSection.vue';
 
 // Mock data for tutor posts
 const tutorPosts = ref([

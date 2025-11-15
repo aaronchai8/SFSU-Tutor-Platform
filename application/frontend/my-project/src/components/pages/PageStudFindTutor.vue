@@ -5,7 +5,7 @@
 </script>
 
 <template>
-    <Nav />
+    <Nav :showAuthLinks="false" />
     <div class="dashboard-container">
         <UserSideDashboard />
         <div class="main-content"> 

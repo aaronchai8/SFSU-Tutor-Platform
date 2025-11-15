@@ -39,4 +39,20 @@ const props = defineProps({
   font-size: 18px;
   font-weight: 600;
 }
+
+@media (max-width: 768px) {
+  .tutor-card {
+    width: 100%;
+    padding: 16px;
+  }
+
+  .tutor-card h2 {
+    font-size: 20px;
+  }
+
+  .tutor-card p {
+    font-size: 16px;
+  }
+}
+
 </style>

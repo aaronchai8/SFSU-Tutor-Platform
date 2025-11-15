@@ -2,7 +2,7 @@
   <button
     class="select-btn"
     :class="{ selected: isSelected }"
-    @click.prevent
+    @click="$emit('click', $event)"
   >
     <slot/>
   </button>
@@ -15,6 +15,8 @@
         default: false
     }
     })
+
+    defineEmits(['click'])
 </script>
 
 <style scoped>

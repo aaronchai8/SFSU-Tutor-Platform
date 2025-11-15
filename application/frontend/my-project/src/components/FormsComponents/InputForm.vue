@@ -6,6 +6,8 @@
       class="notes-input"
       :placeholder="placeholder"
       :rows="rows"
+      :value="modelValue"
+      @input="$emit('update:modelValue', $event.target.value)"
     ></textarea>
   </div>
 </template>
@@ -23,8 +25,14 @@ defineProps({
   rows: {
     type: Number,
     default: 5
+  },
+  modelValue: {
+    type: String,
+    default: ''
   }
 })
+
+defineEmits(['update:modelValue'])
 </script>
 
 <style scoped>

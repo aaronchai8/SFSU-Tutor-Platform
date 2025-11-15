@@ -4,6 +4,8 @@
       :id="id"
       type="text"
       :placeholder="placeholder"
+      :value="modelValue"
+      @input="$emit('update:modelValue', $event.target.value)"
     />
   </div>
 </template>
@@ -17,8 +19,14 @@ defineProps({
   placeholder: {
     type: String,
     default: ''
+  },
+  modelValue: {
+    type: String,
+    default: ''
   }
 })
+
+defineEmits(['update:modelValue'])
 </script>
 
 <style scoped>

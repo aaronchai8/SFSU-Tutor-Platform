@@ -79,8 +79,9 @@ h1 {
   font-weight: 800;
   color: #253D2C;
 }
+
 .form-group {
-  margin-bottom: 15px;
+  margin-bottom: 16px;
 }
 
 .form-group label {
@@ -91,12 +92,17 @@ h1 {
 }
 
 .form-group input {
-  width: 100%;
-  padding: 8px;
+  width: 120%;
+  padding: 10px;
   border: 1px solid #ddd;
   border-radius: 8px;
   box-sizing: border-box;
+  background: #fff;
   color: #253D2C;
+  font-size: 15px;
+  outline: none;
+
+
 }
 
 .form-group input::placeholder {

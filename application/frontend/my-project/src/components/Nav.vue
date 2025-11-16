@@ -6,19 +6,12 @@
   <nav class="NaviagationApp">
     <router-link to="/" class="app-title">EduGator</router-link>
     <div class="nav-links">
-      <div class="search-box">
-        <input
-        type="text"
-        v-model="searchQuery"
-        placeholder="Search Tutor Assistant"
-        class="search-input"
-        />
-      </div>
 
+        <router-link to="/apply" class="nav-link">Apply </router-link>
+        <router-link to="/find-tutor" class="nav-link">Find Tutor</router-link>
         <router-link to="/register" class="nav-link">Sign Up</router-link>
         <router-link to="/login" class="nav-link">Login</router-link>
         <router-link to="/user" class="nav-link">Jet</router-link>
-
 
     </div>
   </nav>

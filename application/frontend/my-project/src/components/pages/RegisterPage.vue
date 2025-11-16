@@ -142,12 +142,14 @@ h1 {
 }
 
 .form-group input {
-  width: 100%;
+  width: 120%;
   padding: 8px;
   border: 1px solid #ddd;
-  border-radius: 4px;
+  border-radius: 8px;
   box-sizing: border-box;
   color: #253D2C;
+  font-size: 15px;
+  outline: none;
 
 }
 

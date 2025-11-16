@@ -5,6 +5,8 @@
             id="availability"
             name="availability"
             data-role="availability-select"
+            :value="modelValue"
+            @change="$emit('update:modelValue', $event.target.value)"
         >
             <option value="">Select your availability</option>
             <option value="mon-wed-evening">Mon/Wed 6–9pm</option>
@@ -15,6 +17,17 @@
         </select>
     </div>
 </template>
+
+<script setup>
+defineProps({
+    modelValue: {
+        type: String,
+        default: ''
+    }
+})
+
+defineEmits(['update:modelValue'])
+</script>
 
 <style scoped>
     .field {

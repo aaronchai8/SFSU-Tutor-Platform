@@ -1,5 +1,12 @@
 <script setup>
+    import { useRouter } from 'vue-router';
     import SelectedButton from '../buttons/SelectedButton.vue';
+
+    const router = useRouter();
+
+    const navigateToTutor = () => {
+        router.push('/tutor/dashboard');
+    };
 </script>
 
 <template>
@@ -7,7 +14,7 @@
     <div class="role-selection">
         <h2>Selected Roles</h2>
         <SelectedButton :isSelected="true">Student</SelectedButton>
-        <SelectedButton :isSelected="false">tutor</SelectedButton>
+        <SelectedButton :isSelected="false" @click="navigateToTutor">Tutor</SelectedButton>
     </div>
     <div class="request-status">
         <h2>Request Status</h2>

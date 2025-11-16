@@ -89,4 +89,19 @@ const filteredTutors = computed(() => {
    grid-template-columns: repeat(4, 1fr);
   gap: 12px;
 }
+
+/* Tablet */
+@media (max-width: 768px) {
+  .tutor-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Phone */
+@media (max-width: 480px) {
+  .tutor-list {
+    grid-template-columns: 1fr;
+  }
+}
+
 </style>

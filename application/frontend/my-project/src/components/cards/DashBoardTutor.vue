@@ -85,7 +85,7 @@ const filteredTutors = computed(() => {
   align-items: center;
 }
 .tutor-list {
-  display: flex;
+  display: grid;
    grid-template-columns: repeat(4, 1fr);
   gap: 12px;
 }

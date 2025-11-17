@@ -4,6 +4,7 @@ import PageStudFindTutor from '../src/components/pages/PageStudFindTutor.vue'
 import LoginPage from '../src/components/pages/LoginPage.vue'
 import RegisterPage from '../src/components/pages/RegisterPage.vue'
 import TutorNewPost from '../src/components/pages/TutorNewPost.vue'
+import TutorDashboard from '../src/components/pages/TutorDashboard.vue'
 import AdminRequestPage from '../src/components/pages/AdminRequestPage.vue'
 
 import ProfilePage from '../src/components/pages/ProfilePage.vue'
@@ -14,14 +15,19 @@ const routes = [
   { path: '/login', name: 'login', component: LoginPage },
   { path: '/register', name: 'register', component: RegisterPage },
   { path: '/tutor/new-post', name: 'tutorNewPost', component: TutorNewPost },
+  { path: '/logout', name: 'logout', redirect: '/' }
+
+  { path: '/tutor/dashboard', name: 'tutorDashboard', component: TutorDashboard },
   { path: '/admin-request', name: 'adminRequest', component: AdminRequestPage },
   { path: '/profile', name: 'profile', component: ProfilePage }
 ]
+
 
 const router = createRouter({
   history: createWebHistory(),
   routes
 })
+
 
 //protect routes that require authentication
 router.beforeEach((to, from, next) => {
@@ -33,6 +39,13 @@ router.beforeEach((to, from, next) => {
     next('/')
     return
   }
+
+ if (to.name === 'logout') {
+    localStorage.removeItem('token')
+    next()
+    return
+  }
+ 
 
   next()
 })

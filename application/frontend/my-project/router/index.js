@@ -6,7 +6,6 @@ import RegisterPage from '../src/components/pages/RegisterPage.vue'
 import TutorNewPost from '../src/components/pages/TutorNewPost.vue'
 import TutorDashboard from '../src/components/pages/TutorDashboard.vue'
 import AdminRequestPage from '../src/components/pages/AdminRequestPage.vue'
-
 import ProfilePage from '../src/components/pages/ProfilePage.vue'
 import ApplyPage from '../src/components/pages/ApplyPage.vue'
 
@@ -17,10 +16,9 @@ const routes = [
   { path: '/register', name: 'register', component: RegisterPage },
   { path: '/tutor/new-post', name: 'tutorNewPost', component: TutorNewPost },
   { path: '/logout', name: 'logout', redirect: '/' },
-
   { path: '/tutor/dashboard', name: 'tutorDashboard', component: TutorDashboard },
   { path: '/admin-request', name: 'adminRequest', component: AdminRequestPage },
-  { path: '/profile', name: 'profile', component: ProfilePage }
+  { path: '/profile', name: 'profile', component: ProfilePage },
   { path: '/apply', name: 'ApplyTutor', component: ApplyPage }
 
 ]

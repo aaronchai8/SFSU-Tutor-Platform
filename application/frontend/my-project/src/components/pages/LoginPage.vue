@@ -40,8 +40,6 @@
 </template>
 
 <script setup>
-import Nav from '../Nav.vue';
-import UserSideDashboard from '../UserSideDashboard.vue';
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import Nav from '../Nav.vue';

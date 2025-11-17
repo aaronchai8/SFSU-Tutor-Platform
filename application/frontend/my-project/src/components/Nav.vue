@@ -12,9 +12,6 @@ const props = defineProps({
   <nav class="NaviagationApp">
     <router-link to="/" class="app-title">EduGator</router-link>
     <div class="nav-links"v-if="showAuthLinks">
-        <router-link to="/login" class="nav-link">Login</router-link>
-    <div class="nav-links">
-
         <router-link to="/apply" class="nav-link">Apply </router-link>
         <router-link to="/find-tutor" class="nav-link">Find Tutor</router-link>
         <router-link to="/register" class="nav-link">Sign Up</router-link>

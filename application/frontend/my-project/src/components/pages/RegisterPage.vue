@@ -1,5 +1,5 @@
 <template>
-     <Nav />
+  <Nav />
   <div class="register-page">
     <h1>Sign Up</h1>
     
@@ -47,16 +47,7 @@
         />
       </div>
 
-      <div class="form-group">
-        <input
-          id="confirmPassword"
-          v-model="confirmPassword"
-          type="password"
-          required
-          placeholder="Role"
-        />
-      </div>
-
+      <!-- Fixed Role input -->
       <div class="form-group">
         <label for="role">Role:</label>
         <select id="role" v-model="role" required>
@@ -83,7 +74,6 @@
 </template>
 
 <script setup>
-import Nav from '../Nav.vue';
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import Nav from '../Nav.vue';
@@ -96,6 +86,7 @@ const name = ref('');
 const email = ref('');
 const password = ref('');
 const confirmPassword = ref('');
+const role = ref(''); // added role ref
 
 async function handleRegister() {
   clearError();
@@ -112,7 +103,7 @@ async function handleRegister() {
     return;
   }
 
-  const result = await register(name.value, email.value, password.value);
+  const result = await register(name.value, email.value, password.value, role.value);
   
   if (result.success) {
     // Registration successful, redirect to home page
@@ -124,7 +115,6 @@ async function handleRegister() {
 <style scoped>
 .register-page {
   padding: 20px;
-  
 }
 
 h1 {
@@ -142,12 +132,11 @@ h1 {
   display: block;
   margin-bottom: 5px;
   font-weight: bold;
-  color: #253D2C;
-
 }
 
-.form-group input {
-  width: 120%;
+.form-group input,
+.form-group select {
+  width: 100%;
   padding: 8px;
   border: 1px solid #ddd;
   border-radius: 8px;
@@ -155,7 +144,6 @@ h1 {
   color: #253D2C;
   font-size: 15px;
   outline: none;
-
 }
 
 button {
@@ -192,6 +180,5 @@ button:hover:not(:disabled) {
 p {
   margin-top: 20px;
   text-align: center;
-  
 }
 </style>

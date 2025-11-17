@@ -1,5 +1,5 @@
 <template>
-  <Nav/>
+  <Nav />
   <div class="login-page">
     <h1>Login</h1>
     
@@ -40,6 +40,8 @@
 </template>
 
 <script setup>
+import Nav from '../Nav.vue';
+import UserSideDashboard from '../UserSideDashboard.vue';
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import Nav from '../Nav.vue';
@@ -64,35 +66,60 @@ async function handleLogin() {
 
 <style scoped>
 .login-page {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  height: calc(100vh - 80px);
-  background-color: #F5F9F1;
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 20px;
+}
+
+h1 {
+  margin: 8px 0 24px;
+  font-size: 28px;
+  font-weight: 800;
+  color: #253D2C;
+}
+
+.form-group {
+  margin-bottom: 16px;
 }
 
 .form-group label {
   display: block;
   margin-bottom: 5px;
+  font-weight: bold;
+  color: #253D2C;
 }
 
 .form-group input {
-  width: 100%;
-  padding: 14px;
+  width: 120%;
+  padding: 10px;
   border: 1px solid #ddd;
-  border-radius: 4px;
+  border-radius: 8px;
   box-sizing: border-box;
+  background: #fff;
+  color: #253D2C;
+  font-size: 15px;
+  outline: none;
+
+
 }
 
-button {
-  width: 100%;
-  padding: 10px;
-  background-color: #007bff;
+.form-group input::placeholder {
+  color: #6a7a72;
+}
+
+button { 
+  padding: 15px 25px;
+  background-color: #253D2C;
   color: white;
   border: none;
-  border-radius: 4px;
+  width: 100px;
+  border-radius: 30px;
+  text-decoration: none;
+  display: inline-block;
   cursor: pointer;
-  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  font-size: 17px;
 }
 
 button:disabled {
@@ -101,7 +128,7 @@ button:disabled {
 }
 
 button:hover:not(:disabled) {
-  background-color: #0056b3;
+  background-color: #218838;
 }
 
 .error-message {
@@ -112,9 +139,9 @@ button:hover:not(:disabled) {
   border-radius: 4px;
 }
 
+
 p {
   margin-top: 20px;
   text-align: center;
 }
 </style>
-

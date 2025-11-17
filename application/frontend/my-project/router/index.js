@@ -8,6 +8,7 @@ import TutorDashboard from '../src/components/pages/TutorDashboard.vue'
 import AdminRequestPage from '../src/components/pages/AdminRequestPage.vue'
 
 import ProfilePage from '../src/components/pages/ProfilePage.vue'
+import ApplyPage from '../src/components/pages/ApplyPage.vue'
 
 const routes = [
   { path: '/', name: 'home', component: HomePage },
@@ -20,6 +21,8 @@ const routes = [
   { path: '/tutor/dashboard', name: 'tutorDashboard', component: TutorDashboard },
   { path: '/admin-request', name: 'adminRequest', component: AdminRequestPage },
   { path: '/profile', name: 'profile', component: ProfilePage }
+  { path: '/apply', name: 'ApplyTutor', component: ApplyPage }
+
 ]
 
 

@@ -1,5 +1,5 @@
 <template>
-  <Nav/>
+     <Nav />
   <div class="register-page">
     <h1>Sign Up</h1>
     
@@ -12,7 +12,7 @@
           required
           minlength="2"
           maxlength="100"
-          placeholder="Full Name"
+          placeholder="Enter your Full name"
         />
       </div>
 
@@ -57,12 +57,21 @@
         />
       </div>
 
+      <div class="form-group">
+        <label for="role">Role:</label>
+        <select id="role" v-model="role" required>
+          <option disabled value="">Select a role</option>
+          <option value="Student">Student</option>
+          <option value="Tutor">Tutor</option>
+        </select>
+      </div>
+
       <div v-if="error" class="error-message">
         {{ error }}
       </div>
 
       <button type="submit" :disabled="loading">
-        {{ loading ? 'Registering...' : 'Register' }}
+        {{ loading ? 'Registering...' : 'SignUp' }}
       </button>
     </form>
 
@@ -74,6 +83,7 @@
 </template>
 
 <script setup>
+import Nav from '../Nav.vue';
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import Nav from '../Nav.vue';
@@ -114,8 +124,14 @@ async function handleRegister() {
 <style scoped>
 .register-page {
   padding: 20px;
-  height: calc(100vh - 80px);
-  background-color: #F5F9F1;
+  
+}
+
+h1 {
+  margin: 8px 0 24px;
+  font-size: 28px;
+  font-weight: 800;
+  color: #253D2C;
 }
 
 .form-group {
@@ -126,24 +142,33 @@ async function handleRegister() {
   display: block;
   margin-bottom: 5px;
   font-weight: bold;
+  color: #253D2C;
+
 }
 
 .form-group input {
-  width: 100%;
+  width: 120%;
   padding: 8px;
   border: 1px solid #ddd;
-  border-radius: 4px;
+  border-radius: 8px;
   box-sizing: border-box;
+  color: #253D2C;
+  font-size: 15px;
+  outline: none;
+
 }
 
 button {
-  width: 100%;
-  padding: 10px;
-  background-color: #28a745;
+  padding: 15px 25px;
+  background-color: #253D2C;
   color: white;
   border: none;
-  border-radius: 4px;
+  width: 100px;
+  border-radius: 30px;
+  text-decoration: none;
   cursor: pointer;
+  text-align: inherit;
+  font-weight: 600;
   font-size: 16px;
 }
 
@@ -167,6 +192,6 @@ button:hover:not(:disabled) {
 p {
   margin-top: 20px;
   text-align: center;
+  
 }
 </style>
-

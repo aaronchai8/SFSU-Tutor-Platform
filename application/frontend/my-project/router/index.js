@@ -15,7 +15,7 @@ const routes = [
   { path: '/login', name: 'login', component: LoginPage },
   { path: '/register', name: 'register', component: RegisterPage },
   { path: '/tutor/new-post', name: 'tutorNewPost', component: TutorNewPost },
-  { path: '/logout', name: 'logout', redirect: '/' }
+  { path: '/logout', name: 'logout', redirect: '/' },
 
   { path: '/tutor/dashboard', name: 'tutorDashboard', component: TutorDashboard },
   { path: '/admin-request', name: 'adminRequest', component: AdminRequestPage },

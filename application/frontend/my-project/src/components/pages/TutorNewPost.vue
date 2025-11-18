@@ -22,4 +22,14 @@
 .main-content {
     flex-grow: 1;
 }
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .dashboard-container > *:first-child {
+        display: none;
+    }
+}
 </style>

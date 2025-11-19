@@ -16,10 +16,9 @@ const emit = defineEmits(['create-post', 'update-post', 'new-post-click']);
 const isEditing = ref(false);
 const isCreating = ref(false);
 
-// When the selected post changes, if we are editing, reset the editing state
+// Watch for selected post changes
 watch(() => props.selectedPost, (newPost) => {
     if (newPost && isEditing.value) {
-        // If we switch to a different post, reset the editing mode
         isEditing.value = false;
     }
 });
@@ -77,12 +76,11 @@ const handleCancel = () => {
     resetForm();
 };
 
-// Watch for selected post changes
-const displayPost = computed(() => {
-    if (isCreating.value || isEditing.value) {
-        return null;
-    }
-    return props.selectedPost;
+// Computed for displaying current content
+const currentView = computed(() => {
+    if (isCreating.value || isEditing.value) return 'form';
+    if (props.selectedPost) return 'post';
+    return 'empty';
 });
 </script>
 
@@ -91,7 +89,7 @@ const displayPost = computed(() => {
         <div class="posts-header">
             <h2>Posts</h2>
             <button 
-                v-if="!isCreating && !isEditing"
+                v-if="currentView !== 'form'"
                 class="btn-new-post"
                 @click="startCreate"
             >
@@ -99,79 +97,83 @@ const displayPost = computed(() => {
             </button>
         </div>
 
-        <!-- Create/Edit Form -->
-        <div v-if="isCreating || isEditing" class="post-form-container">
-            <div class="post-form">
-                <header class="form-header">
-                    <h3>{{ isCreating ? 'Create Post' : 'Edit Post' }}</h3>
-                    <p class="sub">Describe your expertise and availability</p>
-                </header>
+        <transition name="fade-slide" mode="out-in">
+            <div :key="currentView">
+                <!-- Form -->
+                <div v-if="currentView === 'form'" class="post-form-container">
+                    <div class="post-form">
+                        <header class="form-header">
+                            <h3>{{ isCreating ? 'Create Post' : 'Edit Post' }}</h3>
+                            <p class="sub">Describe your expertise and availability</p>
+                        </header>
 
-                <form class="tutor-post-form" @submit.prevent="handleSubmit">
-                    <FillForm 
-                        id="subject" 
-                        placeholder="Subject"
-                        :modelValue="formData.subject"
-                        @update:modelValue="formData.subject = $event"
-                    />
-                    <FillForm 
-                        id="professor" 
-                        placeholder="Professor"
-                        :modelValue="formData.professor"
-                        @update:modelValue="formData.professor = $event"
-                    />
-                    <DropdownForm 
-                        :modelValue="formData.availability"
-                        @update:modelValue="formData.availability = $event"
-                    />
-                    <InputForm 
-                        id="notes" 
-                        placeholder="Notes"
-                        :modelValue="formData.notes"
-                        @update:modelValue="formData.notes = $event"
-                    />
-                    <div class="actions">
-                        <button type="submit" class="btn-submit">
-                            {{ isCreating ? 'Submit Post' : 'Update Post' }}
-                        </button>
-                        <button type="button" class="btn-cancel" @click="handleCancel">
-                            Cancel
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-
-        <!-- Post Display -->
-        <div v-else-if="displayPost" class="post-display">
-            <div class="post-content">
-                <div class="post-header-actions">
-                    <button class="btn-edit" @click="startEdit">
-                        Edit Post
-                    </button>
-                </div>
-                <div class="post-details">
-                    <h3>{{ displayPost.name || displayPost.subject }}</h3>
-                    <div class="post-info">
-                        <p><strong>Subject:</strong> {{ displayPost.subject }}</p>
-                        <p><strong>Professor:</strong> {{ displayPost.professor }}</p>
-                        <p><strong>Availability:</strong> {{ displayPost.availability }}</p>
-                        <p v-if="displayPost.notes"><strong>Notes:</strong> {{ displayPost.notes }}</p>
-                        <p class="post-status">
-                            <strong>Status:</strong> 
-                            <span :class="displayPost.status.toLowerCase()">
-                                {{ displayPost.status }}
-                            </span>
-                        </p>
+                        <form class="tutor-post-form" @submit.prevent="handleSubmit">
+                            <FillForm 
+                                id="subject" 
+                                placeholder="Subject"
+                                :modelValue="formData.subject"
+                                @update:modelValue="formData.subject = $event"
+                            />
+                            <FillForm 
+                                id="professor" 
+                                placeholder="Professor"
+                                :modelValue="formData.professor"
+                                @update:modelValue="formData.professor = $event"
+                            />
+                            <DropdownForm 
+                                :modelValue="formData.availability"
+                                @update:modelValue="formData.availability = $event"
+                            />
+                            <InputForm 
+                                id="notes" 
+                                placeholder="Notes"
+                                :modelValue="formData.notes"
+                                @update:modelValue="formData.notes = $event"
+                            />
+                            <div class="actions">
+                                <button type="submit" class="btn-submit">
+                                    {{ isCreating ? 'Submit Post' : 'Update Post' }}
+                                </button>
+                                <button type="button" class="btn-cancel" @click="handleCancel">
+                                    Cancel
+                                </button>
+                            </div>
+                        </form>
                     </div>
                 </div>
-            </div>
-        </div>
 
-        <!-- Empty State -->
-        <div v-else class="empty-state">
-            <p>Select a post from the sidebar or create a new post</p>
-        </div>
+                <!-- Post Display -->
+                <div v-else-if="currentView === 'post'" class="post-display">
+                    <div class="post-content">
+                        <div class="post-header-actions">
+                            <button class="btn-edit" @click="startEdit">
+                                Edit Post
+                            </button>
+                        </div>
+                        <div class="post-details">
+                            <h3>{{ props.selectedPost.name || props.selectedPost.subject }}</h3>
+                            <div class="post-info">
+                                <p><strong>Subject:</strong> {{ props.selectedPost.subject }}</p>
+                                <p><strong>Professor:</strong> {{ props.selectedPost.professor }}</p>
+                                <p><strong>Availability:</strong> {{ props.selectedPost.availability }}</p>
+                                <p v-if="props.selectedPost.notes"><strong>Notes:</strong> {{ props.selectedPost.notes }}</p>
+                                <p class="post-status">
+                                    <strong>Status:</strong>&nbsp;
+                                    <span :class="props.selectedPost.status.toLowerCase()">
+                                        {{ props.selectedPost.status }}
+                                    </span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Empty State -->
+                <div v-else class="empty-state">
+                    <p>Select a post from the sidebar or create a new post</p>
+                </div>
+            </div>
+        </transition>
     </div>
 </template>
 
@@ -214,6 +216,10 @@ const displayPost = computed(() => {
 
 .btn-new-post:hover {
     background-color: #2E6F40;
+}
+
+.btn-new-post:active {
+    transform: scale(0.95);
 }
 
 .post-form-container {
@@ -332,8 +338,12 @@ const displayPost = computed(() => {
     background-color: #5AA66F;
 }
 
+.btn-edit:active {
+    transform: scale(0.95);
+}
+
 .post-details h3 {
-    color: #CFFFDC;
+    color: white;
     font-size: 28px;
     font-weight: 700;
     margin: 0 0 20px 0;
@@ -351,6 +361,8 @@ const displayPost = computed(() => {
     margin: 0;
     font-size: 16px;
     line-height: 1.6;
+    color:white;
+    font-weight: 600;
 }
 
 .post-info strong {
@@ -359,7 +371,6 @@ const displayPost = computed(() => {
 }
 
 .post-status {
-    margin-top: 16px;
     padding-top: 16px;
     border-top: 1px solid #68BA7F;
 }
@@ -400,6 +411,20 @@ const displayPost = computed(() => {
 
 .empty-state p {
     margin: 0;
+    font-weight: 600;
+    color: #253D2C;
+}
+
+/* Fade + slide transition */
+.fade-slide-enter-active, .fade-slide-leave-active {
+    transition: all 0.4s ease;
+}
+.fade-slide-enter-from, .fade-slide-leave-to {
+    opacity: 0;
+    transform: translateX(-20px);
+}
+.fade-slide-enter-to, .fade-slide-leave-from {
+    opacity: 1;
+    transform: translateX(0);
 }
 </style>
-

@@ -1,7 +1,6 @@
 <script setup>
     import { useRouter } from 'vue-router';
     import SideDashboardButton from '../buttons/SideDashboard.vue';
-import SideDashboard from '../buttons/SideDashboard.vue';
 
     const router = useRouter();
 

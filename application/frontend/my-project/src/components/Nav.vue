@@ -12,8 +12,12 @@ const props = defineProps({
   <nav class="NaviagationApp">
     <router-link to="/" class="app-title">EduGator</router-link>
     <div class="nav-links"v-if="showAuthLinks">
-        <router-link to="/login" class="nav-link">Login</router-link>
+        <router-link to="/apply" class="nav-link">Apply </router-link>
+        <router-link to="/find-tutor" class="nav-link">Find Tutor</router-link>
         <router-link to="/register" class="nav-link">Sign Up</router-link>
+        <router-link to="/login" class="nav-link">Login</router-link>
+        <router-link to="/user" class="nav-link">Jet</router-link>
+
     </div>
      <div class="nav-links" v-else>
          <router-link to="/logout" class="nav-link">Sign Out</router-link>
@@ -40,6 +44,20 @@ const props = defineProps({
     display: flex;
     gap: 24px;
     align-items: center;
+}
+
+.search-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 300px;
+}
+
+.search-input {
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
 }
 
 .app-title {

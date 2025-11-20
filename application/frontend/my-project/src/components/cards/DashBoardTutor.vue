@@ -1,9 +1,6 @@
 <script setup>
-import { ref, onMounted, computed } from 'vue';
+import { ref, onMounted, watch } from 'vue';
 import axios from 'axios';
-
-import FilterTutorClass from '../FilterTutors/FilterTutorClass.vue';
-import FilterTutorProfessor from '../FilterTutors/FilterTutorProfessor.vue';
 import SearchTutorBar from '../FilterTutors/SearchTutorBar.vue';
 import TutorCard from './TutorCard.vue';
 
@@ -12,15 +9,25 @@ const tutors = ref([]);
 const loading = ref(true);
 
 // Filters
-const selectedClass = ref('');
-const selectedProfessor = ref('');
 const searchQuery = ref('');
+const selectedSessionType = ref('');
+const selectedWeekday = ref('');
 
-// Fetch all tutors initially
+// Dropdown values (frontend, hardcoded)
+const sessionTypes = ['In-Person', 'Zoom'];
+const weekdays = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+
+// Fetch tutors with optional filters
 const fetchTutors = async () => {
   loading.value = true;
   try {
-    const res = await axios.get(`/api/tutors`);
+    const res = await axios.get('/api/tutors/search', {
+      params: {
+        q: searchQuery.value,
+        session_type: selectedSessionType.value,
+        weekday: selectedWeekday.value
+      }
+    });
     tutors.value = Array.isArray(res.data) ? res.data : [];
   } catch (err) {
     console.error('Error fetching tutors:', err);
@@ -30,48 +37,35 @@ const fetchTutors = async () => {
   }
 };
 
+// Initial fetch
 onMounted(fetchTutors);
 
-// Computed filtered tutors (updated to search across name, subject, and professor)
-const filteredTutors = computed(() => {
-  return tutors.value.filter(tutor => {
-    const matchesClass = selectedClass.value
-      ? tutor.subject.toLowerCase().includes(selectedClass.value.toLowerCase())
-      : true;
-
-    const matchesProfessor = selectedProfessor.value
-      ? tutor.professor.toLowerCase().includes(selectedProfessor.value.toLowerCase())
-      : true;
-
-    const matchesSearch = searchQuery.value
-      ? (
-          tutor.name.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
-          tutor.subject.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
-          tutor.professor.toLowerCase().includes(searchQuery.value.toLowerCase())
-        )
-      : true;
-
-    return matchesClass && matchesProfessor && matchesSearch;
-  });
-});
-
-
+// Refetch when filters change
+watch([searchQuery, selectedSessionType, selectedWeekday], fetchTutors);
 </script>
 
 <template>
   <div class="tutor-dashboard">
     <h1>Tutors</h1>
     <div class="filters">
-      <FilterTutorClass @update:selected="selectedClass = $event" />
-      <FilterTutorProfessor @update:selected="selectedProfessor = $event" />
       <SearchTutorBar @update:searchQuery="searchQuery = $event" />
+
+      <select v-model="selectedSessionType">
+        <option value="">All Session Types</option>
+        <option v-for="type in sessionTypes" :key="type" :value="type">{{ type }}</option>
+      </select>
+
+      <select v-model="selectedWeekday">
+        <option value="">All Days</option>
+        <option v-for="day in weekdays" :key="day" :value="day">{{ day }}</option>
+      </select>
     </div>
 
-    <div v-if="loading">Loading tutors</div>
+    <div v-if="loading">Loading tutors...</div>
     <div v-else>
-      <div v-if="filteredTutors.length === 0">No tutors found.</div>
+      <div v-if="tutors.length === 0">No tutors found.</div>
       <div v-else class="tutor-list">
-        <TutorCard v-for="tutor in filteredTutors" :key="tutor.id" :tutor="tutor" />
+        <TutorCard v-for="tutor in tutors" :key="tutor.id" :tutor="tutor" />
       </div>
     </div>
   </div>
@@ -85,8 +79,8 @@ const filteredTutors = computed(() => {
   align-items: center;
 }
 .tutor-list {
-  display: flex;
-   grid-template-columns: repeat(4, 1fr);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   gap: 12px;
 }
 
@@ -103,5 +97,4 @@ const filteredTutors = computed(() => {
     grid-template-columns: 1fr;
   }
 }
-
 </style>

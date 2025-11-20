@@ -36,7 +36,8 @@ const requests = ref([
         subject: 'Mathematics',
         message: 'I need help with calculus homework. Can we schedule a session?',
         date: '2024-01-15',
-        status: 'pending'
+        status: 'pending',
+        image: "/public/female.png"
     },
     {
         id: 2,
@@ -44,7 +45,8 @@ const requests = ref([
         subject: 'World History',
         message: 'Looking for tutoring on European history topics.',
         date: '2024-01-14',
-        status: 'accepted'
+        status: 'accepted',
+        image: "/public/boy3.png"
     },
     {
         id: 3,
@@ -52,7 +54,8 @@ const requests = ref([
         subject: 'Mathematics',
         message: 'Need assistance with algebra concepts.',
         date: '2024-01-13',
-        status: 'denied'
+        status: 'denied',
+        image: "/public/boy2.png"
     }
 ]);
 
@@ -149,14 +152,13 @@ const handleNewPostClick = () => {
 
 <style scoped>
 .tutor-dashboard {
-    min-height: 100vh;
+    height: calc(100vh - 80px);
     background-color: #f4f4f4;
 }
 
 .dashboard-container {
     display: flex;
     width: 100%;
-    min-height: calc(100vh - 80px);
 }
 
 .main-content {

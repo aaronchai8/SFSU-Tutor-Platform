@@ -54,12 +54,17 @@ const handleAction = (request, action) => {
                 :key="request.id"
                 class="request-card"
             >
+                <!-- HEADER WITH IMAGE -->
                 <div class="request-card-header">
-                    <h3>{{ request.studentName }}</h3>
+                    <div class="student-info">
+                        <img class="student-img" :src="request.image || 'https://via.placeholder.com/50'" alt="Student photo" />
+                        <h3>{{ request.studentName }}</h3>
+                    </div>
                     <span class="request-status-badge" :class="request.status">
                         {{ request.status }}
                     </span>
                 </div>
+
                 <div class="request-card-body">
                     <p><strong>Subject:</strong> {{ request.subject }}</p>
                     <p><strong>Message:</strong> {{ request.message }}</p>
@@ -154,7 +159,7 @@ const handleAction = (request, action) => {
     display: flex;
     flex-direction: column;
     gap: 16px;
-    max-height: calc(100vh - 250px);
+    max-height: calc(100vh - 80px);
     overflow-y: auto;
 }
 
@@ -171,11 +176,25 @@ const handleAction = (request, action) => {
     transform: translateY(-2px);
 }
 
+/* HEADER WITH IMAGE */
 .request-card-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 12px;
+}
+
+.student-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.student-img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 50%;
 }
 
 .request-card-header h3 {
@@ -186,9 +205,9 @@ const handleAction = (request, action) => {
 }
 
 .request-status-badge {
-    padding: 4px 12px;
+    padding: 6px 12px;
     border-radius: 12px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
     text-transform: capitalize;
 }
@@ -218,7 +237,8 @@ const handleAction = (request, action) => {
 
 .request-card-body p {
     margin: 0;
-    font-size: 14px;
+    font-size: 15px;
+    font-weight: 600;
     line-height: 1.5;
 }
 
@@ -227,9 +247,8 @@ const handleAction = (request, action) => {
 }
 
 .request-date {
-    font-size: 12px;
-    color: #68BA7F;
-    margin-top: 4px;
+    font-size: 13px;
+    color: #2E6F40;
 }
 
 .request-actions {
@@ -244,7 +263,7 @@ const handleAction = (request, action) => {
 .btn-deny {
     padding: 8px 16px;
     border: none;
-    border-radius: 6px;
+    border-radius: 20px;
     cursor: pointer;
     font-weight: 600;
     font-size: 14px;
@@ -281,4 +300,3 @@ const handleAction = (request, action) => {
     margin: 0;
 }
 </style>
-

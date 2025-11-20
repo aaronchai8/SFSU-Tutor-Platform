@@ -1,17 +1,27 @@
 <script setup>
+import { computed } from 'vue';
+
 const props = defineProps({
   tutor: {
     type: Object,
     default: () => ({
-      name: "Bob",
-      subject: "Math",
-      schedule: "MWF 2–4 PM",
+      tutor_name: "Bob",
+      subject: "Math 101",
+      schedule: ["Mon 2:00–4:00 PM", "Fri 7:00–10:00 AM"],
       professor: "Dr. Smith",
       location: "Zoom",
-      image: "/public/boy2.png"
+      image: "/public/boy2.png",
+      date_range: "2025-11-01 – 2025-11-10"
     })
   }
-})
+});
+
+const displaySchedule = computed(() => {
+  if (Array.isArray(props.tutor.schedule)) {
+    return props.tutor.schedule.join(", ");
+  }
+  return props.tutor.schedule || "";
+});
 </script>
 
 <template>
@@ -21,8 +31,9 @@ const props = defineProps({
       <img class="profile-img" :src="props.tutor.image" alt="Tutor photo" />
 
       <div class="top-text">
-        <h2>{{ props.tutor.name }}</h2>
-        <p class="schedule">Schedule: {{ props.tutor.schedule }}</p>
+        <h2>{{ props.tutor.tutor_name }}</h2>
+        <p class="schedule">Schedule: {{ displaySchedule }}</p>
+        <p class="dates">Dates: {{ props.tutor.date_range }}</p>
       </div>
     </div>
 
@@ -67,8 +78,7 @@ const props = defineProps({
 .top-text {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin: 0;
+  gap: 5px;
 }
 
 .top-text h2 {
@@ -81,15 +91,16 @@ const props = defineProps({
   margin: 0;
 }
 
-.schedule {
-  font-size: 16px;
+.schedule,
+.dates {
+  font-size: 14px;
   font-weight: 600;
 }
 
 .bottom-info {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 5px;
   margin: 0;
 }
 
@@ -103,6 +114,7 @@ const props = defineProps({
 @media (max-width: 768px) {
   .tutor-card {
     width: 100%;
+    height: auto;
   }
 
   .profile-img {
@@ -114,8 +126,11 @@ const props = defineProps({
     font-size: 18px;
   }
 
-  .bottom-info p {
+  .bottom-info p,
+  .schedule,
+  .dates {
     font-size: 14px;
   }
 }
 </style>
+

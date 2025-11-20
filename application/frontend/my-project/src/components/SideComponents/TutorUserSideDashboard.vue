@@ -13,10 +13,10 @@
   <nav class="UserSideDashboardApp">
     <img src="../../../public/boy.png"/>
     <div class="role-selection">
-        <SideDashboardButton>Dashboard</SideDashboardButton>
-        <SideDashboardButton>Active Sessions</SideDashboardButton>
-        <SideDashboardButton>Inbox</SideDashboardButton>
-        <SideDashboardButton>Completed Sessions</SideDashboardButton>
+        <SideDashboardButton imageSrc="/dashboard.png">Dashboard</SideDashboardButton>
+        <SideDashboardButton imageSrc="/inbox.png">Inbox</SideDashboardButton>
+        <SideDashboardButton imageSrc="/active.png">Active Sessions</SideDashboardButton>
+        <SideDashboardButton imageSrc="/complete.png">Completed Sessions</SideDashboardButton>
     </div>
   </nav>
 </template>

@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, watch } from 'vue';
 import FillForm from '../FormsComponents/FillForm.vue';
-import DropdownForm from '../FormsComponents/DropdownForm.vue';
+import TimeRangeForm from '../FormsComponents/TimeRangeForm.vue';
 import InputForm from '../FormsComponents/InputForm.vue';
 
 const props = defineProps({
@@ -77,6 +77,61 @@ const handleCancel = () => {
     resetForm();
 };
 
+// Format availability for display (e.g., "Mon,Wed:09:00-17:00" -> "Mon, Wed: 9:00 AM - 5:00 PM")
+const formatTimeRange = (availability) => {
+    if (!availability || availability === '') {
+        return 'Not specified';
+    }
+    
+    // Check if format includes days (contains colon before time)
+    let days = [];
+    let timePart = availability;
+    
+    if (availability.includes(':') && availability.match(/^[A-Za-z,]+:/)) {
+        const [daysPart, timeStr] = availability.split(':');
+        days = daysPart.split(',').filter(d => d.trim() !== '').map(d => d.trim());
+        timePart = timeStr;
+    }
+    
+    const formatTime = (timeStr) => {
+        if (!timeStr || timeStr.trim() === '') {
+            return '';
+        }
+        const [hours, minutes] = timeStr.trim().split(':');
+        const hour = parseInt(hours, 10);
+        const min = minutes || '00';
+        const period = hour >= 12 ? 'PM' : 'AM';
+        const displayHour = hour === 0 ? 12 : hour > 12 ? hour - 12 : hour;
+        return `${displayHour}:${min} ${period}`;
+    };
+    
+    const parts = timePart.split('-');
+    let timeDisplay = '';
+    
+    if (parts.length === 2) {
+        const start = formatTime(parts[0]);
+        const end = formatTime(parts[1]);
+        if (start && end) {
+            timeDisplay = `${start} - ${end}`;
+        } else if (start || end) {
+            timeDisplay = start || end;
+        }
+    } else if (timePart && timePart.trim() !== '') {
+        timeDisplay = formatTime(timePart);
+    }
+    
+    // Combine days and time
+    if (days.length > 0 && timeDisplay) {
+        return `${days.join(', ')}: ${timeDisplay}`;
+    } else if (days.length > 0) {
+        return days.join(', ');
+    } else if (timeDisplay) {
+        return timeDisplay;
+    }
+    
+    return availability;
+};
+
 // Watch for selected post changes
 const displayPost = computed(() => {
     if (isCreating.value || isEditing.value) {
@@ -120,7 +175,7 @@ const displayPost = computed(() => {
                         :modelValue="formData.professor"
                         @update:modelValue="formData.professor = $event"
                     />
-                    <DropdownForm 
+                    <TimeRangeForm 
                         :modelValue="formData.availability"
                         @update:modelValue="formData.availability = $event"
                     />
@@ -155,7 +210,7 @@ const displayPost = computed(() => {
                     <div class="post-info">
                         <p><strong>Subject:</strong> {{ displayPost.subject }}</p>
                         <p><strong>Professor:</strong> {{ displayPost.professor }}</p>
-                        <p><strong>Availability:</strong> {{ displayPost.availability }}</p>
+                        <p><strong>Availability:</strong> {{ formatTimeRange(displayPost.availability) }}</p>
                         <p v-if="displayPost.notes"><strong>Notes:</strong> {{ displayPost.notes }}</p>
                         <p class="post-status">
                             <strong>Status:</strong> 

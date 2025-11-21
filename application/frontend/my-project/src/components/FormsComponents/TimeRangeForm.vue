@@ -19,36 +19,6 @@
         </div>
 
         <!-- Selection Summary -->
-        <div v-if="selectedDays.length > 0 || startTime || endTime" class="selection-summary">
-            <h3 class="summary-title">Your Selection</h3>
-            
-            <div v-if="selectedDays.length > 0" class="summary-section">
-                <label class="summary-label">Selected Days:</label>
-                <div class="selected-days-tags">
-                    <span 
-                        v-for="day in selectedDays" 
-                        :key="day"
-                        class="day-tag"
-                    >
-                        {{ day }}
-                    </span>
-                </div>
-            </div>
-
-            <div v-if="startTime && endTime" class="summary-section">
-                <label class="summary-label">Time Range:</label>
-                <div class="time-display">
-                    {{ formatTime(startTime) }} - {{ formatTime(endTime) }}
-                </div>
-            </div>
-
-            <div v-else-if="startTime || endTime" class="summary-section">
-                <label class="summary-label">Time Range:</label>
-                <div class="time-display incomplete">
-                    ⚠️ Please select both start and end times
-                </div>
-            </div>
-        </div>
 
         <!-- Time Range -->
         <div class="time-range-container">

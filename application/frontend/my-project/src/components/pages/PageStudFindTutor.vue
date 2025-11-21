@@ -3,42 +3,92 @@ import { ref } from 'vue';
 import Nav from '../Nav.vue';
 import UserSideDashboard from '../SideComponents/UserSideDashboard.vue';
 import StudentRequestList from '../cards/StudentRequestList.vue';
+import TutorProfile from '../cards/TutorProfile.vue';
 
-// Mock data for student's sent requests
+// All available tutors
 const studentRequests = ref([
     {
         id: 1,
-        tutorName: 'John Smith',
+        name: 'John Smith',
+        email: 'john.smith@example.com',
         subject: 'Mathematics',
-        message: 'I need help with calculus homework. Can we schedule a session?',
-        date: '2024-01-15',
-        status: 'pending'
+        location: 'Library - Room 101',
+        date: 'Available Mon-Wed',
+        schedule: 'Mon-Wed 2-4pm',
+        professor: 'Dr. Anderson',
+        status: 'free',
+        image: "/public/boy.png"
     },
     {
         id: 2,
-        tutorName: 'Sarah Johnson',
+        name: 'Sarah Johnson',
+        email: 'sarah.j@example.com',
         subject: 'World History',
-        message: 'Looking for tutoring on European history topics.',
-        date: '2024-01-14',
-        status: 'accepted'
+        location: 'Study Hall B',
+        date: 'Available Tue-Thu',
+        schedule: 'Tue-Thu 3-5pm',
+        status: 'free',
+        image: "/public/female3.png"
     },
     {
         id: 3,
-        tutorName: 'Michael Chen',
+        name: 'Michael Chen',
+        email: 'mchen@example.com',
         subject: 'Physics',
-        message: 'Need assistance with mechanics and thermodynamics.',
-        date: '2024-01-13',
-        status: 'denied'
+        location: 'Science Lab',
+        date: 'Available Mon-Fri',
+        schedule: 'Mon-Fri 1-3pm',
+        professor: 'Dr. Williams',
+        status: 'free',
+        image: "/public/boy3.png"
     },
     {
         id: 4,
-        tutorName: 'Emily Davis',
+        name: 'Emily Davis',
+        email: 'emily.d@example.com',
         subject: 'Chemistry',
-        message: 'Can you help me prepare for my organic chemistry exam?',
-        date: '2024-01-12',
-        status: 'accepted'
+        location: 'Room 305',
+        date: 'Available Wed-Fri',
+        schedule: 'Wed-Fri 10am-12pm',
+        status: 'free',
+        image: "/public/female2.png"
+    },
+    {
+        id: 5,
+        name: 'David Martinez',
+        email: 'david.m@example.com',
+        subject: 'English Literature',
+        location: 'Library - Room 203',
+        date: 'Available Tue-Thu',
+        schedule: 'Tue-Thu 4-6pm',
+        status: 'pending',
+        image: "/public/boy2.png"
     }
 ]);
+
+const selectedTutor = ref(null);
+
+// Handler updates status when user clicks "Submit Request" from list
+const updateRequestStatus = ({ request, action }) => {
+    const req = studentRequests.value.find(r => r.id === request.id);
+    if (req) {
+        req.status = action;
+    }
+};
+
+// Handler for when user submits request from profile page
+const handleProfileRequest = ({ tutor, message }) => {
+    const req = studentRequests.value.find(r => r.id === tutor.id);
+    if (req) {
+        req.status = 'pending';
+    }
+    console.log('Request submitted:', { tutor: tutor.name, message });
+};
+
+// Handler for when user clicks on a tutor card
+const viewTutorProfile = (tutor) => {
+    selectedTutor.value = tutor;
+};
 </script>
 
 <template>
@@ -47,17 +97,27 @@ const studentRequests = ref([
         <div class="dashboard-container">
             <!-- Left Sidebar -->
             <UserSideDashboard />
-
+            
             <!-- Main Content Area -->
             <div class="main-content">
                 <!-- Request Section (Left) -->
-                <StudentRequestList :requests="studentRequests" />
-
-                <!-- Placeholder Section (Right) -->
-                <div class="placeholder-section">
+                <StudentRequestList 
+                    :tutors="studentRequests"
+                    @update-status="updateRequestStatus"
+                    @view-profile="viewTutorProfile"
+                />
+                
+                <!-- Right Section: Tutor Profile or Placeholder -->
+                <TutorProfile 
+                    v-if="selectedTutor"
+                    :tutor="selectedTutor"
+                    @submit-request="handleProfileRequest"
+                />
+                
+                <div v-else class="placeholder-section">
                     <div class="placeholder-content">
-                        <h2>Future Features</h2>
-                        <p>This section is reserved for upcoming features.</p>
+                        <h2>Select a Tutor</h2>
+                        <p>Click on a tutor card to view their profile and submit a request.</p>
                     </div>
                 </div>
             </div>
@@ -107,6 +167,7 @@ const studentRequests = ref([
 .placeholder-content p {
     font-size: 16px;
     color: #68BA7F;
+    font-weight: 600;
     margin: 0;
 }
 

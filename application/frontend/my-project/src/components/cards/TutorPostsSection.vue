@@ -214,7 +214,7 @@ const displayPost = computed(() => {
                                 <p><strong>Availability:</strong> {{ formatTimeRange(displayPost.availability) }}</p>
                                 <p v-if="displayPost.notes"><strong>Notes:</strong> {{ displayPost.notes }}</p>
                                 <p class="post-status">
-                                    <strong>Status:</strong> 
+                                    <strong>Status:&nbsp;</strong> 
                                     <span :class="displayPost.status.toLowerCase()">
                                         {{ displayPost.status }}
                                     </span>
@@ -367,7 +367,6 @@ const displayPost = computed(() => {
     color: #CFFFDC;
     border-radius: 8px;
     padding: 24px;
-    min-height: 400px;
     display: flex;
     flex-direction: column;
 }

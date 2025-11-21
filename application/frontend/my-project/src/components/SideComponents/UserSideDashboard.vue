@@ -1,6 +1,6 @@
 <script setup>
-import { useRouter } from 'vue-router';
-import SelectedButton from '../buttons/SelectedButton.vue';
+    import { useRouter } from 'vue-router';
+    import SideDashboardButton from '../buttons/SideDashboard.vue';
 
 const router = useRouter();
 
@@ -11,36 +11,39 @@ const navigateToTutor = () => {
 
 <template>
   <nav class="UserSideDashboardApp">
+    <img src="/boy.png"/>
     <div class="role-selection">
-        <h2>Selected Roles</h2>
-        <SelectedButton :isSelected="true">Student</SelectedButton>
-        <SelectedButton :isSelected="false" @click="navigateToTutor">Tutor</SelectedButton>
+        <SideDashboardButton imageSrc="/dashboard.png">Dashboard</SideDashboardButton>
+        <SideDashboardButton imageSrc="/inbox.png">Inbox</SideDashboardButton>
+        <SideDashboardButton imageSrc="/active.png">Active Sessions</SideDashboardButton>
+        <SideDashboardButton imageSrc="/complete.png">Completed Sessions</SideDashboardButton>
     </div>
   </nav>
 </template>
 
 <style scoped>
     .UserSideDashboardApp {
-        width: 250px;
+        width: 120px;
         background-color: #F5F9F1;
         height: calc(100vh - 80px);
-        padding: 20px 20px;
+        padding: 40px 0px;
         margin: 0;
         display: flex;
         flex-direction: column;
         gap: 24px;
+        align-items: center;
     }
 
-    h2{
-        color: #253D2C;
-        font-size: 24px;
-        margin: 0;
+    .UserSideDashboardApp img{
+        width: 100px;
     }
-
     .role-selection {
         display: flex;
         flex-direction: column;
         gap: 12px;
     }
+
+
+
 </style>
 

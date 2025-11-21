@@ -13,7 +13,6 @@
             <option value="tue-thu-afternoon">Tue/Thu 1–4pm</option>
             <option value="sat-morning">Sat 10am–2pm</option>
             <option value="sun-evening">Sun 5–9pm</option>
-            <option value="flexible">Flexible / Contact for schedule</option>
         </select>
     </div>
 </template>

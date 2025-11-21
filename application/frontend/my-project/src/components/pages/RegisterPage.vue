@@ -54,7 +54,7 @@
           :aria-pressed="showPassword.toString()"
           @click="showPassword = !showPassword"
           :title="showPassword ? 'Hide password' : 'Show password'"
-        >{{ showPassword ? '🙈' : '👁️' }}</button>
+        >{{ showPassword ? 'Showing' : 'Hidden' }}</button>
       </div>
 
       <!-- Confirm Password -->

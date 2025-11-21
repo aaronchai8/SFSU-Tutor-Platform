@@ -33,7 +33,7 @@
           @click="showPassword = !showPassword"
           :title="showPassword ? 'Hide password' : 'Show password'"
         >
-          {{ showPassword ? '🙈' : '👁️' }}
+          {{ showPassword ? 'Showing' : 'Hidden' }}
         </button>
       </div>
 

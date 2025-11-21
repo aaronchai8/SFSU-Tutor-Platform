@@ -18,7 +18,7 @@ const routes = [
   { path: '/admin-request', name: 'adminRequest', component: AdminRequestPage },
   { path: '/profile', name: 'profile', component: ProfilePage },
   { path: '/apply', name: 'ApplyTutor', component: ApplyPage }
-
+  
 ]
 
 

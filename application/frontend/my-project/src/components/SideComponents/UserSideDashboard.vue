@@ -2,11 +2,11 @@
     import { useRouter } from 'vue-router';
     import SideDashboardButton from '../buttons/SideDashboard.vue';
 
-    const router = useRouter();
+const router = useRouter();
 
-    const navigateToTutor = () => {
-        router.push('/tutor/dashboard');
-    };
+const navigateToTutor = () => {
+    router.push('/tutor/dashboard');
+};
 </script>
 
 <template>
@@ -46,3 +46,4 @@
 
 
 </style>
+

@@ -1,9 +1,9 @@
 <script setup>
 import { ref } from 'vue';
-import Nav from '../Nav.vue';
-import UserSideDashboard from '../SideComponents/UserSideDashboard.vue';
-import StudentRequestList from '../cards/StudentRequestList.vue';
-import TutorProfile from '../cards/TutorProfile.vue';
+import Nav from '../../Nav.vue';
+import UserSideDashboard from '../../SideComponents/UserSideDashboard.vue';
+import StudentRequestList from '../../cards/RequestList/StudentRequestList.vue';
+import TutorProfile from '../../cards/TutorProfile.vue';
 
 // All available tutors
 const studentRequests = ref([
@@ -62,7 +62,8 @@ const studentRequests = ref([
         date: 'Available Tue-Thu',
         schedule: 'Tue-Thu 4-6pm',
         status: 'pending',
-        image: "/public/boy2.png"
+        image: "/public/boy2.png",
+        notes: "I can help you with essay writing and analysis."
     }
 ]);
 

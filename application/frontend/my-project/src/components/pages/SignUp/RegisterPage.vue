@@ -31,7 +31,7 @@
           placeholder=" "
           @input="emailError=''"
         />
-        <label class="floating" for="email">School Email (@sfsu.edu)</label>
+        <label class="floating" for="email">School Email</label>
         <p v-if="emailError" class="field-error">{{ emailError }}</p>
       </div>
 
@@ -89,8 +89,8 @@
 <script setup>
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import Nav from '../Nav.vue'
-import { useAuth } from '../../composables/useAuth.js'
+import Nav from '../../Nav.vue'
+import { useAuth } from '../../../composables/useAuth.js'
 
 const router = useRouter()
 const { register, loading, error, clearError } = useAuth()
@@ -111,30 +111,53 @@ const isFilled = (v) => (v ?? '').toString().trim().length > 0
 
 <style scoped>
 .register-page {
-  min-height: calc(100vh - 80px);
+  height: calc(100vh - 80px - 10vh);
+  min-height: screen;
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 40px 16px;
   color: #253D2C;
+  position: relative;
+}
+
+.register-page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url('/crocodile.png');
+  background-repeat: space;
+  background-size: 80px;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.register-page > * {
+  position: relative;
+  z-index: 1;
 }
 
 h1 {
-  margin: 0 0 8px;
-  font-size: 32px;
+  font-size: 42px;
   font-weight: 800;
   color: #253D2C;
   text-align: center;
+  margin: 0;
 }
 .subtitle {
   text-align: center;
-  color: #667770;
-  margin-bottom: 28px;
+  font-size: 18px;
+  color: #667770; 
+  font-weight: 600;
 }
 
 form {
   width: 100%;
-  max-width: 820px;               
+  max-width: 600px;               
   border-radius: 12px;
   padding:  36px;
   
@@ -148,7 +171,7 @@ form {
 .form-group input {
   width: 100%;
   padding: 16px  12px 12px;
-  border: 1px solid #ddd;
+  border: 2px solid #1d3326;
   border-radius: 10px;
   background: #fff;
   color: #253D2C;
@@ -216,18 +239,23 @@ label.floating {
 
 /* Buttons */
 .submit {
-  padding: 14px 20px;
-  background-color: #253D2C;
-  color: #ecf8e0;
-  border: none;
-  border-radius: 30px;
-  display: inline-block;
-  font-size: 17px;
-  font-weight: 800;
-  cursor: pointer;
-  transition: background-color 0.15s ease, transform 0.02s ease;
-  align-self: center;        /* centers horizontally */
-  text-align: center;
+    padding: 15px 20px;
+    background-color: #253D2C;
+    color: white;
+    border: none;
+    width: auto;
+    border-radius: 30px;
+    text-decoration: none;
+    display: inline-block;
+    cursor: pointer;
+    font-weight: 600;
+    text-align: center;
+    font-size: 17px;
+    transition: all 0.2s ease;
+}
+
+.submit:hover {
+    background-color: #2E6F40;
 }
 
 .submit:hover:not(:disabled) { 
@@ -243,9 +271,9 @@ label.floating {
 /* Footer link same color as heading */
 .footnote {
   text-align: center;
-  margin-top: 20px;
-  font-size: 15px;
+  font-size: 16px;
   color: #253D2C;
+  font-weight: 600;
 }
 .footnote a {
   color: #253D2C;

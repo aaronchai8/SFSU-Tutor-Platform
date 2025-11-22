@@ -241,6 +241,7 @@ const displayPost = computed(() => {
     display: flex;
     flex-direction: column;
     gap: 16px;
+    height: calc(100vh - 100px);
 }
 
 .posts-header {

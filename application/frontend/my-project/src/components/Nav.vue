@@ -60,9 +60,6 @@ const props = defineProps({
   height: auto;
   transition: transform 0.2s ease;
 }
-.logo-img:hover {
-  transform: scale(1.05);
-}
 
 .app-title {
   margin-left: 30px;
@@ -100,7 +97,6 @@ const props = defineProps({
 }
 .nav-link:hover {
   opacity: 0.8;
-  transform: translateY(-1px);
 }
 
 /* avatar circle style */

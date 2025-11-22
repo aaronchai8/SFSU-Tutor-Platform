@@ -1,26 +1,28 @@
 <script setup>
-    // Define the prop for the image source
-    defineProps({
-        imageSrc: {
-            type: String,
-            required: true // Make sure an image source is always provided
-        }
-    });
+// Define the props for the image source and active state
+defineProps({
+  imageSrc: {
+    type: String,
+    required: true
+  },
+  isActive: {
+    type: Boolean,
+    default: false
+  }
+});
 </script>
 
 <template>
-  <button class="btn">
+  <button class="btn" :class="{ active: isActive }">
     <img :src="imageSrc" />
     <slot/>
   </button>
 </template>
 
 <style scoped>
-/* Styles remain the same */
 .btn {
   height: 120px;
   width: 120px;
-
   background-color: #F5F9F1;
   color: #253D2C;
   cursor: pointer;
@@ -30,19 +32,26 @@
   text-align: center;
   align-items: center;
   padding: 10px 0px;
-
   display: flex;
   flex-direction: column;
-
 }
 
-.btn:hover{
-    background-color: #E6EEDF;
+.btn:hover {
+  background-color: #E6EEDF;
+}
+
+/* Active state styles */
+.btn.active {
+  background-color: white;
+}
+
+/* Disable hover effect when active */
+.btn.active:hover {
+  background-color: white;
 }
 
 .btn img {
   width: 60px;
   height: 60px;
 }
-
 </style>

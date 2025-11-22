@@ -5,43 +5,6 @@
     <h1>Apply to Become a Tutor</h1>
 
     <form @submit.prevent="handleApply">
-      <!-- Name -->
-      <div class="form-group" :class="{ filled: isFilled(name) }">
-        <input
-          id="name"
-          v-model.trim="name"
-          type="text"
-          required
-          minlength="2"
-          maxlength="100"
-          placeholder=" "
-        />
-        <label class="floating" for="name">Full name</label>
-      </div>
-
-      <!-- Major / Department -->
-      <div class="form-group" :class="{ filled: isFilled(major) }">
-        <input
-          id="major"
-          v-model.trim="major"
-          type="text"
-          required
-          placeholder=" "
-        />
-        <label class="floating" for="major">Major / Department</label>
-      </div>
-
-      <!-- Subjects -->
-      <div class="form-group" :class="{ filled: isFilled(subjects) }">
-        <input
-          id="subjects"
-          v-model.trim="subjects"
-          type="text"
-          required
-          placeholder=" "
-        />
-        <label class="floating" for="subjects">Subjects you can tutor (e.g., CSC 210, Data Structures)</label>
-      </div>
 
       <div class="form-group" :class="{ filled: isFilled(studentReason) }">
         <textarea
@@ -55,16 +18,11 @@
         <p class="helper">Tip: mention courses mastered, grades, and past tutoring/TA experience.</p>
       </div>
 
-      <div class="form-check">
-        <input id="agree" type="checkbox" v-model="agree" required />
-        <label for="agree">I confirm the information provided is accurate.</label>
-      </div>
-
       <div v-if="error" class="error-message">{{ error }}</div>
 
       <div class="actions">
         <button type="submit" :disabled="loading">
-          {{ loading ? 'Submitting…' : 'Submit Application' }}
+          {{ loading ? 'Submitting' : 'Submit Application' }}
         </button>
         <button type="button" class="secondary" @click="goHome">Cancel</button>
 
@@ -102,17 +60,38 @@ function goHome() {
 
 <style scoped>
 .apply-page {
-  min-height: calc(100vh - 80px);
+  height: calc(100vh - 80px - 10vh);
+  min-height: screen;
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 40px 16px;
   color: #253D2C;
+  position: relative;
+}
+
+.apply-page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url('/crocodile.png');
+  background-repeat: space;
+  background-size: 80px;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.apply-page > * {
+  position: relative;
+  z-index: 1;
 }
 
 h1 {
-  margin: 8px 0 24px;
-  font-size: 28px;
+  font-size: 42px;
   font-weight: 800;
   color: #253D2C;
   text-align: center;
@@ -120,7 +99,7 @@ h1 {
 
 form {
   width: 100%;
-  max-width: 820px;               
+  max-width: 600px;               
   border-radius: 12px;
   padding: 32px;                  
   margin: 0 auto;          
@@ -139,7 +118,7 @@ form {
 .form-group textarea {
   width: 100%;
   padding: 16px 12px 12px;
-  border: 1px solid #ddd;
+  border: 2px solid #1d3326;
   border-radius: 10px;
   box-sizing: border-box;
   background: #fff;
@@ -193,9 +172,9 @@ label.floating {
 
 /*text under text area */
 .helper {
-  margin: 6px 2px 0;
-  font-size: 12px;
-  color: #667770;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1d3326;
 }
 
 /* Checkbox */
@@ -219,25 +198,45 @@ label.floating {
 
 /* Buttons remain the same size */
 button {
-  padding: 14px 20px;
-  background-color: #253D2C;
-  color: #ecf8e0;
-  border: none;
-  border-radius: 30px;
-  display: inline-block;
-  font-size: 17px;
-  font-weight: 800;
-  cursor: pointer;
-  transition: background-color 0.15s ease, transform 0.02s ease;
+    padding: 15px 20px;
+    background-color: #253D2C;
+    color: white;
+    border: none;
+    width: auto;
+    border-radius: 30px;
+    text-decoration: none;
+    display: inline-block;
+    cursor: pointer;
+    font-weight: 600;
+    text-align: center;
+    font-size: 17px;
+    transition: all 0.2s ease;
 }
 
 
 button.secondary {
-  background: transparent;
-  color: #253D2C;
-  border: 1px solid #253D2C;
+    padding: 8px 15px;
+    background-color: #F5F9F1;
+    color: #253D2C;
+    border: 2px solid #253D2C;
+    width: auto;
+    border-radius: 30px;
+    text-decoration: none;
+    display: inline-block;
+    cursor: pointer;
+    font-weight: 600;
+    text-align: center;
+    font-size: 17px;
+    transition: all 0.2s ease;
 }
-button.secondary:hover { background: #ecf8e0; }
+
+button:hover {
+    background-color: #5AA66F;
+}
+
+button.secondary:hover {
+    background-color: #E8F5E9;
+}
 
 .error-message {
   color: #a60000;
@@ -250,6 +249,7 @@ button.secondary:hover { background: #ecf8e0; }
   text-align: center;
   margin-top: 20px;
   font-size: 15px;
+  font-weight: 600;
   color: #253D2C;
 }
 .footnote a {
@@ -257,6 +257,7 @@ button.secondary:hover { background: #ecf8e0; }
   font-weight: 700;
   text-decoration: underline;
 }
+
 /* Mobile spacing */
 @media (max-width: 480px) {
   form { padding: 24px; }

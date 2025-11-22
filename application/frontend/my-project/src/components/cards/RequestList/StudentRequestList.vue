@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed } from "vue";
-import TutorSearchBar from "../FilterTutors/SearchTutorBar.vue";
+import TutorSearchBar from "../../FilterTutors/SearchTutorBar.vue";
 
 const props = defineProps({
     tutors: {

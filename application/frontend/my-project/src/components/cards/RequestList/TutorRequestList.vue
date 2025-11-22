@@ -100,6 +100,7 @@ const handleAction = (request, action) => {
     display: flex;
     flex-direction: column;
     gap: 16px;
+    max-height: calc(100vh - 80px);
 }
 
 .request-header {
@@ -160,6 +161,7 @@ const handleAction = (request, action) => {
     flex-direction: column;
     gap: 16px;
     max-height: calc(100vh - 80px);
+    padding-top: 10px;
     overflow-y: auto;
 }
 
@@ -298,5 +300,6 @@ const handleAction = (request, action) => {
 
 .no-requests p {
     margin: 0;
+    font-weight: 600;
 }
 </style>

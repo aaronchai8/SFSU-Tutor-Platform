@@ -1,5 +1,4 @@
 <script setup>
-    import SelectedButton from '../buttons/SelectedButton.vue';
 </script>
 
 <template>

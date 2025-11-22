@@ -1,5 +1,5 @@
 <script setup>
-    import DropdownForm from '../FormsComponents/DropdownForm.vue';
+    import TimeRangeForm from '../FormsComponents/TimeRangeForm.vue';
     import FillForm from '../FormsComponents/FillForm.vue';
     import InputForm from '../FormsComponents/InputForm.vue';
 </script>
@@ -15,7 +15,7 @@
             <form class="tutor-post-form" @submit.prevent>
                 <FillForm id="Subject" placeholder="Subject"/>
                 <FillForm id="professor" placeholder="Professor"/>
-                <DropdownForm/>
+                <TimeRangeForm/>
                 <InputForm id="notes" placeholder="Notes"/>
                 <div class="actions">
                     <button type="submit" class="btn-submit" data-role="submit-btn">Submit Post</button>

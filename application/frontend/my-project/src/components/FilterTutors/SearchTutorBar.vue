@@ -40,7 +40,7 @@ watch(searchQuery, (newQuery) => {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  width: 300px;
+  width: 400px;
 }
 
 .search-input {

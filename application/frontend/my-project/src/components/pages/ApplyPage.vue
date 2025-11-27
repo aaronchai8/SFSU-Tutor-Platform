@@ -60,7 +60,7 @@ function goHome() {
 
 <style scoped>
 .apply-page {
-  height: calc(100vh - 80px - 10vh);
+  height: calc(90vh - 80px);
   min-height: screen;
   display: flex;
   flex-direction: column;
@@ -68,26 +68,6 @@ function goHome() {
   padding: 40px 16px;
   color: #253D2C;
   position: relative;
-}
-
-.apply-page::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-image: url('/crocodile.png');
-  background-repeat: space;
-  background-size: 80px;
-  opacity: 0.08;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.apply-page > * {
-  position: relative;
-  z-index: 1;
 }
 
 h1 {

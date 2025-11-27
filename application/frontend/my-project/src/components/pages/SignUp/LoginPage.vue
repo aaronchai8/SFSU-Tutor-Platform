@@ -87,25 +87,6 @@ async function handleLogin() {
   position: relative;
 }
 
-.login-page::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-image: url('/crocodile.png');
-  background-repeat: space;
-  background-size: 80px;
-  opacity: 0.08;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.login-page > * {
-  position: relative;
-  z-index: 1;
-}
 
 h1 {
   font-size: 42px;
@@ -174,7 +155,7 @@ form {
 
 /* Submit button */
 .submit {
-    padding: 15px 20px;
+    padding: 15px 30px;
     background-color: #253D2C;
     color: white;
     border: none;

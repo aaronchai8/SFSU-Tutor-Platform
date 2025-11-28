@@ -13,6 +13,11 @@ const setActive = (buttonName) => {
 const navigateToTutor = () => {
   router.push('/tutor/dashboard');
 };
+
+const navigateToCompletedSessions = () => {
+  setActive('complete');
+  router.push('/sessions/completed');
+};
 </script>
 
 <template>
@@ -46,7 +51,7 @@ const navigateToTutor = () => {
       <SideDashboardButton 
         imageSrc="/complete.png" 
         :isActive="activeButton === 'complete'"
-        @click="setActive('complete')"
+        @click="navigateToCompletedSessions"
       >
         Completed Sessions
       </SideDashboardButton>

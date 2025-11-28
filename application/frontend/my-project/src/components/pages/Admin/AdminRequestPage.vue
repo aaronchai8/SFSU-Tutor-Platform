@@ -1,6 +1,6 @@
 <script setup>
-import Nav from '../Nav.vue';
-import AdminUserSideDashboard from '../SideComponents/AdminUserSideDashboard.vue';
+import Nav from '../../Nav.vue';
+import AdminUserSideDashboard from '../../SideComponents/AdminUserSideDashboard.vue';
 </script>
 
 <template>

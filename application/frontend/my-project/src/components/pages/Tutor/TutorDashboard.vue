@@ -1,9 +1,9 @@
 <script setup>
 import { ref, onMounted } from 'vue';
-import Nav from '../Nav.vue';
-import TutorUserSideDashboard from '../SideComponents/TutorUserSideDashboard.vue';
-import TutorRequestList from '../cards/TutorRequestList.vue';
-import TutorPostsSection from '../cards/TutorPostsSection.vue';
+import Nav from '../../Nav.vue';
+import TutorUserSideDashboard from '../../SideComponents/TutorUserSideDashboard.vue';
+import TutorRequestList from '../../cards/RequestList/TutorRequestList.vue';
+import TutorPostsSection from '../../cards/TutorPostsSection.vue';
 
 // Mock data for tutor posts
 const tutorPosts = ref([
@@ -19,6 +19,26 @@ const tutorPosts = ref([
     },
     {
         id: 2,
+        name: 'History',
+        subject: 'World History',
+        professor: 'Dr. Johnson',
+        availability: 'Tue/Thu 1–4pm',
+        notes: 'Expert in European history',
+        status: 'Accepted',
+        selected: true
+    },
+    {
+        id: 3,
+        name: 'History',
+        subject: 'World History',
+        professor: 'Dr. Johnson',
+        availability: 'Tue/Thu 1–4pm',
+        notes: 'Expert in European history',
+        status: 'Accepted',
+        selected: true
+    },
+    {
+        id: 4,
         name: 'History',
         subject: 'World History',
         professor: 'Dr. Johnson',
@@ -50,6 +70,24 @@ const requests = ref([
     },
     {
         id: 3,
+        studentName: 'Carol Davis',
+        subject: 'Mathematics',
+        message: 'Need assistance with algebra concepts.',
+        date: '2024-01-13',
+        status: 'denied',
+        image: "/public/boy2.png"
+    },
+    {
+        id: 4,
+        studentName: 'Carol Davis',
+        subject: 'Mathematics',
+        message: 'Need assistance with algebra concepts.',
+        date: '2024-01-13',
+        status: 'denied',
+        image: "/public/boy2.png"
+    },
+    {
+        id: 5,
         studentName: 'Carol Davis',
         subject: 'Mathematics',
         message: 'Need assistance with algebra concepts.',
@@ -153,6 +191,7 @@ const handleNewPostClick = () => {
 <style scoped>
 .tutor-dashboard {
     height: calc(100vh - 80px);
+    
     background-color: #f4f4f4;
 }
 

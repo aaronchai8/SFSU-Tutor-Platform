@@ -1,123 +1,125 @@
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, computed, onMounted, watch } from 'vue';
 import Nav from '../../Nav.vue';
+import UserSideDashboard from '../../SideComponents/UserSideDashboard.vue';
+import axios from 'axios';
 
-// Mock data for completed sessions
-const sessions = ref([
-    {
-        id: 1,
-        tutorName: 'Dr. Sarah Chen',
-        tutorImage: '/public/female.png',
-        subject: 'CSC 648',
-        professor: 'Dr. Smith',
-        date: '2024-11-15',
-        time: '2:00 PM - 3:30 PM',
-        location: 'Library Room 204',
-        sessionType: 'In-Person',
-        notes: 'Covered software engineering principles and design patterns.'
-    },
-    {
-        id: 2,
-        tutorName: 'Mike Johnson',
-        tutorImage: '/public/boy.png',
-        subject: 'MATH 226',
-        professor: 'Dr. Williams',
-        date: '2024-11-12',
-        time: '10:00 AM - 11:00 AM',
-        location: 'Online (Zoom)',
-        sessionType: 'Online',
-        notes: 'Calculus integration techniques review.'
-    },
-    {
-        id: 3,
-        tutorName: 'Emily Davis',
-        tutorImage: '/public/female2.png',
-        subject: 'PHYS 111',
-        professor: 'Dr. Brown',
-        date: '2024-11-08',
-        time: '4:00 PM - 5:30 PM',
-        location: 'Science Building 301',
-        sessionType: 'In-Person',
-        notes: 'Mechanics and motion problems practice.'
-    },
-    {
-        id: 4,
-        tutorName: 'James Lee',
-        tutorImage: '/public/boy2.png',
-        subject: 'CSC 340',
-        professor: 'Dr. Garcia',
-        date: '2024-11-05',
-        time: '1:00 PM - 2:00 PM',
-        location: 'Online (Zoom)',
-        sessionType: 'Online',
-        notes: 'Database normalization and SQL queries.'
-    },
-    {
-        id: 5,
-        tutorName: 'Dr. Sarah Chen',
-        tutorImage: '/public/female.png',
-        subject: 'CSC 648',
-        professor: 'Dr. Smith',
-        date: '2024-10-28',
-        time: '2:00 PM - 3:30 PM',
-        location: 'Library Room 204',
-        sessionType: 'In-Person',
-        notes: 'Agile methodology and sprint planning.'
-    }
-]);
+// ==========================================================
+// STATE FOR API QUERY PARAMETERS
+// These reactive variables will be used to construct the URL
+// query string when fetching real data.
+// ==========================================================
+const sessions = ref([]); // EMPTY ARRAY to hold API data
+const isLoading = ref(true); // Loading state
+const error = ref(null); // Error state
 
-// Filters
 const searchQuery = ref('');
-const filterType = ref('all'); // all, online, in-person
-const sortOrder = ref('newest'); // newest, oldest
+const selectedRole = ref('all'); // API: role. Options: 'all', 'tutor', 'student'
+const selectedSessionType = ref('all'); // API: session_type. Options: 'In-Person', 'Zoom', 'all'
+const selectedWeekday = ref('all'); // API: weekday. Options: 'Mon', 'Tue', etc., 'all'
+const sortOrder = ref('newest'); // This remains client-side as the API doesn't support it
 
-// Get unique subjects for filter dropdown
-const subjects = computed(() => {
-    const uniqueSubjects = [...new Set(sessions.value.map(s => s.subject))];
-    return ['All Subjects', ...uniqueSubjects];
-});
-const selectedSubject = ref('All Subjects');
+const availableWeekdays = [
+    { label: 'All Days', value: 'all' },
+    { label: 'Monday', value: 'Mon' },
+    { label: 'Tuesday', value: 'Tue' },
+    { label: 'Wednesday', value: 'Wed' },
+    { label: 'Thursday', value: 'Thu' },
+    { label: 'Friday', value: 'Fri' },
+    { label: 'Saturday', value: 'Sat' },
+    { label: 'Sunday', value: 'Sun' },
+];
 
-// Filtered and sorted sessions
+// ==========================================================
+// API FETCH FUNCTION
+// ==========================================================
+const fetchSessions = async () => {
+    isLoading.value = true;
+    error.value = null;
+    try {
+        // Construct query parameters based on current filter state
+        const params = new URLSearchParams();
+        if (selectedRole.value !== 'all') {
+            params.append('role', selectedRole.value);
+        }
+        if (searchQuery.value) {
+            params.append('q', searchQuery.value);
+        }
+        if (selectedSessionType.value !== 'all') {
+            params.append('session_type', selectedSessionType.value);
+        }
+        if (selectedWeekday.value !== 'all') {
+            params.append('weekday', selectedWeekday.value);
+        }
+
+        // The mock authentication middleware will supply the userId
+        // The API route is /sessions/completed
+        const response = await axios.get(`/api/sessions/completed?${params.toString()}`);
+        
+        // The response data is the list of sessions (already filtered and structured by the backend)
+        sessions.value = response.data;
+
+    } catch (err) {
+        console.error("Error fetching completed sessions:", err);
+        error.value = "Failed to load sessions. Please try again.";
+    } finally {
+        isLoading.value = false;
+    }
+};
+
+// ==========================================================
+// CLIENT-SIDE SORTING
+// ==========================================================
 const filteredSessions = computed(() => {
     let result = sessions.value;
-
-    // Search filter
-    if (searchQuery.value) {
-        const query = searchQuery.value.toLowerCase();
-        result = result.filter(s => 
-            s.tutorName.toLowerCase().includes(query) ||
-            s.subject.toLowerCase().includes(query) ||
-            s.professor.toLowerCase().includes(query)
-        );
-    }
-
-    // Session type filter
-    if (filterType.value !== 'all') {
-        const type = filterType.value === 'online' ? 'Online' : 'In-Person';
-        result = result.filter(s => s.sessionType === type);
-    }
-
-    // Subject filter
-    if (selectedSubject.value !== 'All Subjects') {
-        result = result.filter(s => s.subject === selectedSubject.value);
-    }
-
-    // Sort
+    
+    // Sort logic remains client-side
     result = [...result].sort((a, b) => {
-        const dateA = new Date(a.date);
-        const dateB = new Date(b.date);
-        return sortOrder.value === 'newest' ? dateB - dateA : dateA - dateB;
+        // Use the end date of the date_range for sorting
+        // NOTE: The API already returns data sorted by tp.start_date, but this
+        // client-side sort handles the user-selected sort order based on the END date.
+        const dateAStr = a.date_range.split(' - ')[1];
+        const dateBStr = b.date_range.split(' - ')[1];
+        const dateA = new Date(dateAStr);
+        const dateB = new Date(dateBStr);
+
+        // Sort by end date
+        return sortOrder.value === 'newest' ? dateB.getTime() - dateA.getTime() : dateA.getTime() - dateB.getTime();
     });
 
-    return result;
+    // Manually add the role_of_current_user helper now because the API doesn't
+    // send it, and the component relies on it. Assume the MOCK_USER_ID is 201.
+    const MOCK_USER_ID = 201; 
+    return result.map(s => ({
+        ...s,
+        role_of_current_user: s.tutor.id === MOCK_USER_ID ? 'tutor' : 'student'
+    }));
 });
 
-const formatDate = (dateStr) => {
-    const date = new Date(dateStr);
-    return date.toLocaleDateString('en-US', { 
-        weekday: 'short', 
-        month: 'short', 
+onMounted(() => {
+    fetchSessions();
+});
+
+// Watch for changes in filter inputs to re-fetch data
+watch([selectedRole, selectedSessionType, selectedWeekday, searchQuery], () => {
+    fetchSessions();
+});
+
+// Helper to determine the 'other' party for display
+const getOtherParty = (session) => {
+    if (session.role_of_current_user === 'student') {
+        return session.tutor;
+    } else {
+        return session.student;
+    }
+}
+
+// Formatting helper
+const formatDate = (dateRangeStr) => {
+    const [start, end] = dateRangeStr.split(' - ');
+    return new Date(end).toLocaleDateString('en-US', {
+        weekday: 'short',
+        month: 'short',
         day: 'numeric',
         year: 'numeric'
     });
@@ -125,127 +127,158 @@ const formatDate = (dateStr) => {
 </script>
 
 <template>
-    <div class="page-wrapper">
-        <Nav />
-        <div class="completed-sessions-page">
-        <div class="page-header">
-            <h1>Completed Sessions</h1>
-            <p class="subtitle">View your past tutoring sessions</p>
-        </div>
+    <div class="student-dashboard">
+        <Nav :showAuthLinks="false" />
 
-        <!-- Filters Section -->
-        <div class="filters-section">
-            <div class="search-box">
-                <input 
-                    v-model="searchQuery"
-                    type="text" 
-                    placeholder="Search by tutor, subject, or professor..."
-                />
-            </div>
+        <div class="dashboard-container">
+            <UserSideDashboard />
 
-            <div class="filter-controls">
-                <!-- Session Type Toggle -->
-                <div class="filter-toggle">
-                    <button 
-                        class="filter-btn"
-                        :class="{ active: filterType === 'all' }"
-                        @click="filterType = 'all'"
-                    >
-                        All
-                    </button>
-                    <button 
-                        class="filter-btn"
-                        :class="{ active: filterType === 'online' }"
-                        @click="filterType = 'online'"
-                    >
-                        Online
-                    </button>
-                    <button 
-                        class="filter-btn"
-                        :class="{ active: filterType === 'in-person' }"
-                        @click="filterType = 'in-person'"
-                    >
-                        In-Person
-                    </button>
-                </div>
-
-                <!-- Subject Dropdown -->
-                <select v-model="selectedSubject" class="subject-select">
-                    <option v-for="subject in subjects" :key="subject" :value="subject">
-                        {{ subject }}
-                    </option>
-                </select>
-
-                <!-- Sort Toggle -->
-                <div class="sort-toggle">
-                    <button 
-                        class="sort-btn"
-                        :class="{ active: sortOrder === 'newest' }"
-                        @click="sortOrder = 'newest'"
-                    >
-                        Newest
-                    </button>
-                    <button 
-                        class="sort-btn"
-                        :class="{ active: sortOrder === 'oldest' }"
-                        @click="sortOrder = 'oldest'"
-                    >
-                        Oldest
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Sessions List -->
-        <div class="sessions-list">
-            <div 
-                v-for="session in filteredSessions" 
-                :key="session.id"
-                class="session-card"
-            >
-                <div class="session-header">
-                    <div class="tutor-info">
-                        <img :src="session.tutorImage" :alt="session.tutorName" class="tutor-img" />
-                        <div class="tutor-details">
-                            <h3>{{ session.tutorName }}</h3>
-                            <span class="session-type-badge" :class="session.sessionType.toLowerCase().replace('-', '')">
-                                {{ session.sessionType }}
-                            </span>
+            <div class="main-content">
+                <div class="page-wrapper">
+                    <div class="completed-sessions-page">
+                        <div class="page-header">
+                            <h1>Completed Sessions</h1>
+                            <p class="subtitle">View your past tutoring sessions</p>
                         </div>
-                    </div>
-                    <div class="session-date">
-                        <span class="date">{{ formatDate(session.date) }}</span>
-                        <span class="time">{{ session.time }}</span>
-                    </div>
-                </div>
 
-                <div class="session-body">
-                    <div class="info-row">
-                        <span class="label">Subject:</span>
-                        <span class="value">{{ session.subject }}</span>
-                    </div>
-                    <div class="info-row">
-                        <span class="label">Professor:</span>
-                        <span class="value">{{ session.professor }}</span>
-                    </div>
-                    <div class="info-row">
-                        <span class="label">Location:</span>
-                        <span class="value">{{ session.location }}</span>
-                    </div>
-                    <div class="info-row notes">
-                        <span class="label">Notes:</span>
-                        <span class="value">{{ session.notes }}</span>
+                        <div class="filters-section">
+                            <div class="search-box">
+                                <input 
+                                    v-model="searchQuery"
+                                    type="text" 
+                                    placeholder="Search by name, subject, or professor..."
+                                />
+                            </div>
+
+                            <div class="filter-controls">
+                                
+                                <div class="filter-toggle">
+                                    <button 
+                                        class="filter-btn"
+                                        :class="{ active: selectedRole === 'all' }"
+                                        @click="selectedRole = 'all'"
+                                    >
+                                        All
+                                    </button>
+                                    <button 
+                                        class="filter-btn"
+                                        :class="{ active: selectedRole === 'tutor' }"
+                                        @click="selectedRole = 'tutor'"
+                                    >
+                                        Tutor View
+                                    </button>
+                                    <button 
+                                        class="filter-btn"
+                                        :class="{ active: selectedRole === 'student' }"
+                                        @click="selectedRole = 'student'"
+                                    >
+                                        Student View
+                                    </button>
+                                </div>
+
+                                <select v-model="selectedSessionType" class="subject-select">
+                                    <option value="all">All Types</option>
+                                    <option value="In-Person">In-Person</option>
+                                    <option value="Zoom">Zoom</option>
+                                </select>
+                                
+                                <select v-model="selectedWeekday" class="subject-select">
+                                    <option 
+                                        v-for="day in availableWeekdays" 
+                                        :key="day.value" 
+                                        :value="day.value"
+                                    >
+                                        {{ day.label }}
+                                    </option>
+                                </select>
+
+                                <div class="sort-toggle">
+                                    <button 
+                                        class="sort-btn"
+                                        :class="{ active: sortOrder === 'newest' }"
+                                        @click="sortOrder = 'newest'"
+                                    >
+                                        Newest
+                                    </button>
+                                    <button 
+                                        class="sort-btn"
+                                        :class="{ active: sortOrder === 'oldest' }"
+                                        @click="sortOrder = 'oldest'"
+                                    >
+                                        Oldest
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div v-if="isLoading" class="loading-state">
+                            <p>Loading sessions...</p>
+                        </div>
+
+                        <div v-else-if="error" class="error-state">
+                            <p>{{ error }}</p>
+                        </div>
+
+                        <div v-else class="sessions-list">
+                            <div 
+                                v-for="session in filteredSessions" 
+                                :key="session.id"
+                                class="session-card"
+                            >
+                                <div class="session-header">
+                                    <div class="tutor-info">
+                                        <img :src="getOtherParty(session).image" :alt="getOtherParty(session).name" class="tutor-img" />
+                                        <div class="tutor-details">
+                                            <h3>{{ getOtherParty(session).name }}</h3>
+                                            <span class="session-type-badge" :class="session.session_type.toLowerCase().replace('-', '')">
+                                                {{ session.session_type }}
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <div class="session-date">
+                                        <span class="date">Completed: {{ formatDate(session.date_range) }}</span>
+                                        <span class="time">{{ session.schedule.join(' • ') }}</span>
+                                    </div>
+                                </div>
+
+                                <div class="session-body">
+                                    <div class="info-row">
+                                        <span class="label">Course:</span>
+                                        <span class="value">{{ session.subject }}</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="label">Professor:</span>
+                                        <span class="value">{{ session.professor }}</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="label">Duration:</span>
+                                        <span class="value">{{ session.date_range }}</span>
+                                    </div>
+                                    <div v-if="session.location && session.session_type === 'In-Person'" class="info-row">
+                                        <span class="label">Location:</span>
+                                        <span class="value">{{ session.location }}</span>
+                                    </div>
+                                    <div v-if="session.notes" class="info-row notes">
+                                        <span class="label">Notes:</span>
+                                        <span class="value">{{ session.notes }}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div v-if="filteredSessions.length === 0" class="no-sessions">
+                                <p>No completed sessions found.</p>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </div>
 
-            <div v-if="filteredSessions.length === 0" class="no-sessions">
-                <p>No completed sessions found</p>
-            </div>
         </div>
-    </div>
     </div>
 </template>
+
 
 <style scoped>
 .completed-sessions-page {
@@ -341,7 +374,7 @@ const formatDate = (dateStr) => {
     background-color: #E8F5E9;
 }
 
-.subject-select {
+.subject-select { /* Name kept from original, but now used for type/day */
     padding: 10px 16px;
     border: 2px solid #E8F5E9;
     border-radius: 8px;
@@ -416,12 +449,12 @@ const formatDate = (dateStr) => {
     font-weight: 600;
 }
 
-.session-type-badge.online {
+.session-type-badge.zoom {
     background-color: #E3F2FD;
     color: #1565C0;
 }
 
-.session-type-badge.inperson {
+.session-type-badge.in-person { /* Note the use of hyphen in class name */
     background-color: #E8F5E9;
     color: #2E7D32;
 }
@@ -432,87 +465,54 @@ const formatDate = (dateStr) => {
 
 .session-date .date {
     display: block;
-    color: #253D2C;
-    font-weight: 700;
-    font-size: 15px;
+    color: #667770;
+    font-size: 14px;
+    margin-bottom: 4px;
 }
 
 .session-date .time {
     display: block;
-    color: #667770;
-    font-size: 14px;
-    margin-top: 4px;
+    color: #253D2C;
+    font-weight: 600;
+    font-size: 15px;
 }
 
 .session-body {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    gap: 12px 20px;
 }
 
 .info-row {
+    font-size: 15px;
     display: flex;
     gap: 8px;
 }
 
-.info-row.notes {
-    grid-column: 1 / -1;
-}
-
 .info-row .label {
-    color: #667770;
     font-weight: 600;
-    font-size: 14px;
+    color: #667770;
 }
 
 .info-row .value {
     color: #253D2C;
-    font-weight: 500;
-    font-size: 14px;
 }
 
 .no-sessions {
     text-align: center;
-    padding: 60px 20px;
-    background-color: white;
-    border-radius: 12px;
-}
-
-.no-sessions p {
+    padding: 50px;
     color: #667770;
-    font-size: 16px;
-    font-weight: 600;
-    margin: 0;
+    font-size: 18px;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-    .completed-sessions-page {
-        padding: 20px;
-    }
-
-    .filter-controls {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .filter-toggle,
-    .sort-toggle {
-        justify-content: center;
-    }
-
-    .session-header {
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    .session-date {
-        text-align: left;
-    }
-
-    .session-body {
-        grid-template-columns: 1fr;
-    }
+.dashboard-container {
+    display: flex;
+    min-height: calc(100vh - 90px); /* adjust for navbar */
 }
+
+.main-content {
+    flex: 1; /* take remaining space beside sidebar */
+    padding: 30px 40px;
+}
+
 </style>
-

@@ -49,7 +49,7 @@ const getSessions = async ({
     dateCondition = "tp.end_date < CURDATE()";
   } else {
     // ACTIVE sessions: start <= today AND end >= today
-    dateCondition = "tp.start_date <= CURDATE() AND tp.end_date >= CURDATE()";
+    dateCondition = "tp.end_date >= CURDATE()";
   }
 
   // roleCondition controls which user we compare to (tutor_id or student_id)
@@ -63,37 +63,40 @@ const getSessions = async ({
   }
 
   // Important: require post to be approved by admin and request to be accepted.
-  let query = `
-    SELECT
-      tp.post_id AS id,
-      tp.department,
-      tp.course_no,
-      tp.professor,
-      tp.location,
-      -- Ensure consistency: Alias to '..._str'
-      tp.start_date AS start_date_str,
-      tp.end_date AS end_date_str,
-      tp.session_type,
-      tp.description,
-      tutor.user_id AS tutor_id,
-      tutor.name AS tutor_name,
-      tutor.profile_pic AS tutor_image,
-      student.user_id AS student_id,
-      student.name AS student_name,
-      student.profile_pic AS student_image,
-      s.weekday,
-      s.start_time,
-      s.end_time
-    FROM tutor_posts tp
-    -- require the post to be approved
-    JOIN post_requests pr ON pr.post_id = tp.post_id AND pr.status = "Accepted"
-    JOIN users tutor ON tutor.user_id = tp.tutor_id
-    JOIN users student ON student.user_id = pr.student_id
-    LEFT JOIN schedule s ON s.post_id = tp.post_id
-    WHERE tp.approval_status = 'Approved'
-      AND ${dateCondition}
-      AND ${roleCondition}
-  `;
+  let query = `
+  SELECT
+    tp.post_id AS id,
+    tp.department,
+    tp.course_no,
+    tp.professor,
+    tp.location,
+    tp.start_date AS start_date_str,
+    tp.end_date AS end_date_str,
+    tp.session_type,
+    tp.description,
+    tutor.user_id AS tutor_id,
+    tutor.name AS tutor_name,
+    tutor.profile_pic AS tutor_image,
+    student.user_id AS student_id,
+    student.name AS student_name,
+    student.profile_pic AS student_image,
+    s.weekday,
+    s.start_time,
+    s.end_time
+  FROM tutor_posts tp
+  JOIN post_requests pr 
+    ON pr.post_id = tp.post_id 
+    AND pr.status = 'Accepted'
+  JOIN users tutor 
+    ON tutor.user_id = tp.tutor_id
+  JOIN users student 
+    ON student.user_id = pr.student_id
+  LEFT JOIN schedule s 
+    ON s.post_id = tp.post_id
+  WHERE tp.approval_status = 'Approved'
+    AND ${dateCondition}
+    AND ${roleCondition}
+  `.replace(/\s+/g, ' ').trim();
 
   const params = roleFilter === "all" ? [userId, userId] : [userId];
 
@@ -270,7 +273,6 @@ router.get("/posts/denied", mockAuthenticateToken, async (req, res) => {
   try {
     const [rows] = await pool.execute(
       `SELECT tp.post_id, tp.department, tp.course_no, tp.professor, tp.location, tp.session_type,
-             -- ADDED ALIASES
              tp.start_date AS start_date_str, tp.end_date AS end_date_str,
              s.weekday, s.start_time, s.end_time
        FROM tutor_posts tp
@@ -318,7 +320,6 @@ router.get("/posts/accepted-unfilled", mockAuthenticateToken, async (req, res) =
   try {
     const [rows] = await pool.execute(
       `SELECT tp.post_id, tp.department, tp.course_no, tp.professor, tp.location, tp.session_type,
-             -- ADDED ALIASES
              tp.start_date AS start_date_str, tp.end_date AS end_date_str,
              s.weekday, s.start_time, s.end_time
        FROM tutor_posts tp
@@ -373,7 +374,6 @@ router.get("/requests/pending", mockAuthenticateToken, async (req, res) => {
       `SELECT 
           pr.request_id, pr.post_id, pr.status AS request_status, pr.created_at,
           tp.department, tp.course_no, tp.professor, tp.location, tp.session_type, 
-          -- ADDED ALIASES
           tp.start_date AS start_date_str, tp.end_date AS end_date_str,
           tutor.user_id AS tutor_id, tutor.name AS tutor_name, tutor.profile_pic AS tutor_image,
           s.weekday, s.start_time, s.end_time
@@ -432,7 +432,6 @@ router.get("/requests/denied", mockAuthenticateToken, async (req, res) => {
       `SELECT 
           pr.request_id, pr.post_id, pr.status AS request_status, pr.created_at,
           tp.department, tp.course_no, tp.professor, tp.location, tp.session_type, 
-          -- ADDED ALIASES
           tp.start_date AS start_date_str, tp.end_date AS end_date_str,
           tutor.user_id AS tutor_id, tutor.name AS tutor_name, tutor.profile_pic AS tutor_image,
           s.weekday, s.start_time, s.end_time

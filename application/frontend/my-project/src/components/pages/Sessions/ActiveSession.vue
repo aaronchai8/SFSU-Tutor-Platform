@@ -455,7 +455,6 @@ const selectSession = (session) => {
 }
 
 .active-sessions-grid.detail-open {
-    /* 🆕 When a session is selected, use a two-column layout */
     grid-template-columns: 2fr 1fr; 
 }
 

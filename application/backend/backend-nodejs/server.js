@@ -14,6 +14,8 @@ app.use("/api", require("./routes/healthRoutes"));
 app.use("/api", require("./routes/courseRoutes"));
 app.use("/api", require("./routes/professorRoutes"));
 app.use("/api", require("./routes/tutorRoutes"));
+app.use("/api", require("./routes/authRoutes"));
+
 
 app.listen(PORT, () => {
   console.log(`Server running → http://localhost:${PORT}`);

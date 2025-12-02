@@ -14,6 +14,7 @@ app.use("/api", require("./routes/healthRoutes"));
 app.use("/api", require("./routes/courseRoutes"));
 app.use("/api", require("./routes/professorRoutes"));
 app.use("/api", require("./routes/tutorRoutes"));
+app.use("/api", require("./routes/authRoutes"));
 app.use("/api", require("./routes/sessionRoutes"));
 
 app.listen(PORT, () => {

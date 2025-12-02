@@ -17,6 +17,7 @@ app.use("/api", require("./routes/tutorRoutes"));
 app.use("/api", require("./routes/authRoutes"));
 app.use("/api", require("./routes/roleRequestRoutes"));
 
+app.use("/api", require("./routes/sessionRoutes"));
 
 app.listen(PORT, () => {
   console.log(`Server running → http://localhost:${PORT}`);

@@ -1,58 +1,79 @@
 <script setup>
+import { ref } from 'vue';
+import { useRouter } from 'vue-router';
+import SideDashboardButton from '../buttons/SideDashboard.vue';
+
+const router = useRouter();
+const activeButton = ref('dashboard'); 
+
+const setActive = (buttonName) => {
+  activeButton.value = buttonName;
+};
+
+const navigateToTutor = () => {
+  router.push('/tutor/dashboard');
+};
 </script>
 
+// placeholder admin dashboard buttons; not finalized 
 <template>
   <nav class="UserSideDashboardApp">
+    <img src="/boy.png"/>
     <div class="role-selection">
-        <h2>Selected Roles</h2>
-        <SelectedButton :isSelected="true">Admin</SelectedButton>
-    </div>
-    <div class="request-status">
-        <h2>Admin Action Log</h2>
-        <p>Accepted: Tutor Post #1</p>
-        <p>Denied: Tutor Post #2</p>
+      <SideDashboardButton 
+        imageSrc="/dashboard.png" 
+        :isActive="activeButton === 'dashboard'"
+        @click="setActive('dashboard')"
+      >
+        Dashboard
+      </SideDashboardButton>
+      
+      <SideDashboardButton 
+        imageSrc="/inbox.png" 
+        :isActive="activeButton === 'inbox'"
+        @click="setActive('inbox')"
+      >
+        Inbox
+      </SideDashboardButton>
+      
+      <SideDashboardButton 
+        imageSrc="/active.png" 
+        :isActive="activeButton === 'active'"
+        @click="setActive('active')"
+      >
+        All Active Sessions
+      </SideDashboardButton>
+      
+      <SideDashboardButton 
+        imageSrc="/complete.png" 
+        :isActive="activeButton === 'complete'"
+        @click="setActive('complete')"
+      >
+        All Completed Sessions
+      </SideDashboardButton>
     </div>
   </nav>
 </template>
 
 <style scoped>
-    .UserSideDashboardApp {
-        width: 250px;
-        background-color: #F5F9F1;
-        height: calc(100vh - 80px);
-        padding: 20px 20px;
-        margin: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 24px;
-    }
+.UserSideDashboardApp {
+  width: 120px;
+  background-color: #F5F9F1;
+  height: calc(100vh - 90px);
+  padding: 40px 0px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+}
 
-    h2{
-        color: #253D2C;
-        font-size: 24px;
-        margin: 0;
-    }
+.UserSideDashboardApp img {
+  width: 100px;
+}
 
-    .role-selection {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    .request-status p {
-        font-size: 18px;
-        color: white;
-        font-weight: 600;
-        background-color: #253D2C;
-        padding: 6px 12px;
-        border-radius: 4px;
-        margin: 0;
-    }
-
-    .request-status {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-    }
-
+.role-selection {
+  display: flex;
+  flex-direction: column;
+}
 </style>

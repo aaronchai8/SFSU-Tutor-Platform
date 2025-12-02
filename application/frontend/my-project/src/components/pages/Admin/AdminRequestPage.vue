@@ -1,6 +1,13 @@
 <script setup>
 import Nav from '../../Nav.vue';
 import AdminUserSideDashboard from '../../SideComponents/AdminUserSideDashboard.vue';
+
+// dummy info list, will replace with backend data later 
+// to test the "no requests" message, set this to: const requests = [];
+const requests = [
+  { id: 1, name: "John Doe" },
+  { id: 2, name: "Alice Lee" }
+];
 </script>
 
 <template>
@@ -8,147 +15,184 @@ import AdminUserSideDashboard from '../../SideComponents/AdminUserSideDashboard.
     <Nav />
 
     <div class="admin-layout">
-      <!-- Left column: Admin sidebar -->
+      <!-- left admin sidebar -->
       <AdminUserSideDashboard />
 
-      <!-- Admin requests content -->
+      <!-- admin requests content -->
       <div class="admin-dashboard">
-        <h1 class="page-title">Tutor Requests</h1>
+        <h1 class="page-title">Tutor Applications</h1>
 
-        <!-- Tutor example request -->
-        <section class="request-card">
-          <div class="request-header">
-            <!-- Tutor name -->
-            <h2 class="tutor-name">John Doe</h2>
+        <!-- cards will show only if requests exists -->
+        <div v-if="requests.length > 0" class="request-grid">
 
-            <!-- Accept / Deny buttons -->
-            <div class="actions">
-              <button class="btn btn-accept">Accept</button>
-              <button class="btn btn-deny">Deny</button>
+        <!-- card 1 -->
+          <section class="request-card">
+            <div class="request-header">
+              <div class="tutor-header">
+                <img class="tutor-avatar" src="/public/boy.png" alt="John Doe avatar" />
+                <h2 class="tutor-name">John Doe</h2>
+              </div>
+
+              <div class="actions">
+                <button class="btn-accept">Accept</button>
+                <button class="btn-deny">Deny</button>
+              </div>
             </div>
-          </div>
 
-          <!-- Tutor request info -->
-          <div class="request-info">
-            <p><strong>Email:</strong> johndoe@example.com</p>
-            <p><strong>Subject Expertise:</strong> Database Systems</p>
-            <p><strong>Professors Taken:</strong> John Smith</p>
-            <p><strong>Reason:</strong> I’ve been tutoring peers and want to help more students succeed.</p>
-          </div>
-        </section>
+            <div class="request-info">
+              <p><strong>Email:</strong> johndoe@example.com</p>
+              <p><strong>Subject Expertise:</strong> Database Systems</p>
+              <p><strong>Professors Taken:</strong> John Smith</p>
+              <p><strong>Reason:</strong> I’ve been tutoring peers and want to help more students succeed.</p>
+            </div>
+          </section>
+
+          <!-- card 2 -->
+          <section class="request-card">
+            <div class="request-header">
+              <div class="tutor-header">
+                <img class="tutor-avatar" src="/public/female2.png" alt="Alice Lee avatar" />
+                <h2 class="tutor-name">Alice Lee</h2>
+              </div>
+
+              <div class="actions">
+                <button class="btn-accept">Accept</button>
+                <button class="btn-deny">Deny</button>
+              </div>
+            </div>
+
+            <div class="request-info">
+              <p><strong>Email:</strong> alicelee@example.com</p>
+              <p><strong>Subject Expertise:</strong> Algorithms</p>
+              <p><strong>Professors Taken:</strong> David Kim</p>
+              <p><strong>Reason:</strong> I want to help students understand algorithm fundamentals.</p>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- message if no requests available -->
+        <div v-else class="empty-state">
+          No new requests available.
+        </div>
+
       </div>
     </div>
   </div>
 </template>
 
 <style scoped>
-/* Layout */
+
 .admin-layout {
   display: grid;
-  grid-template-columns: 310px 1fr;
-  padding: 16px 10px;
+  grid-template-columns: 130px 1fr;
   background-color: #f4f4f4;
+  padding: 16px;
   min-height: calc(100vh - 80px);
+  gap: 20px;
 }
 
 .admin-dashboard {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  gap: 20px;
 }
 
-/* Page title */
 .page-title {
-  width: 100%;
-  max-width: 1100px;
-  font-size: 22px;
-  font-weight: 700;
+  font-size: 30px;
+  font-weight: 600;
   color: #253d2c;
-  margin: 0 0 16px;
+  margin-bottom: 8px;
 }
 
-/* Request card */
+.request-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 20px;
+}
+
 .request-card {
-  width: 100%;
-  max-width: 1100px;
-  background-color: #ffffff;
+  background-color: #F5F9F1;
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-  padding: 16px 20px 20px;
+  padding: 16px 20px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
+  font-weight: 600;
 }
 
-/* Tutor name + buttons header row */
 .request-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1px;
+  gap: 12px;
+  font-weight: 600;
 }
 
-/* Tutor name styling */
+.tutor-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tutor-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 .tutor-name {
-  font-size: 25px;
-  font-weight: 700;
+  font-size: 20px;
+  font-weight: 600;
   color: #253d2c;
   margin: 0;
 }
 
-/* Buttons container */
 .actions {
   display: flex;
-  gap: 12px;
+  gap: 10px;
 }
 
-/* Accept */
 .btn-accept {
-  padding: 8px 15px;
+  padding: 6px 14px;
   background-color: #253D2C;
   color: white;
   border: none;
-  width: auto;
-  border-radius: 30px;
-  text-decoration: none;
-  display: inline-block;
-  cursor: pointer;
+  border-radius: 20px;
   font-weight: 600;
-  text-align: center;
-  font-size: 17px;
+  cursor: pointer;
+  font-size: 14px;
 }
 
-/* Deny */
 .btn-deny {
-  padding: 8px 15px;
+  padding: 6px 14px;
   background-color: #F5F9F1;
   color: #253D2C;
   border: 2px solid #253D2C;
-  width: auto;
-  border-radius: 30px;
-  text-decoration: none;
-  display: inline-block;
-  cursor: pointer;
+  border-radius: 20px;
   font-weight: 600;
-  text-align: center;
-  font-size: 17px;
+  cursor: pointer;
+  font-size: 14px;
 }
 
-/* Request details */
 .request-info {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 8px 0 0;
+  gap: 4px;
   color: #253d2c;
   font-size: 15px;
-  line-height: 1.5;
+  font-weight: 600;
 }
 
-@media (max-width: 900px) {
-  .admin-layout {
-    grid-template-columns: 1fr;
-  }
+
+.empty-state {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: #6b7a6a;
+  padding: 40px 0;
 }
 </style>
 

@@ -6,6 +6,8 @@ import RegisterPage from '../src/components/pages/SignUp/RegisterPage.vue'
 import TutorDashboard from '../src/components/pages/Tutor/TutorDashboard.vue'
 import AdminRequestPage from '../src/components/pages/Admin/AdminRequestPage.vue'
 import ApplyPage from '../src/components/pages/ApplyPage.vue'
+import CompletedSession from '../src/components/pages/Sessions/CompletedSession.vue'
+import ActiveSession from '../src/components/pages/Sessions/ActiveSession.vue'
 
 const routes = [
   { path: '/', name: 'home', component: HomePage },
@@ -15,8 +17,9 @@ const routes = [
   { path: '/logout', name: 'logout', redirect: '/' },
   { path: '/tutor/dashboard', name: 'tutorDashboard', component: TutorDashboard },
   { path: '/admin-request', name: 'adminRequest', component: AdminRequestPage },
-  { path: '/apply', name: 'ApplyTutor', component: ApplyPage }
-  
+  { path: '/apply', name: 'ApplyTutor', component: ApplyPage },
+  { path: '/sessions/completed', name: 'completedSessions', component: CompletedSession },
+  { path: '/sessions/active', name: 'activeSessions', component: ActiveSession }
 ]
 
 

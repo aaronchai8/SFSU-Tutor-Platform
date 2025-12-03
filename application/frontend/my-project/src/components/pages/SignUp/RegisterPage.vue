@@ -3,6 +3,21 @@
   <div class="register-page">
     <h1>Create your account</h1>
     <p class="subtitle">Sign up with your SFSU email to get started.</p>
+    <div class="register-content">
+    <div class="avatar-section">
+        <label class="avatar-label">Choose your avatar</label>
+        <div class="avatar-grid">
+          <div
+            v-for="avatar in avatars"
+            :key="avatar"
+            class="avatar-option"
+            :class="{ selected: selectedAvatar === avatar }"
+            @click="selectedAvatar = avatar"
+          >
+            <img :src="`/${avatar}`" :alt="avatar" />
+          </div>
+        </div>
+      </div>
 
     <form @submit.prevent="handleRegister" novalidate>
       <!-- Name -->
@@ -83,6 +98,7 @@
         <router-link to="/login">Login</router-link>
       </p>
     </form>
+    </div>
   </div>
 </template>
 
@@ -102,16 +118,28 @@ const confirmPassword = ref('')
 const showPassword = ref(false)
 const emailError = ref('')
 const matchError = ref('')
+const selectedAvatar = ref('boy.png')
+
+const avatars = [
+  'boy.png',
+  'boy2.png',
+  'boy3.png',
+  'female.png',
+  'female2.png',
+  'female3.png'
+]
 
 const isFilled = (v) => (v ?? '').toString().trim().length > 0
 
-
+// Note: You need to implement these functions
+// syncMatchError() - checks if passwords match
+// handleRegister() - submits form with selectedAvatar.value
 
 </script>
 
 <style scoped>
 .register-page {
-  height: calc(100vh - 80px - 10vh);
+  height: calc(90vh - 80px);
   min-height: screen;
   display: flex;
   flex-direction: column;
@@ -121,25 +149,6 @@ const isFilled = (v) => (v ?? '').toString().trim().length > 0
   position: relative;
 }
 
-.register-page::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-image: url('/crocodile.png');
-  background-repeat: space;
-  background-size: 80px;
-  opacity: 0.08;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.register-page > * {
-  position: relative;
-  z-index: 1;
-}
 
 h1 {
   font-size: 42px;
@@ -156,11 +165,10 @@ h1 {
 }
 
 form {
-  width: 100%;
-  max-width: 600px;               
+  width: 90%;              
   border-radius: 12px;
   padding:  36px;
-  
+  margin: 0;
 }
 
 /* Single column: no grid */
@@ -193,6 +201,15 @@ label.floating {
   transition: transform 0.15s ease, color 0.15s ease, top 0.15s ease, font-weight 0.15s ease;
 }
 
+.register-content {
+  width: 600px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+
 .form-group input:focus + label.floating,
 .form-group.filled label.floating {
   transform: translateY(-14px) scale(0.95);
@@ -209,7 +226,7 @@ label.floating {
 /* Show/hide password button */
 .eye {
   position: absolute;
-  right: 8px;
+  right: 10px;
   top: 50%;
   transform: translateY(calc(-50% - 2px));
   border: none;
@@ -239,7 +256,7 @@ label.floating {
 
 /* Buttons */
 .submit {
-    padding: 15px 20px;
+    padding: 15px 30px;
     background-color: #253D2C;
     color: white;
     border: none;
@@ -281,8 +298,58 @@ label.floating {
   text-decoration: underline;
 }
 
+/* Avatar Selection */
+.avatar-section{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 36px;
+  width: 100%;
+}
+
+.avatar-label {
+  font-size: 18px;
+  font-weight: 700;
+  color: #253D2C;
+}
+
+.avatar-grid {
+  display: flex;
+  gap: 10px;
+  
+}
+
+.avatar-option {
+  width: 70px;
+  height: 70px;
+  border: 2px solid #2E6F40;
+  border-radius: 12px;
+  padding: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: #fff;
+}
+
+.avatar-option:hover {
+  transform: scale(1.05);
+}
+
+.avatar-option.selected {
+  border-color: #253D2C;
+  box-shadow: 0 0 0 1px #253D2C;
+}
+
+.avatar-option img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 /* Responsive */
 @media (max-width: 520px) {
   form { padding: 32px 20px; }
+  .avatar-grid {
+    gap: 10px;
+  }
 }
 </style>

@@ -14,7 +14,6 @@ const routes = [
   { path: '/find-tutor', name: 'findTutor', component: PageStudFindTutor },
   { path: '/login', name: 'login', component: LoginPage },
   { path: '/register', name: 'register', component: RegisterPage },
-  { path: '/logout', name: 'logout', redirect: '/' },
   { path: '/tutor/dashboard', name: 'tutorDashboard', component: TutorDashboard },
   { path: '/admin-request', name: 'adminRequest', component: AdminRequestPage },
   { path: '/apply', name: 'ApplyTutor', component: ApplyPage },

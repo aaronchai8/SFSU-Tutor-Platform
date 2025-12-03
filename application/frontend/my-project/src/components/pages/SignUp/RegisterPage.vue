@@ -131,9 +131,30 @@ const avatars = [
 
 const isFilled = (v) => (v ?? '').toString().trim().length > 0
 
-// Note: You need to implement these functions
-// syncMatchError() - checks if passwords match
-// handleRegister() - submits form with selectedAvatar.value
+// Check if password and confirmPassword match
+function syncMatchError() {
+  matchError.value = password.value !== confirmPassword.value ? 'Passwords do not match' : ''
+}
+
+// Submit registration form
+async function handleRegister() {
+  clearError()
+  syncMatchError()
+  if (matchError.value) return
+
+  const result = await register(
+    name.value,
+    email.value,
+    password.value,
+    confirmPassword.value,
+    selectedAvatar.value
+  )
+
+  if (result.success) {
+    router.push('/') 
+  }
+}
+
 
 </script>
 

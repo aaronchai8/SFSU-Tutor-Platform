@@ -65,6 +65,18 @@ export async function getUsers() {
 }
 
 // ==========================
+// Role-Request
+// ==========================
+
+// Submit a role request
+export async function submitRoleRequest(reason) {
+  return apiRequest('/api/role-requests', {
+    method: 'POST',
+    body: { reason },
+  });
+}
+
+// ==========================
 // Sessions
 // ==========================
 export async function getActiveSessions(params = {}) {

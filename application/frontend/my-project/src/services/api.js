@@ -35,16 +35,16 @@ async function apiRequest(endpoint, options = {}) {
 }
 
 // User registration
-export async function register(name, email, password) {
-  return apiRequest('/api/register', {
+export async function register(name, email, password, confirmPassword, avatar) {
+  return apiRequest('/api/auth/register', {
     method: 'POST',
-    body: { name, email, password },
-  });
+    body: { name, email, password, confirmPassword, avatar },
+  })
 }
 
 // User login
 export async function login(email, password) {
-  return apiRequest('/api/login', {
+  return apiRequest('/api/auth/login', {
     method: 'POST',
     body: { email, password },
   });
@@ -52,7 +52,7 @@ export async function login(email, password) {
 
 // Get current user data
 export async function getProfile() {
-  return apiRequest('/api/profile', {
+  return apiRequest('/api/auth/me', {
     method: 'GET',
   });
 }
@@ -64,3 +64,53 @@ export async function getUsers() {
   });
 }
 
+// ==========================
+// Role-Request
+// ==========================
+
+// Submit a role request
+export async function submitRoleRequest(reason) {
+  return apiRequest('/api/role-requests', {
+    method: 'POST',
+    body: { reason },
+  });
+}
+
+// ==========================
+// Sessions
+// ==========================
+export async function getActiveSessions(params = {}) {
+  const query = new URLSearchParams(params).toString();
+  return apiRequest(`/sessions/active?${query}`, { method: 'GET' });
+}
+
+export async function getCompletedSessions(params = {}) {
+  const query = new URLSearchParams(params).toString();
+  return apiRequest(`/sessions/completed?${query}`, { method: 'GET' });
+}
+
+// ==========================
+// Requests (student)
+// ==========================
+export async function getPendingRequests() {
+  return apiRequest('/requests/pending', { method: 'GET' });
+}
+
+export async function getDeniedRequests() {
+  return apiRequest('/requests/denied', { method: 'GET' });
+}
+
+// ==========================
+// Tutor Posts
+// ==========================
+export async function getPendingPosts() {
+  return apiRequest('/posts/pending', { method: 'GET' });
+}
+
+export async function getDeniedPosts() {
+  return apiRequest('/posts/denied', { method: 'GET' });
+}
+
+export async function getAcceptedUnfilledPosts() {
+  return apiRequest('/posts/accepted-unfilled', { method: 'GET' });
+}

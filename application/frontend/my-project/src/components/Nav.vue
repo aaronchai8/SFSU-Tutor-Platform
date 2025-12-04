@@ -1,10 +1,29 @@
 <script setup>
-const props = defineProps({
-  showAuthLinks: {
-    type: Boolean,
-    default: true
+import { ref, watchEffect } from 'vue'
+import { useAuth } from '../composables/useAuth.js'
+import { useRouter } from 'vue-router'
+
+const { logout, user } = useAuth()
+const router = useRouter()
+
+const userName = ref('')
+const userAvatar = ref('/public/default.png')
+
+// Watch user value to update Nav dynamically
+watchEffect(() => {
+  if (user.value) {
+    userName.value = user.value.name
+    userAvatar.value = user.value.profile_pic || '/public/default.png'
+  } else {
+    userName.value = ''
+    userAvatar.value = '/public/default.png'
   }
 })
+
+// Logout handler
+function handleLogout() {
+  logout()
+}
 </script>
 
 <template>
@@ -14,18 +33,22 @@ const props = defineProps({
     </router-link>
     <router-link to="/" class="app-title">EduGator</router-link>
 
-    <div class="nav-links" v-if="showAuthLinks">
+    <div class="nav-links">
       <router-link to="/apply" class="nav-link">Apply</router-link>
       <router-link to="/find-tutor" class="nav-link">Find Tutor</router-link>
-      <router-link to="/register" class="nav-link">Sign Up</router-link>
-      <router-link to="/login" class="nav-link">Login</router-link>
-      <router-link to="/profile" class="user-avatar">
-        <img src="../../../public/boy2.png" alt="User avatar" />
-      </router-link>
-    </div>
 
-    <div class="nav-links" v-else>
-      <router-link to="/logout" class="nav-link">Sign Out</router-link>
+      <!-- Show Sign Up / Login only if user is NOT logged in -->
+      <router-link v-if="!userName" to="/register" class="nav-link">Sign Up</router-link>
+      <router-link v-if="!userName" to="/login" class="nav-link">Login</router-link>
+
+      <!-- Show greeting + avatar and logout button if user IS logged in -->
+      <div v-if="userName" class="user-section">
+        <router-link to="/profile" class="user-avatar">
+          <span class="greeting">Hi, {{ userName }}</span>
+          <img :src="userAvatar" alt="User avatar" />
+        </router-link>
+        <button @click="handleLogout" class="nav-link logout-btn">Sign Out</button>
+      </div>
     </div>
   </nav>
 </template>
@@ -48,15 +71,12 @@ const props = defineProps({
 /* logo styling */
 .app-logo {
   display: inline-flex;
-  width: 30px;
-  height: px;
-  display: flex;
   align-items: center;
   text-decoration: none;
 }
 
 .logo-img {
-  width: 80px; /* doubled from 60px */
+  width: 80px;
   height: auto;
   transition: transform 0.2s ease;
 }
@@ -67,39 +87,23 @@ const props = defineProps({
   font-weight: 800;
   text-decoration: none;
   color: inherit;
-  width: -80px;
-  height: auto;
 }
 
-.app-logo, 
-.app-title {
-  display: inline-flex;
-  align-items: center;
-  margin-right: 10px; /* small space between logo and title */
-}
-
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  margin-left: auto;             /* pushes links to the right */
-}
-
-/* link styling */
-.nav-link {
-  color: #ecf8e0;
-  text-decoration: none;
+.greeting {
+  margin-right: 8px;
   font-weight: 700;
   font-size: 18px;
-  letter-spacing: 0.3px;
-  transition: color 0.2s ease, transform 0.1s ease;
-}
-.nav-link:hover {
-  opacity: 0.8;
+  color: #ecf8e0;
+  white-space: nowrap;
 }
 
-/* avatar circle style */
+.user-avatar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
 .user-avatar img {
   width: 46px;
   height: 46px;
@@ -108,8 +112,42 @@ const props = defineProps({
   object-fit: cover;
   transition: box-shadow 0.2s ease;
 }
+
 .user-avatar img:hover {
   box-shadow: 0 0 6px #ecf8e0aa;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-left: auto;
+}
+
+.nav-link {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 18px;
+  color: #ecf8e0;
+  text-decoration: none;
+  padding: 0;
+  transition: opacity 0.2s ease;
+}
+
+.nav-link:hover {
+  opacity: 0.8;
+}
+
+.logout-btn {
+  margin-left: 12px;
+}
+
+.user-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 @media (max-width: 720px) {

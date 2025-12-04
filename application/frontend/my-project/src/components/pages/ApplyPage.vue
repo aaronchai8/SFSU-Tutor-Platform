@@ -15,17 +15,19 @@
           placeholder=" "
         ></textarea>
         <label class="floating" for="studentReason">Why should you be a tutor?</label>
-        <p class="helper">Tip: mention courses mastered, grades, and past tutoring/TA experience.</p>
+        <p class="helper">
+          Tip: mention courses mastered, grades, and past tutoring/TA experience.
+        </p>
       </div>
 
       <div v-if="error" class="error-message">{{ error }}</div>
 
       <div class="actions">
         <button type="submit" :disabled="loading">
-          {{ loading ? 'Submitting' : 'Submit Application' }}
+          {{ loading ? 'Submitting...' : 'Submit Application' }}
         </button>
-        <button type="button" class="secondary" @click="goHome">Cancel</button>
 
+        <button type="button" class="secondary" @click="goHome">Cancel</button>
       </div>
     </form>
 
@@ -36,25 +38,40 @@
 </template>
 
 <script setup>
-import Nav from '../Nav.vue'
+import Nav from '../Nav.vue' // <-- adjust path if needed
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { submitRoleRequest } from '../../services/api.js'
 
 const router = useRouter()
 const loading = ref(false)
 const error = ref('')
-
-const name = ref('')
-const email = ref('')
-const major = ref('')
-const subjects = ref('')
 const studentReason = ref('')
-const agree = ref(false)
 
 const isFilled = (v) => (v ?? '').toString().trim().length > 0
 
 function goHome() {
   router.push('/')
+}
+
+async function handleApply() {
+  error.value = ''
+
+  if (studentReason.value.length < 20) {
+    error.value = 'Please provide at least 20 characters.'
+    return
+  }
+
+  loading.value = true
+  try {
+    await submitRoleRequest(studentReason.value)
+    alert('Application submitted! Admin will review it.')
+    router.push('/')
+  } catch (err) {
+    error.value = err?.message || 'Failed to submit application.'
+  } finally {
+    loading.value = false
+  }
 }
 </script>
 

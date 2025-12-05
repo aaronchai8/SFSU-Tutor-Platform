@@ -1,28 +1,28 @@
 <script setup>
 import { ref } from 'vue';
-import { useRouter } from 'vue-router';
 import SideDashboardButton from '../buttons/SideDashboard.vue';
 
-const router = useRouter();
-const activeButton = ref('dashboard'); // Track which button is active
+const activeButton = ref('dashboard');
+
+const emit = defineEmits(['select-view']);
 
 const setActive = (buttonName) => {
   activeButton.value = buttonName;
-};
-
-const navigateToTutor = () => {
-  router.push('/tutor/dashboard');
-};
-
-const navigateToCompletedSessions = () => {
-  setActive('complete');
-  router.push('/sessions/completed');
+  let viewMap = {
+    dashboard: 'FindTutor',
+    inbox: 'Inbox',
+    active: 'Active',
+    complete: 'Completed'
+  };
+  if (viewMap[buttonName]) {
+    emit('select-view', viewMap[buttonName]);
+  }
 };
 </script>
 
 <template>
   <nav class="UserSideDashboardApp">
-    <img src="/boy.png"/>
+    <img src="/boy.png" />
     <div class="role-selection">
       <SideDashboardButton 
         imageSrc="/dashboard.png" 
@@ -51,13 +51,14 @@ const navigateToCompletedSessions = () => {
       <SideDashboardButton 
         imageSrc="/complete.png" 
         :isActive="activeButton === 'complete'"
-        @click="navigateToCompletedSessions"
+        @click="setActive('complete')"
       >
         Completed Sessions
       </SideDashboardButton>
     </div>
   </nav>
 </template>
+
 
 <style scoped>
 .UserSideDashboardApp {

@@ -30,8 +30,8 @@ function handleLogout() {
   <nav class="NavigationApp">
     <router-link to="/" class="app-logo">
       <img src="../../../public/alligator-head.png" alt="EduGator Logo" class="logo-img" />
+      <h1>EduGator</h1>
     </router-link>
-    <router-link to="/" class="app-title">EduGator</router-link>
 
     <div class="nav-links">
       <router-link to="/apply" class="nav-link">Apply</router-link>
@@ -43,11 +43,11 @@ function handleLogout() {
 
       <!-- Show greeting + avatar and logout button if user IS logged in -->
       <div v-if="userName" class="user-section">
+        <button @click="handleLogout" class="nav-link logout-btn">Sign Out</button>
         <router-link to="/profile" class="user-avatar">
           <span class="greeting">Hi, {{ userName }}</span>
           <img :src="userAvatar" alt="User avatar" />
         </router-link>
-        <button @click="handleLogout" class="nav-link logout-btn">Sign Out</button>
       </div>
     </div>
   </nav>
@@ -68,7 +68,6 @@ function handleLogout() {
   gap: 10px;
 }
 
-/* logo styling */
 .app-logo {
   display: inline-flex;
   align-items: center;
@@ -81,12 +80,14 @@ function handleLogout() {
   transition: transform 0.2s ease;
 }
 
-.app-title {
+.app-logo {
   margin-left: 30px;
-  font-size: 30px;
+  font-size: 20px;
   font-weight: 800;
   text-decoration: none;
   color: inherit;
+  width: -80px;
+  height: auto;
 }
 
 .greeting {

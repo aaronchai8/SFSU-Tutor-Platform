@@ -94,10 +94,7 @@ const viewTutorProfile = (tutor) => {
 
 <template>
     <div class="student-dashboard">
-        <Nav :showAuthLinks="false" />
         <div class="dashboard-container">
-            <!-- Left Sidebar -->
-            <UserSideDashboard />
             
             <!-- Main Content Area -->
             <div class="main-content">
@@ -128,14 +125,13 @@ const viewTutorProfile = (tutor) => {
 
 <style scoped>
 .student-dashboard {
-    min-height: 100vh;
     background-color: #f4f4f4;
+    height: calc(90vh - 80px);
 }
 
 .dashboard-container {
     display: flex;
     width: 100%;
-    min-height: calc(100vh - 80px);
 }
 
 .main-content {
@@ -172,7 +168,6 @@ const viewTutorProfile = (tutor) => {
     margin: 0;
 }
 
-/* Responsive design */
 @media (max-width: 1200px) {
     .main-content {
         flex-direction: column;

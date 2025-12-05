@@ -128,10 +128,8 @@ const formatDate = (dateRangeStr) => {
 
 <template>
     <div class="student-dashboard">
-        <Nav :showAuthLinks="false" />
 
         <div class="dashboard-container">
-            <UserSideDashboard />
 
             <div class="main-content">
                 <div class="page-wrapper">
@@ -146,7 +144,7 @@ const formatDate = (dateRangeStr) => {
                                 <input 
                                     v-model="searchQuery"
                                     type="text" 
-                                    placeholder="Search by name, subject, or professor..."
+                                    placeholder="Search by name, subject, or professor"
                                 />
                             </div>
 
@@ -282,9 +280,7 @@ const formatDate = (dateRangeStr) => {
 
 <style scoped>
 .completed-sessions-page {
-    min-height: calc(100vh - 90px);
-    background-color: #f4f4f4;
-    padding: 30px 40px;
+    height: calc(90vh - 80px);
 }
 
 .page-header {
@@ -301,6 +297,7 @@ const formatDate = (dateRangeStr) => {
 .subtitle {
     color: #667770;
     font-size: 16px;
+    font-weight: 600;
     margin: 0;
 }
 
@@ -317,7 +314,7 @@ const formatDate = (dateRangeStr) => {
 }
 
 .search-box input {
-    width: 100%;
+    width: 95%;
     padding: 14px 18px;
     border: 2px solid #E8F5E9;
     border-radius: 10px;
@@ -503,15 +500,15 @@ const formatDate = (dateRangeStr) => {
     padding: 50px;
     color: #667770;
     font-size: 18px;
+    font-weight: 600;
 }
 
 .dashboard-container {
     display: flex;
-    min-height: calc(100vh - 90px); /* adjust for navbar */
 }
 
 .main-content {
-    flex: 1; /* take remaining space beside sidebar */
+    flex: 1;
     padding: 30px 40px;
 }
 

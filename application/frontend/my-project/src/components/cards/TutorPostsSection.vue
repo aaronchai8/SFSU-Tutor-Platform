@@ -198,7 +198,6 @@ const displayPost = computed(() => {
                     </div>
                 </div>
 
-                <!-- Post Display -->
                 <div v-else-if="displayPost" class="post-display">
                     <div class="post-content">
                         <div class="post-header-actions">
@@ -285,6 +284,7 @@ const displayPost = computed(() => {
     justify-content: center;
     align-items: flex-start;
     padding: 20px 0;
+    max-height: fit-content;
 }
 
 .post-form {
@@ -314,7 +314,6 @@ const displayPost = computed(() => {
 .actions {
     display: flex;
     gap: 10px;
-    margin-top: 8px;
 }
 
 .btn-submit {

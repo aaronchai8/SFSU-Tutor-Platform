@@ -149,10 +149,8 @@ const selectSession = (session) => {
 <template>
   <div class="student-dashboard">
     <!-- NAVBAR -->
-    <Nav :showAuthLinks="false" />
 <div class="dashboard-container">
   <!-- SIDEBAR -->
-  <UserSideDashboard />
 
   <!-- MAIN CONTENT -->
   <div class="main-content">
@@ -168,7 +166,7 @@ const selectSession = (session) => {
             <input 
               v-model="searchQuery"
               type="text" 
-              placeholder="Search by name, subject, or professor..."
+              placeholder="Search by name, subject, or professor"
             />
           </div>
 
@@ -337,9 +335,7 @@ const selectSession = (session) => {
 
 <style scoped>
 .active-sessions-page {
-    min-height: calc(100vh - 90px);
-    background-color: #f4f4f4;
-    padding: 30px 40px;
+    min-height: calc(90vh - 90px);
 }
 
 .page-header {
@@ -356,6 +352,7 @@ const selectSession = (session) => {
 .subtitle {
     color: #667770;
     font-size: 16px;
+    font-weight: 600;
     margin: 0;
 }
 
@@ -372,7 +369,7 @@ const selectSession = (session) => {
 }
 
 .search-box input {
-    width: 100%;
+    width: 95%;
     padding: 14px 18px;
     border: 2px solid #E8F5E9;
     border-radius: 10px;
@@ -578,6 +575,7 @@ const selectSession = (session) => {
     color: #667770;
     font-size: 18px;
     grid-column: 1 / -1; /* Ensure it spans the whole area */
+    font-weight: 600;
 }
 
 /* --- Detail Panel Styles --- */
@@ -677,8 +675,6 @@ const selectSession = (session) => {
 
 .dashboard-container {
     display: flex;
-    min-height: calc(100vh - 90px); /* adjust if your navbar is 90px */
-    background-color: #f4f4f4;
 }
 
 .main-content {

@@ -32,7 +32,7 @@
                     class="time-input"
                 />
             </div>
-            <div class="time-separator">–</div>
+            <span class="time-separator">-</span>
             <div class="time-input-group">
                 <label for="end-time" class="time-label">End Time</label>
                 <input
@@ -245,8 +245,8 @@ label {
 
 .time-label {
     font-size: 14px;
-    font-weight: 500;
-    color: #666;
+    font-weight: 600;
+    color: #253D2C;
 }
 
 .time-input {
@@ -276,7 +276,6 @@ label {
     font-weight: 600;
     color: #253D2C;
     padding-bottom: 8px;
-    align-self: flex-end;
 }
 
 /* Selection Summary */

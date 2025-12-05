@@ -84,11 +84,8 @@ const requests = [
 <style scoped>
 
 .admin-layout {
-  display: grid;
-  grid-template-columns: 130px 1fr;
-  background-color: #f4f4f4;
-  padding: 16px;
-  min-height: calc(100vh - 80px);
+  display: flex;
+  height: calc(90vh - 90px);
   gap: 20px;
 }
 
@@ -96,6 +93,7 @@ const requests = [
   display: flex;
   flex-direction: column;
   gap: 20px;
+  flex: 1;
 }
 
 .page-title {
@@ -106,8 +104,8 @@ const requests = [
 }
 
 .request-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 20px;
 }
 
@@ -120,6 +118,8 @@ const requests = [
   flex-direction: column;
   gap: 8px;
   font-weight: 600;
+  flex: 1 1 380px; /* allows responsiveness like grid minmax */
+  max-width: 480px; /* optional max width for cards */
 }
 
 .request-header {
@@ -185,7 +185,6 @@ const requests = [
   font-size: 15px;
   font-weight: 600;
 }
-
 
 .empty-state {
   text-align: center;

@@ -1,57 +1,59 @@
 <script setup>
 import { ref } from 'vue';
-import { useRouter } from 'vue-router';
 import SideDashboardButton from '../buttons/SideDashboard.vue';
 
-const router = useRouter();
-const activeButton = ref('dashboard'); // Track which button is active
+const activeButton = ref('dashboard');
+
+const emit = defineEmits(['select-view']);
 
 const setActive = (buttonName) => {
   activeButton.value = buttonName;
-};
 
-const navigateToTutor = () => {
-  router.push('/tutor/dashboard');
-};
+  const viewMap = {
+    dashboard: 'Dashboard',
+    inbox: 'Inbox',
+    active: 'Active',
+    complete: 'Completed'
+  };
 
-const navigateToCompletedSessions = () => {
-  setActive('complete');
-  router.push('/sessions/completed');
+  if (viewMap[buttonName]) {
+    emit('select-view', viewMap[buttonName]);
+  }
 };
 </script>
 
 <template>
   <nav class="UserSideDashboardApp">
-    <img src="/boy.png"/>
+    <img src="/boy.png" />
     <div class="role-selection">
       <SideDashboardButton 
-        imageSrc="/dashboard.png" 
+        imageSrc="/dashboard.png"
         :isActive="activeButton === 'dashboard'"
         @click="setActive('dashboard')"
       >
         Dashboard
       </SideDashboardButton>
-      
+
       <SideDashboardButton 
-        imageSrc="/inbox.png" 
+        imageSrc="/inbox.png"
         :isActive="activeButton === 'inbox'"
         @click="setActive('inbox')"
       >
         Inbox
       </SideDashboardButton>
-      
+
       <SideDashboardButton 
-        imageSrc="/active.png" 
+        imageSrc="/active.png"
         :isActive="activeButton === 'active'"
         @click="setActive('active')"
       >
         Active Sessions
       </SideDashboardButton>
-      
+
       <SideDashboardButton 
-        imageSrc="/complete.png" 
+        imageSrc="/complete.png"
         :isActive="activeButton === 'complete'"
-        @click="navigateToCompletedSessions"
+        @click="setActive('complete')"
       >
         Completed Sessions
       </SideDashboardButton>

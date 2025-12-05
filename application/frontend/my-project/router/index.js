@@ -1,24 +1,21 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomePage from '../src/components/pages/HomePage.vue'
-import PageStudFindTutor from '../src/components/pages/Student/PageStudFindTutor.vue'
 import LoginPage from '../src/components/pages/SignUp/LoginPage.vue'
 import RegisterPage from '../src/components/pages/SignUp/RegisterPage.vue'
-import TutorDashboard from '../src/components/pages/Tutor/TutorDashboard.vue'
+import TutorPage from '../src/components/pages/Tutor/TutorPage.vue'
 import AdminRequestPage from '../src/components/pages/Admin/AdminRequestPage.vue'
 import ApplyPage from '../src/components/pages/ApplyPage.vue'
-import CompletedSession from '../src/components/pages/Sessions/CompletedSession.vue'
-import ActiveSession from '../src/components/pages/Sessions/ActiveSession.vue'
+import StudentPage from '../src/components/pages/Student/StudentPage.vue'
 
 const routes = [
   { path: '/', name: 'home', component: HomePage },
-  { path: '/find-tutor', name: 'findTutor', component: PageStudFindTutor },
+  { path: '/student/page', name: 'studentpage', component: StudentPage },
   { path: '/login', name: 'login', component: LoginPage },
   { path: '/register', name: 'register', component: RegisterPage },
-  { path: '/tutor/dashboard', name: 'tutorDashboard', component: TutorDashboard },
-  { path: '/admin-request', name: 'adminRequest', component: AdminRequestPage },
-  { path: '/apply', name: 'ApplyTutor', component: ApplyPage },
-  { path: '/sessions/completed', name: 'completedSessions', component: CompletedSession },
-  { path: '/sessions/active', name: 'activeSessions', component: ActiveSession }
+  { path: '/tutor/page', name: 'tutorpage', component: TutorPage },
+  { path: '/admin/page', name: 'adminpage', component: AdminRequestPage, meta: { requiresAuth: true, roles: ['admin'] } },
+  { path: '/apply', name: 'ApplyTutor', component: ApplyPage, meta: { requiresAuth: true, roles: ['student'] } },
+
 ]
 
 

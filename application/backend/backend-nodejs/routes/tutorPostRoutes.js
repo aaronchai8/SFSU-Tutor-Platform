@@ -19,7 +19,7 @@ const requireFields = (body, fields) => {
   }
   return missing;
 };
-
+  
 
 router.post("/posts", verifyToken, async (req, res) => {
   console.log("DEBUG tutor:", req.user);

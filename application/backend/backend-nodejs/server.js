@@ -22,7 +22,6 @@ app.use('/api/conversations', require("./routes/conversationRoutes"));
 app.use('/api/messages', require("./routes/messageRoutes"));
 
 
-
 app.listen(PORT, () => {
   console.log(`Server running → http://localhost:${PORT}`);
 });

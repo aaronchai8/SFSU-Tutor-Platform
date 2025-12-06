@@ -1,4 +1,4 @@
-const db = require('../config/db');
+const pool = require("../db");
 
 exports.sendMessage = (req, res) => {
     const senderId = req.user.user_id || req.user.id;
@@ -15,7 +15,7 @@ exports.sendMessage = (req, res) => {
         VALUES (?, ?, ?, ?)
     `;
 
-    db.query(sql, [senderId, recipient_id, request_id, content], (err, result) => {
+    pool.query(sql, [senderId, recipient_id, request_id, content], (err, result) => {
         if (err) {
             console.error('Send message error:', err);
             return res.status(500).json({ message: 'Database error.' });
@@ -60,7 +60,7 @@ exports.getMessagesByRequest = (req, res) => {
         ORDER BY m.timestamp ASC;
     `;
 
-    db.query(sql, [requestId, userId, userId], (err, rows) => {
+    pool.query(sql, [requestId, userId, userId], (err, rows) => {
         if (err) {
             console.error('Message fetch error:', err);
             return res.status(500).json({ message: 'Database error.' });

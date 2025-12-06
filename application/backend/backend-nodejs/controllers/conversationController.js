@@ -1,4 +1,4 @@
-const db = require('../config/db');
+const pool = require("../db");
 
 exports.getConversations = (req, res) => {
     const userId = req.user.user_id || req.user.id;
@@ -28,7 +28,7 @@ exports.getConversations = (req, res) => {
         ORDER BY pr.created_at DESC;
     `;
 
-    db.query(sql, [userId, userId], (err, rows) => {
+    pool.query(sql, [userId, userId], (err, rows) => {
         if (err) {
             console.error('Conversation error:', err);
             return res.status(500).json({ message: 'Database error.' });

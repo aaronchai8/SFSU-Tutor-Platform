@@ -22,9 +22,10 @@ const requireFields = (body, fields) => {
 
 
 router.post("/posts", verifyToken, async (req, res) => {
-  console.log("DEBUG /api/posts userId, role = ", req.userId, req.role);
-  const tutorId = req.userId;
-  const userRole = req.role;  
+  console.log("DEBUG tutor:", req.user);
+  const tutorId = req.user.user_id;   // from JWT payload
+  const userRole = req.user.role;     // "Tutor", "Student", "Admin"
+ 
 
   if (userRole !== "Tutor") {
     return res.status(403).json({ error: "Only tutors can create tutor posts" });

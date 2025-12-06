@@ -22,6 +22,7 @@ const requireFields = (body, fields) => {
 
 
 router.post("/posts", verifyToken, async (req, res) => {
+  console.log("DEBUG /api/posts userId, role = ", req.userId, req.role);
   const tutorId = req.userId;
   const userRole = req.role;  
 

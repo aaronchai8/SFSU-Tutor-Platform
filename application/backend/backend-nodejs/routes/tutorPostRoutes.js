@@ -23,6 +23,11 @@ const requireFields = (body, fields) => {
 
 router.post("/posts", verifyToken, async (req, res) => {
   const tutorId = req.userId;
+  const userRole = req.role;  
+
+  if (userRole !== "Tutor") {
+    return res.status(403).json({ error: "Only tutors can create tutor posts" });
+  }
   const {
     department,
     course_no,

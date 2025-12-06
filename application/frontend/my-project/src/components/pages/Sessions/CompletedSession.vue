@@ -2,22 +2,27 @@
 import { ref, computed, onMounted, watch } from 'vue';
 import Nav from '../../Nav.vue';
 import UserSideDashboard from '../../SideComponents/UserSideDashboard.vue';
-import axios from 'axios';
+import { useAuth } from '../../../composables/useAuth.js';
+import { useSessions } from '../../../composables/useSessions.js';
+
+// Get the authenticated user data (specifically for user.value.id)
+const { user } = useAuth();
+
+const {
+    completedSessions: apiSessions, // The sessions array (renamed for clarity below)
+    completedLoading: isLoading,     // The loading state
+    completedError: error,           // The error state
+    fetchCompletedSessions,          // The new fetch method
+} = useSessions();
 
 // ==========================================================
 // STATE FOR API QUERY PARAMETERS
-// These reactive variables will be used to construct the URL
-// query string when fetching real data.
 // ==========================================================
-const sessions = ref([]); // EMPTY ARRAY to hold API data
-const isLoading = ref(true); // Loading state
-const error = ref(null); // Error state
-
 const searchQuery = ref('');
-const selectedRole = ref('all'); // API: role. Options: 'all', 'tutor', 'student'
-const selectedSessionType = ref('all'); // API: session_type. Options: 'In-Person', 'Zoom', 'all'
-const selectedWeekday = ref('all'); // API: weekday. Options: 'Mon', 'Tue', etc., 'all'
-const sortOrder = ref('newest'); // This remains client-side as the API doesn't support it
+const selectedRole = ref('all');
+const selectedSessionType = ref('all');
+const selectedWeekday = ref('all');
+const sortOrder = ref('newest');
 
 const availableWeekdays = [
     { label: 'All Days', value: 'all' },
@@ -34,66 +39,64 @@ const availableWeekdays = [
 // API FETCH FUNCTION
 // ==========================================================
 const fetchSessions = async () => {
-    isLoading.value = true;
-    error.value = null;
-    try {
-        // Construct query parameters based on current filter state
-        const params = new URLSearchParams();
-        if (selectedRole.value !== 'all') {
-            params.append('role', selectedRole.value);
-        }
-        if (searchQuery.value) {
-            params.append('q', searchQuery.value);
-        }
-        if (selectedSessionType.value !== 'all') {
-            params.append('session_type', selectedSessionType.value);
-        }
-        if (selectedWeekday.value !== 'all') {
-            params.append('weekday', selectedWeekday.value);
-        }
 
-        // The mock authentication middleware will supply the userId
-        // The API route is /sessions/completed
-        const response = await axios.get(`/api/sessions/completed?${params.toString()}`);
-        
-        // The response data is the list of sessions (already filtered and structured by the backend)
-        sessions.value = response.data;
-
-    } catch (err) {
-        console.error("Error fetching completed sessions:", err);
-        error.value = "Failed to load sessions. Please try again.";
-    } finally {
-        isLoading.value = false;
+    // Construct the parameter object to send to the backend
+    const params = {};
+    if (selectedRole.value !== 'all') {
+        params.role = selectedRole.value;
     }
+    if (searchQuery.value) {
+        // API expects 'q' for search query
+        params.q = searchQuery.value; 
+    }
+    if (selectedSessionType.value !== 'all') {
+        params.session_type = selectedSessionType.value;
+    }
+    if (selectedWeekday.value !== 'all') {
+        params.weekday = selectedWeekday.value;
+    }
+
+    // Call the composable's fetch function
+    await fetchCompletedSessions(params); 
 };
 
 // ==========================================================
 // CLIENT-SIDE SORTING
 // ==========================================================
 const filteredSessions = computed(() => {
-    let result = sessions.value;
+    let result = apiSessions.value;
     
-    // Sort logic remains client-side
+    const currentUserId = user.value ? user.value.user_id : null;
+
+    // 2. Map sessions to determine the current user's role for display logic
+    if (currentUserId) {
+        result = result.map(s => ({
+            ...s,
+            // The API returns both student and tutor objects on the session
+            role_of_current_user: s.tutor.id === currentUserId ? 'tutor' : 'student'
+        }));
+    } else {
+        // Fallback for unauthenticated state, though this page should be protected
+        result = result.map(s => ({ ...s, role_of_current_user: 'unknown' }));
+    }
+    
+    // 3. Apply client-side sorting based on date_range end date
     result = [...result].sort((a, b) => {
-        // Use the end date of the date_range for sorting
-        // NOTE: The API already returns data sorted by tp.start_date, but this
-        // client-side sort handles the user-selected sort order based on the END date.
+        // Safely extract the end date string
         const dateAStr = a.date_range.split(' - ')[1];
         const dateBStr = b.date_range.split(' - ')[1];
         const dateA = new Date(dateAStr);
         const dateB = new Date(dateBStr);
 
-        // Sort by end date
-        return sortOrder.value === 'newest' ? dateB.getTime() - dateA.getTime() : dateA.getTime() - dateB.getTime();
+        // Sort by end date timestamp
+        if (sortOrder.value === 'newest') {
+            return dateB.getTime() - dateA.getTime();
+        } else {
+            return dateA.getTime() - dateB.getTime();
+        }
     });
 
-    // Manually add the role_of_current_user helper now because the API doesn't
-    // send it, and the component relies on it. Assume the MOCK_USER_ID is 201.
-    const MOCK_USER_ID = 201; 
-    return result.map(s => ({
-        ...s,
-        role_of_current_user: s.tutor.id === MOCK_USER_ID ? 'tutor' : 'student'
-    }));
+    return result;
 });
 
 onMounted(() => {
@@ -101,6 +104,7 @@ onMounted(() => {
 });
 
 // Watch for changes in filter inputs to re-fetch data
+// Note: We watch the filters (searchQuery, selectedRole, etc.) to trigger a new API call
 watch([selectedRole, selectedSessionType, selectedWeekday, searchQuery], () => {
     fetchSessions();
 });

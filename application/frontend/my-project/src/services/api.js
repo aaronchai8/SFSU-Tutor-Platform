@@ -81,36 +81,36 @@ export async function submitRoleRequest(reason) {
 // ==========================
 export async function getActiveSessions(params = {}) {
   const query = new URLSearchParams(params).toString();
-  return apiRequest(`/sessions/active?${query}`, { method: 'GET' });
+  return apiRequest(`/api/sessions/active?${query}`, { method: 'GET' });
 }
 
 export async function getCompletedSessions(params = {}) {
   const query = new URLSearchParams(params).toString();
-  return apiRequest(`/sessions/completed?${query}`, { method: 'GET' });
+  return apiRequest(`/api/sessions/completed?${query}`, { method: 'GET' });
 }
 
 // ==========================
 // Requests (student)
 // ==========================
 export async function getPendingRequests() {
-  return apiRequest('/requests/pending', { method: 'GET' });
+  return apiRequest('/api/requests/pending', { method: 'GET' });
 }
 
 export async function getDeniedRequests() {
-  return apiRequest('/requests/denied', { method: 'GET' });
+  return apiRequest('/api/requests/denied', { method: 'GET' });
 }
 
 // ==========================
 // Tutor Posts
 // ==========================
 export async function getPendingPosts() {
-  return apiRequest('/posts/pending', { method: 'GET' });
+  return apiRequest('/api/posts/pending', { method: 'GET' });
 }
 
 export async function getDeniedPosts() {
-  return apiRequest('/posts/denied', { method: 'GET' });
+  return apiRequest('/api/posts/denied', { method: 'GET' });
 }
 
 export async function getAcceptedUnfilledPosts() {
-  return apiRequest('/posts/accepted-unfilled', { method: 'GET' });
+  return apiRequest('/api/posts/accepted-unfilled', { method: 'GET' });
 }

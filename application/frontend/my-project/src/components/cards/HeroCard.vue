@@ -24,20 +24,6 @@ import Search from '../FilterTutors/SearchTutorBar.vue';
           </router-link>
         </div>
 
-        <div class="hero-stats">
-          <div class="hero-stat">
-            <span class="hero-stat-number">500+</span>
-            <span class="hero-stat-label">Students Helped</span>
-          </div>
-          <div class="hero-stat">
-            <span class="hero-stat-number">50+</span>
-            <span class="hero-stat-label">Supported Courses</span>
-          </div>
-          <div class="hero-stat">
-            <span class="hero-stat-number">100%</span>
-            <span class="hero-stat-label">Verified SFSU Tutors</span>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -94,6 +80,7 @@ import Search from '../FilterTutors/SearchTutorBar.vue';
   line-height: 1.6;
   margin: 0 auto 2.5rem;
   max-width: 700px;
+  font-weight: 600;
   color: rgba(232, 245, 233, 0.95);
 }
 
@@ -112,20 +99,10 @@ import Search from '../FilterTutors/SearchTutorBar.vue';
   padding: 18px 24px;
   font-size: 16px;
   border-radius: 12px;
-  border: 2px solid rgba(74, 222, 128, 0.4);
   width: 100%;
   background: rgba(255, 255, 255, 0.98);
-  transition: all 0.3s;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
-.hero-search :deep(input):focus {
-  outline: none;
-  border-color: #4ade80;
-  background: #fff;
-  box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.25), 0 6px 20px rgba(74, 222, 128, 0.2);
-  transform: translateY(-2px);
-}
 
 .hero-search :deep(input)::placeholder {
   color: #666;
@@ -136,6 +113,7 @@ import Search from '../FilterTutors/SearchTutorBar.vue';
   gap: 1rem;
   justify-content: center;
   margin-bottom: 3rem;
+  font-weight: 600;
   flex-wrap: wrap;
 }
 
@@ -153,31 +131,25 @@ import Search from '../FilterTutors/SearchTutorBar.vue';
 }
 
 .hero-button.primary {
-  background: linear-gradient(135deg, #4ade80 0%, #22c55e 50%, #16a34a 100%);
-  color: #0a2615;
-  border-color: #4ade80;
-  box-shadow: 0 4px 15px rgba(74, 222, 128, 0.3);
+  background-color: #15803d;
+  color: white;
+  border-radius: 16px;
 }
 
 .hero-button.primary:hover {
-  background: linear-gradient(135deg, #22c55e 0%, #16a34a 50%, #15803d 100%);
-  transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(74, 222, 128, 0.5);
-  color: #fff;
+  background-color: #126d33;
 }
 
 .hero-button.secondary {
   background: rgba(255, 255, 255, 0.1);
   color: #fff;
+  border-radius: 16px;
   border-color: rgba(255, 255, 255, 0.5);
   backdrop-filter: blur(10px);
 }
 
 .hero-button.secondary:hover {
   background: rgba(255, 255, 255, 0.2);
-  border-color: #fff;
-  transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
 }
 
 .hero-stats {

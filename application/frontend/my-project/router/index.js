@@ -9,39 +9,77 @@ import StudentPage from '../src/components/pages/Student/StudentPage.vue'
 
 const routes = [
   { path: '/', name: 'home', component: HomePage },
-  { path: '/student/page', name: 'studentpage', component: StudentPage },
+
   { path: '/login', name: 'login', component: LoginPage },
   { path: '/register', name: 'register', component: RegisterPage },
-  { path: '/tutor/page', name: 'tutorpage', component: TutorPage },
-  { path: '/admin/page', name: 'adminpage', component: AdminRequestPage, meta: { requiresAuth: true, roles: ['admin'] } },
-  { path: '/apply', name: 'ApplyTutor', component: ApplyPage, meta: { requiresAuth: true, roles: ['student'] } },
 
+  // Protects student page
+  { 
+    path: '/student/page', 
+    name: 'studentpage', 
+    component: StudentPage,
+    meta: { requiresAuth: true }
+  },
+
+  // Protects tutor page
+  { 
+    path: '/tutor/page', 
+    name: 'tutorpage', 
+    component: TutorPage, 
+    meta: { requiresAuth: true, roles: ['tutor'] } 
+  },
+
+  // Protect admin page
+  { 
+    path: '/admin/page', 
+    name: 'adminpage', 
+    component: AdminRequestPage,
+    meta: { requiresAuth: true, roles: ['admin'] }
+  },
+
+  // Apply page (student only)
+  { 
+    path: '/apply', 
+    name: 'ApplyTutor', 
+    component: ApplyPage, 
+    meta: { requiresAuth: true, roles: ['student'] } 
+  }
 ]
 
-
-const router = createRouter({
+export const routerOptions = {
   history: createWebHistory(),
   routes
-})
+}
 
+const router = createRouter(routerOptions)
 
-//protect routes that require authentication
+// Route protection logic
 router.beforeEach((to, from, next) => {
   const token = localStorage.getItem('token')
+  const role = (localStorage.getItem('role') || 'student').toLowerCase()
   const isAuthenticated = !!token
 
-  // If accessing login or register page and already logged in, redirect to home page
+  // Cannot access login/register if already logged in
   if ((to.name === 'login' || to.name === 'register') && isAuthenticated) {
-    next('/')
-    return
+    return next('/')
   }
 
- if (to.name === 'logout') {
+  // Logout handler
+  if (to.name === 'logout') {
     localStorage.removeItem('token')
-    next()
-    return
+    localStorage.removeItem('role')
+    return next('/login')
   }
- 
+
+  // Must be authenticated for restricted routes
+  if (to.meta.requiresAuth && !isAuthenticated) {
+    return next('/login')
+  }
+
+  // Must have correct role
+  if (to.meta.roles && !to.meta.roles.includes(role)) {
+    return next('/')
+  }
 
   next()
 })

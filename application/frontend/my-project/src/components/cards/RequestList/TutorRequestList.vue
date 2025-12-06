@@ -8,7 +8,7 @@ const props = defineProps({
     }
 });
 
-const filterStatus = ref('all'); // all, pending, accepted, denied
+const filterStatus = ref('all');
 
 const filteredRequests = () => {
     if (filterStatus.value === 'all') {
@@ -22,6 +22,14 @@ const emit = defineEmits(['request-action']);
 const handleAction = (request, action) => {
     emit('request-action', { request, action });
 };
+
+const statusUpdate = (requestId, newStatus) => {
+    const req = props.requests.find(r => r.id === requestId);
+    if (req) {
+        req.status = newStatus;
+    }
+};
+
 </script>
 
 <template>

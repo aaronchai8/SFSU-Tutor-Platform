@@ -1,11 +1,11 @@
 <script setup>
 import { ref } from 'vue';
-import Nav from '../../Nav.vue';
-import UserSideDashboard from '../../SideComponents/UserSideDashboard.vue';
 import StudentRequestList from '../../cards/RequestList/StudentRequestList.vue';
 import TutorProfile from '../../cards/TutorProfile.vue';
+import axios from 'axios';
 
-// All available tutors
+const loading = ref(false);
+
 const studentRequests = ref([
     {
         id: 1,
@@ -69,7 +69,6 @@ const studentRequests = ref([
 
 const selectedTutor = ref(null);
 
-// Handler updates status when user clicks "Submit Request" from list
 const updateRequestStatus = ({ request, action }) => {
     const req = studentRequests.value.find(r => r.id === request.id);
     if (req) {
@@ -83,10 +82,18 @@ const handleProfileRequest = ({ tutor, message }) => {
     if (req) {
         req.status = 'pending';
     }
-    console.log('Request submitted:', { tutor: tutor.name, message });
+    // try {
+    //     await axios.post('/api/student/requests', {
+    //         tutorId: tutor.id,
+    //         message: message
+    //     });
+    // } catch (err) {
+    //     console.error("Error submitting request:", err);
+    // } finally {
+    //     loading.value = false;
+    // }
 };
 
-// Handler for when user clicks on a tutor card
 const viewTutorProfile = (tutor) => {
     selectedTutor.value = tutor;
 };
@@ -105,7 +112,6 @@ const viewTutorProfile = (tutor) => {
                     @view-profile="viewTutorProfile"
                 />
                 
-                <!-- Right Section: Tutor Profile or Placeholder -->
                 <TutorProfile 
                     v-if="selectedTutor"
                     :tutor="selectedTutor"
@@ -125,8 +131,7 @@ const viewTutorProfile = (tutor) => {
 
 <style scoped>
 .student-dashboard {
-    background-color: #f4f4f4;
-    height: calc(90vh - 80px);
+    max-height: calc(90vh - 80px);
 }
 
 .dashboard-container {
@@ -148,6 +153,7 @@ const viewTutorProfile = (tutor) => {
     display: flex;
     align-items: center;
     justify-content: center;
+    height: calc(100vh - 80px);
 }
 
 .placeholder-content {

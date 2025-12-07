@@ -97,9 +97,7 @@ const requests = ref([
 const selectedPost = ref(tutorPosts.value.find(p => p.selected) || null);
 
 const handlePostSelected = (post) => {
-    // Unselect all posts
     tutorPosts.value.forEach(p => p.selected = false);
-    // Select the current post
     post.selected = true;
     selectedPost.value = post;
 };
@@ -167,7 +165,6 @@ const handleNewPostClick = () => {
                     @request-action="handleRequestAction"
                 />
 
-                <!-- Posts Section (Right) -->
                 <TutorPostsSection 
                     :selectedPost="selectedPost"
                     @create-post="handleCreatePost"

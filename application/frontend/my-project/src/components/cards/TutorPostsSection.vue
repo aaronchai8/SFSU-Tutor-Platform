@@ -16,7 +16,6 @@ const emit = defineEmits(['create-post', 'update-post', 'new-post-click']);
 const isEditing = ref(false);
 const isCreating = ref(false);
 
-// Watch for selected post changes
 watch(() => props.selectedPost, (newPost) => {
     if (newPost && isEditing.value) {
         isEditing.value = false;

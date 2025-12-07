@@ -1,18 +1,13 @@
 <template>
   <section id="popular-subjects" class="subjects-container">
-    <div class="bg-overlay"></div>
     <div class="content-wrapper">
       <div class="subjects-header">
-        <h2>Popular subjects</h2>
+        <h2>Popular Tutors</h2>
         <p class="subtitle">Browse tutors by subjects students search for the most.</p>
       </div>
 
       <div class="chip-row">
-        <router-link to="/find-tutor?subject=Math" class="chip">Math</router-link>
-        <router-link to="/find-tutor?subject=Computer%20Science" class="chip">Computer Science</router-link>
-        <router-link to="/find-tutor?subject=Writing" class="chip">Writing</router-link>
-        <router-link to="/find-tutor?subject=Statistics" class="chip">Statistics</router-link>
-        <router-link to="/find-tutor?subject=Physics" class="chip">Physics</router-link>
+        <router-link to="/find-tutor?subject=Math" class="chip">Browse</router-link>
       </div>
     </div>
   </section>
@@ -22,34 +17,19 @@
 
 <style scoped>
 .subjects-container {
-  position: relative;
-  padding: 3rem 5vw;
-  background: #f3f8f0;
-  text-align: center;
+  height: 60vh;
   overflow: hidden;
-}
+  background-image: url('/bg.jpg');
+  background-size: cover;
+  background-position: right center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 
-.bg-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 35%;
-  height: 100%;
-  background-image: url('/book.png');
-  background-size: contain;
-  background-position: left center;
-  background-repeat: no-repeat;
-  opacity: 0.08;
-  pointer-events: none;
-}
-
-.content-wrapper {
-  position: relative;
-  z-index: 1;
 }
 
 .subjects-header h2 {
-  font-size: 28px;
+  font-size: 40px;
   font-weight: 800;
   color: #253d2c;
   margin-bottom: 0.5rem;
@@ -57,32 +37,36 @@
 
 .subtitle {
   color: #4c7156;
-  font-size: 16px;
+  font-size: 20px;
   margin-bottom: 2rem;
+}
+
+.content-wrapper {
+  text-align: center;
+  border: #253d2c 2px solid;
+  border-radius: 20px;
+  background-color: white;
+  width: 50vw;
+  height: 32vh;
 }
 
 .chip-row {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 1rem;
 }
 
 .chip {
   display: inline-block;
-  padding: 10px 22px;
-  background: #ffffff;
+  padding: 18px 40px;
+  background: #253d2c;
   border-radius: 999px;
-  border: 1px solid #d1e8d3;
-  font-size: 15px;
-  color: #2e6f40;
-  font-weight: 600;
+  font-size: 18px;
+  color: white;
   text-decoration: none;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .chip:hover {
   background: #2e6f40;
-  color: #ffffff;
 }
 </style>

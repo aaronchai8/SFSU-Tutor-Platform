@@ -3,7 +3,6 @@ import Nav from '../Nav.vue';
 import HeroCard from '../cards/HeroCard.vue';
 import HowItWorks from '../cards/HowItWorks.vue';
 import PopularSubjects from '../cards/PopularSubjects.vue';
-import WhyEduGator from '../cards/WhyEduGator.vue';
 import Footer from '../cards/Footer.vue';
 
 </script>
@@ -11,9 +10,8 @@ import Footer from '../cards/Footer.vue';
 <template>
   <Nav />
   <HeroCard />
-  <HowItWorks />
   <PopularSubjects />
-  <WhyEduGator />
+  <HowItWorks />
   <Footer />
 
 </template>

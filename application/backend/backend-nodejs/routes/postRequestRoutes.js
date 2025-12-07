@@ -1,16 +1,9 @@
-// routes/postRequestRoutes.js
 const express = require("express");
 const router = express.Router();
 const pool = require("../db");
 const { verifyToken, requireRole } = require("../middleware/authMiddleware");
 
-/**
- * STUDENT: Create a post request for an approved + open tutor post
- *
- * POST /api/post-requests
- * Body: { post_id: number }
- * Auth: Student
- */
+
 router.post(
   "/post-requests",
   verifyToken,
@@ -114,28 +107,7 @@ router.post(
   }
 );
 
-/**
- * TUTOR: Accept or deny a student's post request
- *
- * PATCH /api/post-requests/:id/decision
- * Body: { decision: 'Accepted' | 'Denied' }
- * Auth: Tutor (must own the tutor post)
- *
- * Main flow (matches team outline):
- *  1. Lock the post_request + tutor_post rows
- *  2. Verify:
- *     - request exists
- *     - this tutor owns the post
- *     - request is Pending
- *     - tutor_post is Approved
- *  3. If Accepted:
- *     - set this request to 'Accepted'
- *     - auto-deny all other Pending requests for same post
- *     - mark tutor_post.status = 'Filled'
- *  4. If Denied:
- *     - set this request to 'Denied'
- *  5. All inside a transaction
- */
+
 router.patch(
   "/post-requests/:id/decision",
   verifyToken,

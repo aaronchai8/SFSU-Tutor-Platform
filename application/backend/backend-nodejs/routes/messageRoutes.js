@@ -3,10 +3,7 @@ const router = express.Router();
 const pool = require("../db");
 const { verifyToken } = require("../middleware/authMiddleware");
 
-/**
- * Helper: load session (accepted post_request) and verify user is tutor or student
- * Returns { request_id, tutor_id, student_id } or sends response+returns null on error.
- */
+
 async function loadSessionForUser(conn, req, res, requestId, userId) {
   const [rows] = await conn.execute(
     `
@@ -52,16 +49,7 @@ async function loadSessionForUser(conn, req, res, requestId, userId) {
   };
 }
 
-/* ============================================================
-   POST /api/messages
-   Body: { request_id, content }
-   Auth: any logged-in user, but must be either the tutor or
-         the student in that accepted request.
 
-   Rules:
-   - Total messages per request_id <= 2
-   - Messages per sender_id per request_id <= 1
-   ============================================================ */
 router.post("/messages", verifyToken, async (req, res) => {
   const senderId = req.user.user_id;
   const { request_id, content } = req.body || {};
@@ -158,11 +146,7 @@ router.post("/messages", verifyToken, async (req, res) => {
   }
 });
 
-/* ============================================================
-   GET /api/messages/:requestId
-   Get messages for a given session (accepted post_request).
-   Auth: must be tutor OR student for that request.
-   ============================================================ */
+
 router.get("/messages/:requestId", verifyToken, async (req, res) => {
   const userId = req.user.user_id;
   const requestId = req.params.requestId;

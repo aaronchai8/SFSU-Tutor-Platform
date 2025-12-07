@@ -18,7 +18,7 @@ app.use("/api", require("./routes/authRoutes"));
 app.use("/api", require("./routes/roleRequestRoutes"));
 app.use("/api", require("./routes/sessionRoutes"));
 app.use("/api/admin", require("./routes/adminRoutes"));
-app.use('/api/messages', require("./routes/messageRoutes"));
+app.use('/api', require("./routes/messageRoutes"));
 app.use("/api/tutor", require("./routes/tutorPostRoutes"));
 app.use("/api", require("./routes/postRequestRoutes"));
 

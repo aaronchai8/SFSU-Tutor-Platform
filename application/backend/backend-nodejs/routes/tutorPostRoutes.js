@@ -1,13 +1,9 @@
-// routes/tutorPostRoutes.js
 const router = require("express").Router();
 const pool = require("../db");
 
-// From your authMiddleware.js
 const { verifyToken, requireRole } = require("../middleware/authMiddleware");
 
-/**
- * Helper: basic required-field check
- */
+
 const requireFields = (body, fields) => {
   const missing = [];
   for (const f of fields) {
@@ -113,7 +109,7 @@ router.post("/posts", verifyToken, requireRole("Tutor"), async (req, res) => {
 
       const postId = postResult.insertId;
 
-      // 6) Insert schedule rows (if any)
+      // 6) Insert schedule rows
       for (const s of scheduleArray) {
         await connection.execute(
           `INSERT INTO schedule (post_id, weekday, start_time, end_time)

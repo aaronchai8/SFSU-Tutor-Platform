@@ -11,7 +11,7 @@ const formatTime12 = (timeStr) => {
 };
 
 // Aggregate tutor posts
-const getTutorPosts = async (searchQuery = "", sessionType = "", weekdayFilter = "") => {
+const getTutorPosts = async (searchQuery = "", tutorName = "", subject = "", sessionType = "", weekdayFilter = "") => {
   let query = `
     SELECT 
       tp.post_id AS id,
@@ -34,7 +34,7 @@ const getTutorPosts = async (searchQuery = "", sessionType = "", weekdayFilter =
 
   const params = [];
 
-  // Search filter
+  // Legacy search filter (for backward compatibility)
   if (searchQuery) {
     const like = `%${searchQuery.toLowerCase()}%`;
     query += `
@@ -46,6 +46,24 @@ const getTutorPosts = async (searchQuery = "", sessionType = "", weekdayFilter =
       )
     `;
     params.push(like, like, like, like);
+  }
+
+  // Tutor name filter
+  if (tutorName) {
+    const like = `%${tutorName.toLowerCase()}%`;
+    query += ` AND LOWER(u.name) LIKE ?`;
+    params.push(like);
+  }
+
+  // Subject filter (searches in department and course_no)
+  if (subject) {
+    const like = `%${subject.toLowerCase()}%`;
+    query += ` AND (
+      LOWER(tp.department) LIKE ? OR
+      LOWER(tp.course_no) LIKE ? OR
+      LOWER(CONCAT(tp.department, ' ', tp.course_no)) LIKE ?
+    )`;
+    params.push(like, like, like);
   }
 
   // Session type filter
@@ -108,9 +126,11 @@ router.get("/tutors", async (req, res) => {
 router.get("/tutors/search", async (req, res) => {
   try {
     const q = (req.query.q || "").trim();
+    const tutorName = (req.query.tutor_name || "").trim();
+    const subject = (req.query.subject || "").trim();
     const sessionType = (req.query.session_type || "").trim();
     const weekdayFilter = (req.query.weekday || "").trim();
-    const posts = await getTutorPosts(q, sessionType, weekdayFilter);
+    const posts = await getTutorPosts(q, tutorName, subject, sessionType, weekdayFilter);
     res.json(posts);
   } catch (err) {
     console.error(err);

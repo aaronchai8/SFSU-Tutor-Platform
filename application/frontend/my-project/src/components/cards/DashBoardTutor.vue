@@ -9,7 +9,8 @@ const tutors = ref([]);
 const loading = ref(true);
 
 // Filters
-const searchQuery = ref('');
+const tutorName = ref('');
+const subject = ref('');
 const selectedSessionType = ref('');
 const selectedWeekday = ref('');
 
@@ -23,7 +24,8 @@ const fetchTutors = async () => {
   try {
     const res = await axios.get('/api/tutors/search', {
       params: {
-        q: searchQuery.value,
+        tutor_name: tutorName.value,
+        subject: subject.value,
         session_type: selectedSessionType.value,
         weekday: selectedWeekday.value
       }
@@ -41,14 +43,17 @@ const fetchTutors = async () => {
 onMounted(fetchTutors);
 
 // Refetch when filters change
-watch([searchQuery, selectedSessionType, selectedWeekday], fetchTutors);
+watch([tutorName, subject, selectedSessionType, selectedWeekday], fetchTutors);
 </script>
 
 <template>
   <div class="tutor-dashboard">
     <h1>Tutors</h1>
     <div class="filters">
-      <SearchTutorBar @update:searchQuery="searchQuery = $event" />
+      <SearchTutorBar 
+        @update:tutorName="tutorName = $event"
+        @update:subject="subject = $event"
+      />
 
       <select v-model="selectedSessionType">
         <option value="">All Session Types</option>

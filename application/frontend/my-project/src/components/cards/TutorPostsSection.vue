@@ -175,15 +175,15 @@ const displayPost = computed(() => {
                                 :modelValue="formData.professor"
                                 @update:modelValue="formData.professor = $event"
                             />
-                            <TimeRangeForm 
-                                :modelValue="formData.availability"
-                                @update:modelValue="formData.availability = $event"
-                            />
                             <InputForm 
                                 id="notes" 
                                 placeholder="Notes"
                                 :modelValue="formData.notes"
                                 @update:modelValue="formData.notes = $event"
+                            />
+                            <TimeRangeForm 
+                                :modelValue="formData.availability"
+                                @update:modelValue="formData.availability = $event"
                             />
                             <div class="actions">
                                 <button type="submit" class="btn-submit">
@@ -240,6 +240,7 @@ const displayPost = computed(() => {
     flex-direction: column;
     gap: 16px;
     height: calc(100vh - 100px);
+    overflow: hidden;
 }
 
 .posts-header {
@@ -248,6 +249,7 @@ const displayPost = computed(() => {
     align-items: center;
     padding-bottom: 12px;
     border-bottom: 2px solid #253D2C;
+    flex-shrink: 0;
 }
 
 .posts-header h2 {
@@ -280,34 +282,61 @@ const displayPost = computed(() => {
 .post-form-container {
     flex: 1;
     display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 20px 0;
-    max-height: fit-content;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 10px 20px 80px 20px;
+    position: relative;
+}
+
+/* Custom scrollbar styling */
+.post-form-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.post-form-container::-webkit-scrollbar-track {
+    background: #F5F9F1;
+    border-radius: 4px;
+}
+
+.post-form-container::-webkit-scrollbar-thumb {
+    background: #68BA7F;
+    border-radius: 4px;
+}
+
+.post-form-container::-webkit-scrollbar-thumb:hover {
+    background: #5AA66F;
 }
 
 .post-form {
     width: 100%;
     max-width: 600px;
+    margin: 0 auto;
+    background-color: #F5F9F1;
+    border-radius: 8px;
+    padding: 20px;
+    padding-bottom: 40px;
+    border: 1px solid #E8F5E9;
+    min-height: fit-content;
 }
 
 .form-header h3 {
     color: #253D2C;
-    font-size: 24px;
-    margin: 0 0 8px 0;
+    font-size: 22px;
+    margin: 0 0 6px 0;
 }
 
 .form-header .sub {
-    font-size: 16px;
+    font-size: 15px;
     color: #2E6F40;
     font-weight: 600;
-    margin: 0 0 20px 0;
+    margin: 0 0 16px 0;
 }
 
 .tutor-post-form {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
 }
 
 .actions {
@@ -359,6 +388,8 @@ const displayPost = computed(() => {
     flex: 1;
     display: flex;
     flex-direction: column;
+    overflow-y: auto;
+    padding: 10px 0;
 }
 
 .post-content {
@@ -368,6 +399,7 @@ const displayPost = computed(() => {
     padding: 24px;
     display: flex;
     flex-direction: column;
+    min-height: 100%;
 }
 
 .post-header-actions {

@@ -24,7 +24,7 @@ defineProps({
   },
   rows: {
     type: Number,
-    default: 5
+    default: 3
   },
   modelValue: {
     type: String,

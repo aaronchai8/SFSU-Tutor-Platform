@@ -108,7 +108,7 @@ const statusUpdate = (requestId, newStatus) => {
     display: flex;
     flex-direction: column;
     gap: 16px;
-    max-height: calc(100vh - 80px);
+    height: calc(100vh - 100px);
 }
 
 .request-header {
@@ -168,6 +168,7 @@ const statusUpdate = (requestId, newStatus) => {
     display: flex;
     flex-direction: column;
     gap: 16px;
+    flex: 1;
     padding-top: 10px;
     overflow-y: auto;
 }

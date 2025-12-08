@@ -6,6 +6,8 @@ import TutorPage from '../src/components/pages/Tutor/TutorPage.vue'
 import AdminRequestPage from '../src/components/pages/Admin/AdminRequestPage.vue'
 import ApplyPage from '../src/components/pages/ApplyPage.vue'
 import StudentPage from '../src/components/pages/Student/StudentPage.vue'
+import ActiveSessions from '../src/components/pages/Sessions/ActiveSession.vue'
+import CompletedSessions from '../src/components/pages/Sessions/CompletedSession.vue'
 
 const routes = [
   { path: '/', name: 'home', component: HomePage },
@@ -43,7 +45,11 @@ const routes = [
     name: 'ApplyTutor', 
     component: ApplyPage, 
     meta: { requiresAuth: true, roles: ['student'] } 
-  }
+  },
+  
+    // Sessions (UNPROTECTED for now)
+  { path: '/sessions/active', name: 'activesessions', component: ActiveSessions },
+  { path: '/sessions/completed', name: 'completedsessions', component: CompletedSessions }
 ]
 
 export const routerOptions = {

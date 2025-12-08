@@ -4,7 +4,7 @@ const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const router = express.Router();
 
-const db = require('../db'); // your MySQL pool/connection
+const db = require('../db'); 
 const { verifyToken } = require('../middleware/authMiddleware');
 
 const JWT_SECRET = process.env.JWT_SECRET;

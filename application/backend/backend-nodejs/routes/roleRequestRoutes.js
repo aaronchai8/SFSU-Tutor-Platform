@@ -3,11 +3,7 @@ const db = require("../db");
 
 const { verifyToken } = require('../middleware/authMiddleware');
 
-/**
- * POST /api/role-requests
- * Student submits a request to become a Tutor.
- * Uses: role_requests table
- */
+
 router.post('/role-requests', verifyToken, async (req, res) => {
   try {
     const userId = req.user.user_id;  

@@ -106,18 +106,19 @@ router.patch('/role-requests/:id/decision', async (req, res) => {
     }
 
     // 4) Log into admin_actions
-    await conn.execute(
-      `
-      INSERT INTO admin_actions (user_id, target_id, action_type, reason)
-      VALUES (?, ?, ?, ?)
-      `,
-      [
-        adminId,
-        requestId,
-        decision === 'Approved' ? 'ApproveRoleRequest' : 'DenyRoleRequest',
-        reason || null,
-      ]
-    );
+   await conn.execute(
+  `
+  INSERT INTO admin_actions (admin_id, target_id, action_type, reason)
+  VALUES (?, ?, ?, ?)
+  `,
+  [
+    adminId,                    
+    requestId,                  
+    decision === 'Approved' ? 'Approve' : 'Deny',  
+    reason || null,
+  ]
+);
+
 
     await conn.commit();
     return res.json({ success: true, decision });
@@ -225,17 +226,18 @@ router.patch('/tutor-posts/:id/decision', async (req, res) => {
 
     // 3) Log into admin_actions
     await conn.execute(
-      `
-      INSERT INTO admin_actions (user_id, target_id, action_type, reason)
-      VALUES (?, ?, ?, ?)
-      `,
-      [
-        adminId,
-        postId,
-        decision === 'Approved' ? 'ApproveTutorPost' : 'DenyTutorPost',
-        reason || null,
-      ]
-    );
+  `
+  INSERT INTO admin_actions (admin_id, target_id, action_type, reason)
+  VALUES (?, ?, ?, ?)
+  `,
+  [
+    adminId,
+    postId,
+    decision === 'Approved' ? 'Approve' : 'Deny',
+    reason || null,
+  ]
+);
+
 
     await conn.commit();
     return res.json({ success: true, decision });

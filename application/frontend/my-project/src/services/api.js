@@ -114,3 +114,20 @@ export async function getDeniedPosts() {
 export async function getAcceptedUnfilledPosts() {
   return apiRequest('/api/posts/accepted-unfilled', { method: 'GET' });
 }
+
+// ==========================
+// Messaging
+// ==========================
+
+// GET /api/messages/:requestId
+export async function getSessionMessages(requestId) {
+  return apiRequest(`/api/messages/${requestId}`, { method: 'GET' });
+}
+
+// POST /api/messages
+export async function sendMessage(requestId, content) {
+  return apiRequest('/api/messages', {
+    method: 'POST',
+    body: { request_id: requestId, content },
+  });
+}

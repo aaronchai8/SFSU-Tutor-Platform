@@ -5,6 +5,7 @@ import Nav from '../../Nav.vue';
 import UserSideDashboard from '../../SideComponents/UserSideDashboard.vue';
 import { useAuth } from '../../../composables/useAuth.js';
 import { useSessions } from '../../../composables/useSessions.js';
+import { useMessages } from '../../../composables/useMessages.js';
 
 // Get the authenticated user data (specifically for user.value.id)
 const { user } = useAuth();
@@ -16,6 +17,15 @@ const {
     fetchActiveSessions
 } = useSessions();
 
+const {
+    messages,
+    messagesLoading,
+    messagesError,
+    fetchMessages,
+    sendMessage,
+    resetMessagesState
+} = useMessages();
+
 // ==========================================================
 // STATE FOR API QUERY PARAMETERS
 // ==========================================================
@@ -25,6 +35,7 @@ const selectedSessionType = ref('all');
 const selectedWeekday = ref('all');
 const sortOrder = ref('upcoming'); 
 const selectedSession = ref(null);
+const newMessageContent = ref('');
 
 const availableWeekdays = [
     { label: 'All Days', value: 'all' },
@@ -140,15 +151,50 @@ const formatDate = (dateRangeStr) => {
     });
 };
 
+// ==========================================================
+// MESSAGE & SESSION INTERACTION LOGIC
+// ==========================================================
+
 const selectSession = (session) => {
     selectedSession.value = session;
+    if (session) {
+        fetchMessages(session.id); // Fetch messages for the selected session
+    } else {
+        resetMessagesState();
+    }
 }
+
+// Function to handle sending a message
+const handleSendMessage = async () => {
+    if (!selectedSession.value || !newMessageContent.value.trim()) return;
+
+    const content = newMessageContent.value.trim();
+    const requestId = selectedSession.value.id;
+
+    const result = await sendMessage(requestId, content);
+
+    if (result.success) {
+        newMessageContent.value = ''; // Clear input on success
+    } else {
+        // Alert for immediate feedback on failure.
+        alert(messagesError.value);
+    }
+};
+
+// Computed property to check if the user can send a message
+const canSendMessage = computed(() => {
+    if (!user.value || !selectedSession.value) return false;
+    // Check if the current user has sent their message, and if the global limit of 2 is reached
+    const hasSent = messages.value.some(m => m.sender_id === user.value.user_id);
+    return !hasSent && messages.value.length < 2;
+});
+
 </script>
 
 <template>
   <Nav />
+
   <div class="student-dashboard">
-    
     <div class="dashboard-container">
       <UserSideDashboard />
 
@@ -160,6 +206,7 @@ const selectSession = (session) => {
               <p class="subtitle">View your scheduled sessions</p>
             </div>
 
+            <!-- FILTERS -->
             <div class="filters-section">
               <div class="search-box">
                 <input
@@ -178,6 +225,7 @@ const selectSession = (session) => {
                   >
                     All
                   </button>
+
                   <button
                     class="filter-btn"
                     :class="{ active: selectedRole === 'tutor' }"
@@ -185,6 +233,7 @@ const selectSession = (session) => {
                   >
                     Tutor View
                   </button>
+
                   <button
                     class="filter-btn"
                     :class="{ active: selectedRole === 'student' }"
@@ -218,6 +267,7 @@ const selectSession = (session) => {
                   >
                     Upcoming
                   </button>
+
                   <button
                     class="sort-btn"
                     :class="{ active: sortOrder === 'active' }"
@@ -229,29 +279,54 @@ const selectSession = (session) => {
               </div>
             </div>
 
-            <div :class="['active-sessions-grid', { 'detail-open': selectedSession }]">
+            <!-- MAIN GRID -->
+            <div
+              :class="[
+                'active-sessions-grid',
+                { 'detail-open': selectedSession }
+              ]"
+            >
+              <!-- LOADING -->
               <div v-if="isLoading" class="loading-state">
                 <p>Loading sessions...</p>
               </div>
 
+              <!-- ERROR -->
               <div v-else-if="error" class="error-state">
                 <p>{{ error }}</p>
               </div>
 
+              <!-- SESSIONS LIST -->
               <div v-else class="sessions-list">
                 <div
                   v-for="session in filteredSessions"
                   :key="session.id"
                   class="session-card"
-                  :class="{ selected: selectedSession && selectedSession.id === session.id }"
+                  :class="{
+                    selected:
+                      selectedSession &&
+                      selectedSession.id === session.id
+                  }"
                   @click="selectSession(session)"
                 >
                   <div class="session-header">
                     <div class="other-party-info">
-                      <img :src="session.other_party.image" :alt="session.other_party.name" class="user-img" />
+                      <img
+                        :src="session.other_party.image"
+                        :alt="session.other_party.name"
+                        class="user-img"
+                      />
+
                       <div class="user-details">
                         <h3>{{ session.other_party.name }}</h3>
-                        <span class="session-type-badge" :class="session.session_type.toLowerCase().replace('-', '')">
+                        <span
+                          class="session-type-badge"
+                          :class="
+                            session.session_type
+                              .toLowerCase()
+                              .replace('-', '')
+                          "
+                        >
                           {{ session.session_type }}
                         </span>
                       </div>
@@ -266,27 +341,45 @@ const selectSession = (session) => {
 
                     <div class="info-row">
                       <span class="label">
-                        {{ session.role_of_current_user === 'tutor' ? 'Student:' : 'Tutor:' }}
+                        {{
+                          session.role_of_current_user === 'tutor'
+                            ? 'Student:'
+                            : 'Tutor:'
+                        }}
                       </span>
-                      <span class="value">{{ session.other_party.name }}</span>
+                      <span class="value">
+                        {{ session.other_party.name }}
+                      </span>
                     </div>
 
                     <div
-                      v-if="session.location && session.session_type === 'In-Person'"
+                      v-if="
+                        session.location &&
+                        session.session_type === 'In-Person'
+                      "
                       class="info-row"
                     >
                       <span class="label">Location:</span>
-                      <span class="value">{{ session.location }}</span>
+                      <span class="value">
+                        {{ session.location }}
+                      </span>
                     </div>
                   </div>
                 </div>
 
-                <div v-if="filteredSessions.length === 0" class="no-sessions">
+                <div
+                  v-if="filteredSessions.length === 0"
+                  class="no-sessions"
+                >
                   <p>No active or upcoming sessions found.</p>
                 </div>
               </div>
 
-              <div v-if="selectedSession" class="detail-panel">
+              <!-- DETAIL PANEL -->
+              <div
+                v-if="selectedSession"
+                class="detail-panel"
+              >
                 <div class="detail-content">
                   <div class="detail-header-info">
                     <img
@@ -294,12 +387,19 @@ const selectSession = (session) => {
                       :alt="selectedSession.other_party.name"
                       class="detail-user-img"
                     />
+
                     <h2>{{ selectedSession.other_party.name }}</h2>
-                    <p class="detail-email">{{ selectedSession.other_party.email }}</p>
+                    <p class="detail-email">
+                      {{ selectedSession.other_party.email }}
+                    </p>
 
                     <span
                       class="session-type-badge"
-                      :class="selectedSession.session_type.toLowerCase().replace('-', '')"
+                      :class="
+                        selectedSession.session_type
+                          .toLowerCase()
+                          .replace('-', '')
+                      "
                     >
                       {{ selectedSession.session_type }}
                     </span>
@@ -309,55 +409,169 @@ const selectSession = (session) => {
                     <div class="info-row">
                       <span class="label">Role:</span>
                       <span class="value">
-                        {{ selectedSession.role_of_current_user === 'tutor' ? 'Tutor' : 'Student' }}
+                        {{
+                          selectedSession.role_of_current_user === 'tutor'
+                            ? 'Tutor'
+                            : 'Student'
+                        }}
                       </span>
                     </div>
 
                     <div class="info-row">
                       <span class="label">Course:</span>
-                      <span class="value">{{ selectedSession.subject }}</span>
+                      <span class="value">
+                        {{ selectedSession.subject }}
+                      </span>
                     </div>
 
                     <div class="info-row">
                       <span class="label">Professor:</span>
-                      <span class="value">{{ selectedSession.professor }}</span>
+                      <span class="value">
+                        {{ selectedSession.professor }}
+                      </span>
                     </div>
 
                     <div class="info-row">
                       <span class="label">Duration:</span>
-                      <span class="value">{{ selectedSession.date_range }}</span>
+                      <span class="value">
+                        {{ selectedSession.date_range }}
+                      </span>
                     </div>
 
                     <div class="info-row">
                       <span class="label">Schedule:</span>
-                      <span class="value">{{ selectedSession.schedule.join(' • ') }}</span>
+                      <span class="value">
+                        {{ selectedSession.schedule.join(' • ') }}
+                      </span>
                     </div>
 
                     <div
-                      v-if="selectedSession.location && selectedSession.session_type === 'In-Person'"
+                      v-if="
+                        selectedSession.location &&
+                        selectedSession.session_type === 'In-Person'
+                      "
                       class="info-row"
                     >
                       <span class="label">Location:</span>
-                      <span class="value">{{ selectedSession.location }}</span>
+                      <span class="value">
+                        {{ selectedSession.location }}
+                      </span>
                     </div>
                   </div>
 
                   <div class="detail-notes">
                     <span class="label">Session Description:</span>
                     <p class="value">
-                      {{ selectedSession.description || 'No detailed description provided.' }}
+                      {{
+                        selectedSession.description ||
+                        'No detailed description provided.'
+                      }}
+                    </p>
+                  </div>
+
+                  <!-- MESSAGING -->
+                  <div class="messaging-section">
+                    <h3 class="messaging-header">
+                      Session Chat (2 Message Limit)
+                    </h3>
+
+                    <div class="message-history">
+                      <p
+                        v-if="messagesLoading"
+                        class="loading-messages"
+                      >
+                        Loading chat history...
+                      </p>
+
+                      <p
+                        v-else-if="messagesError"
+                        class="error-messages"
+                      >
+                        ⚠️ {{ messagesError }}
+                      </p>
+
+                      <div
+                        v-for="message in messages"
+                        :key="message.id"
+                        class="message-item-wrapper"
+                      >
+                        <div
+                          class="message-item"
+                          :class="{
+                            'sent-by-me':
+                              message.sender_id === user.user_id
+                          }"
+                        >
+                          <p class="message-content">
+                            {{ message.content }}
+                          </p>
+                          <span class="message-time">
+                            {{
+                              new Date(
+                                message.created_at
+                              ).toLocaleTimeString('en-US', {
+                                hour: '2-digit',
+                                minute: '2-digit'
+                              })
+                            }}
+                          </span>
+                        </div>
+                      </div>
+
+                      <p
+                        v-if="messages.length === 0 && !messagesLoading"
+                        class="no-messages-yet"
+                      >
+                        Start the conversation! Only one message
+                        per party is allowed.
+                      </p>
+                    </div>
+
+                    <div class="message-input-area">
+                      <input
+                        type="text"
+                        v-model="newMessageContent"
+                        placeholder="Type your message..."
+                        :disabled="
+                          !canSendMessage || messagesLoading
+                        "
+                        @keyup.enter="handleSendMessage"
+                      />
+
+                      <button
+                        @click="handleSendMessage"
+                        :disabled="
+                          !canSendMessage ||
+                          !newMessageContent.trim() ||
+                          messagesLoading
+                        "
+                        :class="{ 'disabled-btn': !canSendMessage }"
+                      >
+                        Send
+                      </button>
+                    </div>
+
+                    <p
+                      v-if="!canSendMessage && selectedSession"
+                      class="limit-warning"
+                    >
+                      🛑 <strong>Message limit reached.</strong>
+                      Each party can send only <strong>one</strong>
+                      message.
                     </p>
                   </div>
                 </div>
               </div>
-
-            </div> <!-- grid -->
-          </div> <!-- active-sessions-page -->
-        </div> <!-- page-wrapper -->
-      </div> <!-- main-content -->
-    </div> <!-- dashboard-container -->
-  </div> <!-- student-dashboard -->
+              <!-- END DETAIL -->
+            </div>
+            <!-- END GRID -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </template>
+
 
 <style scoped>
 .active-sessions-page {
@@ -648,6 +862,163 @@ const selectSession = (session) => {
   line-height: 1.5;
 }
 
+.messaging-section {
+  padding-top: 20px;
+  border-top: 1px solid #E8F5E9;
+  margin-top: 20px;
+}
+
+.messaging-header {
+  font-size: 18px;
+  font-weight: 700;
+  color: #253D2C;
+  margin-bottom: 15px;
+}
+
+.message-history {
+  height: 200px;
+  overflow-y: auto;
+  padding: 10px;
+  background-color: #fcfcfc;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.loading-messages,
+.error-messages,
+.no-messages-yet {
+  text-align: center;
+  color: #667770;
+  font-style: italic;
+  padding: 10px 0;
+}
+
+.error-messages {
+  color: #C62828;
+  font-weight: 600;
+}
+
+.message-item-wrapper {
+  display: flex;
+  width: 100%;
+}
+
+.message-item {
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: 18px;
+  word-wrap: break-word;
+  font-size: 14px;
+  line-height: 1.4;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.message-item .message-content {
+  margin: 0;
+  padding-bottom: 5px;
+}
+
+.message-item .message-time {
+  font-size: 10px;
+  align-self: flex-end;
+}
+
+/* Default (OTHER PARTY) → RIGHT SIDE */
+.message-item-wrapper {
+  justify-content: flex-end;
+}
+
+.message-item {
+  background-color: #E8F5E9;
+  color: #253D2C;
+  border-bottom-left-radius: 18px;
+  border-bottom-right-radius: 4px;
+  margin-left: auto;
+}
+
+.message-item .message-time {
+  color: rgba(37, 61, 44, 0.6);
+}
+
+/* CURRENT USER (sent-by-me) → LEFT SIDE */
+.message-item-wrapper.sent-by-me {
+  justify-content: flex-start;
+}
+
+.message-item.sent-by-me {
+  background-color: #253D2C;
+  color: white;
+  border-bottom-left-radius: 4px;
+  border-bottom-right-radius: 18px;
+}
+
+/* Use :has() where supported */
+.message-item-wrapper:has(.sent-by-me) {
+  justify-content: flex-start;
+}
+
+/* Fallback alignment */
+.message-item.sent-by-me {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.message-input-area {
+  display: flex;
+  gap: 10px;
+}
+
+.message-input-area input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 2px solid #E8F5E9;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.message-input-area input:focus {
+  border-color: #253D2C;
+}
+
+.message-input-area button {
+  padding: 10px 16px;
+  background-color: #253D2C;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.message-input-area button:hover:not(:disabled) {
+  background-color: #385E43;
+}
+
+.message-input-area button:disabled,
+.message-input-area .disabled-btn {
+  background-color: #aeb8b2;
+  cursor: not-allowed;
+}
+
+.limit-warning {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #C62828;
+  background-color: #FFEBEE;
+  padding: 8px;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 500;
+}
+
 @media (max-width: 1024px) {
   .active-sessions-grid.detail-open {
     grid-template-columns: 1fr;
@@ -667,4 +1038,6 @@ const selectSession = (session) => {
   padding: 30px 40px;
   overflow-x: hidden;
 }
+
+
 </style>

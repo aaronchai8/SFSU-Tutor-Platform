@@ -2,7 +2,7 @@
 import { ref, onMounted, watch } from 'vue';
 import axios from 'axios';
 import SearchTutorBar from '../FilterTutors/SearchTutorBar.vue';
-import TutorCard from './TutorCard.vue';
+import TutorCard from './TutorProfile.vue';
 
 // State
 const tutors = ref([]);

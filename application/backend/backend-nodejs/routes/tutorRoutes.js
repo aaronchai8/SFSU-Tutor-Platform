@@ -16,6 +16,7 @@ const getTutorPosts = async (searchQuery = "", sessionType = "", weekdayFilter =
     SELECT 
       tp.post_id AS id,
       u.name AS tutor_name,
+      u.email AS tutor_email,
       u.profile_pic AS image,
       CONCAT(tp.department, ' ', tp.course_no) AS subject,
       tp.professor,
@@ -23,6 +24,7 @@ const getTutorPosts = async (searchQuery = "", sessionType = "", weekdayFilter =
       tp.start_date,
       tp.end_date,
       tp.session_type,
+      tp.description,
       s.weekday,
       s.start_time,
       s.end_time
@@ -73,12 +75,14 @@ const getTutorPosts = async (searchQuery = "", sessionType = "", weekdayFilter =
 
       postsMap[row.id] = {
         id: row.id,
-        tutor_name: row.tutor_name,
+        name: row.tutor_name,
+        email: row.tutor_email,
         image: row.image || "/public/default.png",
         subject: row.subject,
         professor: row.professor,
-        location: row.location || "TBD",
-        session_type: row.session_type || "TBD",
+        location: row.location || "Zoom",
+        session_type: row.session_type || "Zoom",
+        notes: row.description,
         schedule: [],
         date_range: `${startDate} – ${endDate}`
       };

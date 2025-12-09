@@ -30,11 +30,25 @@ const getTutorPosts = async (searchQuery = "", sessionType = "", weekdayFilter =
       s.end_time
     FROM tutor_posts tp
     JOIN users u ON tp.tutor_id = u.user_id
-    LEFT JOIN schedule s ON tp.post_id = s.post_id
-    WHERE tp.status = 'Open' AND tp.approval_status = 'Approved'
   `;
 
+  let filterJoin = ''; 
   const params = [];
+  
+  
+  // Use  JOIN (as s_filter) to restrict WHICH posts are selected, 
+  // keep the main LEFT JOIN (as s) for retrieving the full schedule data.
+  if (weekdayFilter) {
+      filterJoin = `
+          JOIN schedule s_filter ON tp.post_id = s_filter.post_id 
+          AND s_filter.weekday = ?
+      `;
+      params.push(weekdayFilter);
+  }
+
+  query += filterJoin;
+  query += ` LEFT JOIN schedule s ON tp.post_id = s.post_id`;
+  query += ` WHERE tp.status = 'Open' AND tp.approval_status = 'Approved'`;
 
   // Search filter
   if (searchQuery) {
@@ -56,12 +70,6 @@ const getTutorPosts = async (searchQuery = "", sessionType = "", weekdayFilter =
     params.push(sessionType);
   }
 
-  // Weekday filter
-  if (weekdayFilter) {
-    query += ` AND s.weekday = ?`;
-    params.push(weekdayFilter);
-  }
-
   query += ` ORDER BY u.name ASC`;
 
   const [rows] = await pool.execute(query, params);
@@ -75,7 +83,8 @@ const getTutorPosts = async (searchQuery = "", sessionType = "", weekdayFilter =
 
       postsMap[row.id] = {
         id: row.id,
-        name: row.tutor_name,
+        // The SQL SELECT alias is tutor_name, but we map it to 'name' for Vue.
+        name: row.tutor_name, 
         email: row.tutor_email,
         image: row.image || "/public/default.png",
         subject: row.subject,
@@ -95,7 +104,11 @@ const getTutorPosts = async (searchQuery = "", sessionType = "", weekdayFilter =
     }
   });
 
-  return Object.values(postsMap);
+  // Format schedule array to a string ⭐️
+  return Object.values(postsMap).map(post => ({
+    ...post,
+    schedule: post.schedule.length > 0 ? post.schedule.join(', ') : post.date_range 
+  }));
 };
 
 // Routes

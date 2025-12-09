@@ -11,7 +11,6 @@ const props = defineProps({
 const emit = defineEmits(['submit-request'])
 
 const showPopup = ref(false)
-const message = ref('')
 const showConfirmation = ref(false)
 const fadeOut = ref(false)
 
@@ -21,25 +20,21 @@ function openPopup() {
 
 function closePopup() {
     showPopup.value = false
-    message.value = ''
+    // No message to clear here.
 }
 
 function submitRequest() {
-    if (message.value.trim()) {
-        emit('submit-request', { 
-            tutor: props.tutor, 
-            message: message.value 
-        })
-        
-        showPopup.value = false
-        message.value = ''
-        
-        showConfirmation.value = true
-        fadeOut.value = false
+    emit('submit-request', { 
+        tutor: props.tutor,
+    })
+    
+    showPopup.value = false
+    
+    showConfirmation.value = true
+    fadeOut.value = false
 
-        setTimeout(() => fadeOut.value = true, 1000)
-        setTimeout(() => showConfirmation.value = false, 1500)
-    }
+    setTimeout(() => fadeOut.value = true, 1000)
+    setTimeout(() => showConfirmation.value = false, 1500)
 }
 </script>
 
@@ -67,29 +62,24 @@ function submitRequest() {
             </div>
         </div>
 
-        <!-- Popup Modal -->
         <div v-if="showPopup" class="overlay" @click.self="closePopup">
             <div class="popup">
-                <h2>Send a Message to {{ tutor.name }}</h2>
-                <textarea
-                    v-model="message"
-                    placeholder="Message to the tutor required..."
-                    maxlength="500"
-                />
+                <h2>Confirm Request to {{ tutor.name }}</h2>
+                
+                <p>Are you sure you want to send a request to tutor **{{ tutor.name }}** for **{{ tutor.subject }}**?</p>
+                
                 <div class="popup-buttons">
                     <button 
                         class="popup-submit-btn" 
-                        :disabled="!message.trim()"
                         @click="submitRequest"
                     >
-                        Submit Request
+                        Confirm Request
                     </button>
                     <button class="cancel-btn" @click="closePopup">Cancel</button>
                 </div>
             </div>
         </div>
 
-        <!-- Confirmation -->
         <div v-if="showConfirmation" class="confirmation-overlay">
             <div class="confirmation-popup" :class="{ fade: fadeOut }">
                 <img src="/waving-hand.png" alt="Waving Hand" class="waving-hand"/>
@@ -241,22 +231,7 @@ function submitRequest() {
     padding-bottom: 8px;
 }
 
-.popup textarea {
-    width: auto;
-    height: 120px;
-    border-radius: 8px;
-    border: 1px solid #68BA7F;
-    padding: 10px;
-    font-size: 15px;
-    resize: none;
-    background-color: #ffffff;
-    font-family: inherit;
-}
-
-.popup textarea:focus {
-    outline: none;
-    border-color: #253D2C;
-}
+/* REMOVED: Styles for textarea */
 
 .popup-buttons {
     display: flex;
@@ -284,11 +259,7 @@ function submitRequest() {
     background-color: #2E6F40;
 }
 
-.popup-submit-btn:disabled {
-    background-color: #A4D3A1;
-    cursor: not-allowed;
-    opacity: 0.6;
-}
+/* REMOVED: Styles for disabled button */
 
 /* Cancel Button */
 .cancel-btn {

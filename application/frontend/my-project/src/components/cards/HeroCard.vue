@@ -12,7 +12,6 @@ import Search from '../FilterTutors/SearchTutorBar.vue';
         </p>
 
         <div class="hero-search">
-          <Search />
         </div>
 
         <div class="hero-actions">

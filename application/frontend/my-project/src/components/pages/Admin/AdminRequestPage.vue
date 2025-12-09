@@ -1,6 +1,9 @@
 <script setup>
 import Nav from '../../Nav.vue';
 import AdminUserSideDashboard from '../../SideComponents/AdminUserSideDashboard.vue';
+import { ref } from 'vue';
+import axios from 'axios';
+import { onMounted } from 'vue';
 
 const requests = ref([]);
 const loading = ref(true);
@@ -111,6 +114,7 @@ onMounted(fetchRequests);
 
 .admin-layout {
   display: flex;
+  padding: 20px;
   height: calc(90vh - 90px);
   gap: 20px;
 }
@@ -144,8 +148,8 @@ onMounted(fetchRequests);
   flex-direction: column;
   gap: 8px;
   font-weight: 600;
-  flex: 1 1 380px; /* allows responsiveness like grid minmax */
-  max-width: 480px; /* optional max width for cards */
+  flex: 1 1 380px;
+  max-width: 480px;
 }
 
 .request-header {

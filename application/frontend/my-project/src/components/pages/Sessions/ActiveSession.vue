@@ -146,11 +146,9 @@ const selectSession = (session) => {
 </script>
 
 <template>
-  <Nav />
   <div class="student-dashboard">
     
     <div class="dashboard-container">
-      <UserSideDashboard />
 
       <div class="main-content">
         <div class="page-wrapper">

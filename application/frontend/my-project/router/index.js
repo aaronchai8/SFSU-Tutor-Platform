@@ -8,6 +8,7 @@ import ApplyPage from '../src/components/pages/ApplyPage.vue'
 import StudentPage from '../src/components/pages/Student/StudentPage.vue'
 import ActiveSessions from '../src/components/pages/Sessions/ActiveSession.vue'
 import CompletedSessions from '../src/components/pages/Sessions/CompletedSession.vue'
+import PageStudFindTutor from '../src/components/pages/Student/PageStudFindTutor.vue'
 
 const routes = [
   { path: '/', name: 'home', component: HomePage },
@@ -49,7 +50,10 @@ const routes = [
   
     // Sessions (UNPROTECTED for now)
   { path: '/sessions/active', name: 'activesessions', component: ActiveSessions },
-  { path: '/sessions/completed', name: 'completedsessions', component: CompletedSessions }
+  { path: '/sessions/completed', name: 'completedsessions', component: CompletedSessions },
+
+  // Search Page
+  { path: '/find-tutor', name: 'findTutor', component: PageStudFindTutor }
 ]
 
 export const routerOptions = {

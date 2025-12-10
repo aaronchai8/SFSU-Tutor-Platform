@@ -487,7 +487,7 @@ const canSendMessage = computed(() => {
                         v-else-if="messagesError"
                         class="error-messages"
                       >
-                        ⚠️ {{ messagesError }}
+                         {{ messagesError }}
                       </p>
 
                       <div
@@ -555,7 +555,7 @@ const canSendMessage = computed(() => {
                       v-if="!canSendMessage && selectedSession"
                       class="limit-warning"
                     >
-                      🛑 <strong>Message limit reached.</strong>
+                       <strong>Message limit reached.</strong>
                       Each party can send only <strong>one</strong>
                       message.
                     </p>

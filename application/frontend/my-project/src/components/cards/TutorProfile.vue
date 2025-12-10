@@ -69,10 +69,8 @@ async function handleButtonClick() {
     } catch (err) {
         const msg = err?.message || "Unknown error";
 
-        // Let backend errors pass through directly unless you want to map them
         let displayMsg = msg;
 
-        // Optional nicer aliases — tweak as needed:
         if (msg.includes("pending") || msg.includes("accepted")) {
             displayMsg = "Request already sent.";
         }

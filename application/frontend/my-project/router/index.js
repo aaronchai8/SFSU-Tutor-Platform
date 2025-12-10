@@ -8,12 +8,14 @@ import ApplyPage from '../src/components/pages/ApplyPage.vue'
 import StudentPage from '../src/components/pages/Student/StudentPage.vue'
 import ActiveSessions from '../src/components/pages/Sessions/ActiveSession.vue'
 import CompletedSessions from '../src/components/pages/Sessions/CompletedSession.vue'
+import SearchMain from '../src/components/pages/NonUsers/NewUser.vue'
 
 const routes = [
   { path: '/', name: 'home', component: HomePage },
 
   { path: '/login', name: 'login', component: LoginPage },
   { path: '/register', name: 'register', component: RegisterPage },
+  { path: '/search', name: 'searchmain', component: SearchMain },
 
   // Protects student page
   { 

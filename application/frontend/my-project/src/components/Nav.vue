@@ -35,7 +35,7 @@ function handleLogout() {
 
     <div class="nav-links">
       <router-link to="/apply" class="nav-link">Apply</router-link>
-      <router-link to="/find-tutor" class="nav-link">Find Tutor</router-link>
+      <router-link to="/search" class="nav-link">Find Tutor</router-link>
 
       <!-- Show Sign Up / Login only if user is NOT logged in -->
       <router-link v-if="!userName" to="/register" class="nav-link">Sign Up</router-link>

@@ -2,7 +2,7 @@
 import { ref, onMounted, watch } from 'vue';
 import axios from 'axios';
 import SearchTutorBar from '../FilterTutors/SearchTutorBar.vue';
-import TutorCard from './TutorCard.vue';
+import TutorCard from './TutorProfile.vue';
 
 // State
 const tutors = ref([]);
@@ -72,6 +72,9 @@ watch([searchQuery, selectedSessionType, selectedWeekday], fetchTutors);
 </template>
 
 <style scoped>
+.tutor-dashboard {
+  padding: 20px;
+}
 .filters {
   display: flex;
   gap: 16px;
@@ -83,6 +86,15 @@ watch([searchQuery, selectedSessionType, selectedWeekday], fetchTutors);
   grid-template-columns: repeat(4, 1fr);
   gap: 12px;
 }
+
+select {
+  background: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
 
 /* Tablet */
 @media (max-width: 768px) {

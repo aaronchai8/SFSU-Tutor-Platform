@@ -20,7 +20,7 @@
       <div class="footer-column">
         <h3>Quick Links</h3>
         <ul>
-          <li><router-link to="/find-tutor">Find Tutors</router-link></li>
+          <li><router-link to="/search">Find Tutors</router-link></li>
           <li><router-link to="/apply">Become a Tutor</router-link></li>
           <li><router-link to="/register">Sign Up</router-link></li>
           <li><router-link to="/login">Login</router-link></li>

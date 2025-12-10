@@ -7,7 +7,7 @@
       </div>
 
       <div class="chip-row">
-        <router-link to="/find-tutor?subject=Math" class="chip">Browse</router-link>
+        <router-link to="/search" class="chip">Browse</router-link>
       </div>
     </div>
   </section>

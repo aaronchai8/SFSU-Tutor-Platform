@@ -15,7 +15,7 @@ import Search from '../FilterTutors/SearchTutorBar.vue';
         </div>
 
         <div class="hero-actions">
-          <router-link to="/find-tutor" class="hero-button primary">
+          <router-link to="/search" class="hero-button primary">
             Find Tutors
           </router-link>
           <router-link to="/apply" class="hero-button secondary">

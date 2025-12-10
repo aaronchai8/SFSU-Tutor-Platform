@@ -131,3 +131,23 @@ export async function sendMessage(requestId, content) {
     body: { request_id: requestId, content },
   });
 }
+
+// ==========================
+// Post Requests (Student/Tutor actions)
+// ==========================
+
+// POST /api/post-requests (from the original file)
+export async function submitPostRequest(postId) {
+  return apiRequest('/api/post-requests', {
+    method: 'POST',
+    body: { post_id: postId },
+  });
+}
+
+// PATCH /api/post-requests/:id/decision
+export async function updateRequestDecision(requestId, decision) {
+  return apiRequest(`/api/post-requests/${requestId}/decision`, {
+    method: 'PATCH',
+    body: { decision },
+  });
+}

@@ -15,6 +15,7 @@ const getTutorPosts = async (searchQuery = "", sessionType = "", weekdayFilter =
   let query = `
     SELECT 
       tp.post_id AS id,
+      tp.tutor_id,
       u.name AS tutor_name,
       u.profile_pic AS image,
       CONCAT(tp.department, ' ', tp.course_no) AS subject,
@@ -73,6 +74,7 @@ const getTutorPosts = async (searchQuery = "", sessionType = "", weekdayFilter =
 
       postsMap[row.id] = {
         id: row.id,
+        tutor_id: row.tutor_id,
         tutor_name: row.tutor_name,
         image: row.image || "/public/default.png",
         subject: row.subject,

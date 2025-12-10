@@ -87,7 +87,6 @@ const submitRequest = (tutor) => {
                 </div>
             </TransitionGroup>
 
-            <!-- REQUESTS TAB -->
             <TransitionGroup name="list" tag="div" style="display: contents;" v-if="activeTab === 'requests'">
                 <div 
                     v-for="tutor in requestTutors" 

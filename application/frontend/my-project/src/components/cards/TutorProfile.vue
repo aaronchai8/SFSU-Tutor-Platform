@@ -25,22 +25,18 @@ function closePopup() {
 }
 
 function submitRequest() {
-    if (message.value.trim()) {
-        emit('submit-request', { 
-            tutor: props.tutor, 
-            message: message.value 
-        })
-        
-        showPopup.value = false
-        message.value = ''
-        
-        showConfirmation.value = true
-        fadeOut.value = false
-
-        setTimeout(() => fadeOut.value = true, 1000)
-        setTimeout(() => showConfirmation.value = false, 1500)
-    }
+    emit('submit-request', { 
+        tutor: props.tutor,
+    })
+    
+    showPopup.value = false
+    
+    showConfirmation.value = true
+    fadeOut.value = false
+    setTimeout(() => fadeOut.value = true, 1000)
+    setTimeout(() => showConfirmation.value = false, 1500)
 }
+
 </script>
 
 <template>

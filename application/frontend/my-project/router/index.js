@@ -9,9 +9,11 @@ import StudentPage from '../src/components/pages/Student/StudentPage.vue'
 import ActiveSessions from '../src/components/pages/Sessions/ActiveSession.vue'
 import CompletedSessions from '../src/components/pages/Sessions/CompletedSession.vue'
 import SearchMain from '../src/components/pages/NonUsers/NewUser.vue'
+import AboutPage from '../src/components/pages/AboutPage.vue'
 
 const routes = [
   { path: '/', name: 'home', component: HomePage },
+  { path: '/about', name: 'about', component: AboutPage },
 
   { path: '/login', name: 'login', component: LoginPage },
   { path: '/register', name: 'register', component: RegisterPage },

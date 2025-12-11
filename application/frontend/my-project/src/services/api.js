@@ -101,6 +101,21 @@ export async function getDeniedRequests() {
 }
 
 // ==========================
+// Requests (tutor)
+// ==========================
+export async function getTutorRequests(status = null) {
+  const query = status ? `?status=${status}` : '';
+  return apiRequest(`/api/post-requests/tutor${query}`, { method: 'GET' });
+}
+
+export async function decidePostRequest(requestId, decision) {
+  return apiRequest(`/api/post-requests/${requestId}/decision`, {
+    method: 'PATCH',
+    body: { decision },
+  });
+}
+
+// ==========================
 // Tutor Posts
 // ==========================
 export async function getPendingPosts() {

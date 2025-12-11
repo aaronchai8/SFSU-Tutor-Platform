@@ -111,6 +111,106 @@ router.post(
   }
 );
 
+// Helper function to format date
+const formatDateLong = (dateStr) => {
+  if (!dateStr) return "N/A";
+  const date = new Date(dateStr);
+  return date.toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+};
+
+// Helper function to format time to 12-hour
+const formatTime12 = (timeStr) => {
+  if (!timeStr) return "";
+  const [hourStr, min] = timeStr.split(":");
+  let hour = parseInt(hourStr, 10);
+  const ampm = hour >= 12 ? "PM" : "AM";
+  hour = hour % 12 || 12;
+  return `${hour}:${min} ${ampm}`;
+};
+
+// GET endpoint for tutors to fetch their requests
+router.get(
+  "/post-requests/tutor",
+  verifyToken,
+  requireRole("Tutor"),
+  async (req, res) => {
+    const tutorId = req.user.user_id;
+    const { status } = req.query || {};
+
+    try {
+      let query = `
+        SELECT 
+          pr.request_id,
+          pr.post_id,
+          pr.status AS request_status,
+          pr.created_at,
+          tp.department,
+          tp.course_no,
+          tp.professor,
+          tp.location,
+          tp.session_type,
+          student.user_id AS student_id,
+          student.name AS student_name,
+          student.profile_pic AS student_image,
+          s.weekday,
+          s.start_time,
+          s.end_time
+        FROM post_requests pr
+        JOIN tutor_posts tp ON pr.post_id = tp.post_id
+        JOIN users student ON student.user_id = pr.student_id
+        LEFT JOIN schedule s ON s.post_id = tp.post_id
+        WHERE tp.tutor_id = ?
+      `;
+
+      const params = [tutorId];
+
+      // Filter by status if provided
+      if (status && ["Pending", "Accepted", "Denied"].includes(status)) {
+        query += ` AND pr.status = ?`;
+        params.push(status);
+      }
+
+      query += ` ORDER BY pr.created_at DESC`;
+
+      const [rows] = await pool.execute(query, params);
+
+      // Aggregate requests by request_id
+      const requestsMap = {};
+      for (const row of rows) {
+        if (!requestsMap[row.request_id]) {
+          requestsMap[row.request_id] = {
+            id: row.request_id,
+            post_id: row.post_id,
+            subject: `${row.department || ""} ${row.course_no || ""}`.trim(),
+            professor: row.professor,
+            location: row.location || "TBD",
+            session_type: row.session_type || "TBD",
+            studentName: row.student_name,
+            image: row.student_image || "/public/default.png",
+            status: row.request_status.toLowerCase(),
+            date: formatDateLong(row.created_at),
+            message: "", // Post requests don't have messages in the initial request
+            schedule: [],
+          };
+        }
+        if (row.weekday && row.start_time && row.end_time) {
+          requestsMap[row.request_id].schedule.push(
+            `${row.weekday} ${formatTime12(row.start_time)}–${formatTime12(row.end_time)}`
+          );
+        }
+      }
+
+      res.json(Object.values(requestsMap));
+    } catch (err) {
+      console.error("Error fetching tutor requests:", err);
+      res.status(500).json({ error: "Database error" });
+    }
+  }
+);
 
 router.patch(
   "/post-requests/:id/decision",

@@ -7,11 +7,15 @@ const { verifyToken, requireRole } = require("../middleware/authMiddleware");
 router.post(
   "/post-requests",
   verifyToken,
-  requireRole("Student"),
   async (req, res) => {
     const studentId = req.user.user_id;
+    const userRole = req.user.role;
     const { post_id } = req.body || {};
 
+    if (userRole !== 'Student' && userRole !== 'Tutor') {
+        return res.status(403).json({ error: "Forbidden: Only active users (Students/Tutors) can submit requests." });
+    }
+    
     if (!post_id) {
       return res.status(400).json({ error: "post_id is required" });
     }

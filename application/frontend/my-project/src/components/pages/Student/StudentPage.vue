@@ -6,14 +6,13 @@ import PageStudFindTutor from './PageStudFindTutor.vue';
 import CompletedSession from '../Sessions/CompletedSession.vue';
 import ActiveSession from '../Sessions/ActiveSession.vue';
 
-const currentView = ref('FindTutor');
+const currentView = ref('Active');
 
 const changeView = (viewName) => {
     currentView.value = viewName;
 };
 
 const viewComponents = {
-    FindTutor: PageStudFindTutor,
     Completed: CompletedSession,
     Active: ActiveSession
 };
@@ -35,6 +34,7 @@ const viewComponents = {
 <style scoped>
 .student-dashboard {
     height: calc(90vh - 80px);
+    max-height: calc(90vh - 80px);
 }
 
 .dashboard-container {

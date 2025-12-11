@@ -188,12 +188,11 @@ label.floating {
 
 .actions {
   display: flex;
-  justify-content: flex-start; /* move buttons to the left */
+  justify-content: flex-start;
   gap: 12px;
-  margin-top: 30px; /* optional: add spacing above buttons */
+  margin-top: 30px;
 }
 
-/* Buttons remain the same size */
 button {
     padding: 15px 20px;
     background-color: #253D2C;

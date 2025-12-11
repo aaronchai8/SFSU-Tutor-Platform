@@ -54,7 +54,6 @@
   grid-template-columns: 1.5fr repeat(3, 1fr);
   background-color: #253d2c;
   gap: 3rem;
-  max-width: 1200px;
   margin: 0 auto;
   padding: 4rem 5vw 2rem;
 }

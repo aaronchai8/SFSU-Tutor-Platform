@@ -1,16 +1,17 @@
 <script setup>
 import { ref } from 'vue';
 import SideDashboardButton from '../buttons/SideDashboard.vue';
+import { useAuth } from '../../composables/useAuth.js';
 
-const activeButton = ref('dashboard');
+const {user} = useAuth();
+const activeButton = ref('active');
+const userPfp = ref('');
 
 const emit = defineEmits(['select-view']);
 
 const setActive = (buttonName) => {
   activeButton.value = buttonName;
   let viewMap = {
-    dashboard: 'FindTutor',
-    inbox: 'Inbox',
     active: 'Active',
     complete: 'Completed'
   };
@@ -18,27 +19,18 @@ const setActive = (buttonName) => {
     emit('select-view', viewMap[buttonName]);
   }
 };
+
+if (user.value && user.value.profile_pic) {
+  userPfp.value = `/${user.value.profile_pic}`;
+}
+
+
 </script>
 
 <template>
   <nav class="UserSideDashboardApp">
-    <img src="/boy.png" />
+    <img :src="userPfp" />
     <div class="role-selection">
-      <SideDashboardButton 
-        imageSrc="/dashboard.png" 
-        :isActive="activeButton === 'dashboard'"
-        @click="setActive('dashboard')"
-      >
-        Dashboard
-      </SideDashboardButton>
-      
-      <SideDashboardButton 
-        imageSrc="/inbox.png" 
-        :isActive="activeButton === 'inbox'"
-        @click="setActive('inbox')"
-      >
-        Inbox
-      </SideDashboardButton>
       
       <SideDashboardButton 
         imageSrc="/active.png" 

@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watchEffect } from 'vue'
+import { ref, watchEffect, computed } from 'vue'
 import { useAuth } from '../composables/useAuth.js'
 import { useRouter } from 'vue-router'
 
@@ -8,19 +8,34 @@ const router = useRouter()
 
 const userName = ref('')
 const userAvatar = ref('/public/default.png')
+const userRole = ref('')
 
-// Watch user value to update Nav dynamically
 watchEffect(() => {
   if (user.value) {
+    console.log('User:', user.value)
+    userRole.value = user.value.role
     userName.value = user.value.name
-    userAvatar.value = user.value.profile_pic || '/public/default.png'
+    userAvatar.value = `/${user.value.profile_pic}` || '/public/default.png'
   } else {
     userName.value = ''
     userAvatar.value = '/public/default.png'
   }
 })
 
-// Logout handler
+const useRoleRoute = computed(() => {
+  const role = userRole.value.toLowerCase()
+  switch (role) {
+    case 'tutor':
+      return '/tutor/page'
+    case 'admin':
+      return '/admin/page'
+    case 'student':
+      return '/student/page'
+    default:
+      return '/'
+  }
+})
+
 function handleLogout() {
   logout()
 }
@@ -37,14 +52,12 @@ function handleLogout() {
       <router-link to="/apply" class="nav-link">Apply</router-link>
       <router-link to="/search" class="nav-link">Find Tutor</router-link>
 
-      <!-- Show Sign Up / Login only if user is NOT logged in -->
       <router-link v-if="!userName" to="/register" class="nav-link">Sign Up</router-link>
       <router-link v-if="!userName" to="/login" class="nav-link">Login</router-link>
 
-      <!-- Show greeting + avatar and logout button if user IS logged in -->
       <div v-if="userName" class="user-section">
         <button @click="handleLogout" class="nav-link logout-btn">Sign Out</button>
-        <router-link to="/profile" class="user-avatar">
+        <router-link :to="useRoleRoute" class="user-avatar">
           <span class="greeting">Hi, {{ userName }}</span>
           <img :src="userAvatar" alt="User avatar" />
         </router-link>
@@ -121,7 +134,7 @@ function handleLogout() {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 15px;
   margin-left: auto;
 }
 
@@ -148,7 +161,7 @@ function handleLogout() {
 .user-section {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 @media (max-width: 720px) {

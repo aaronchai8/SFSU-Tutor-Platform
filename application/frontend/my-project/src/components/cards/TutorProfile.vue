@@ -102,7 +102,7 @@ async function handleButtonClick() {
 
                 <p><strong>Class:</strong> {{ tutor.subject }}</p>
                 <p><strong>Location:</strong> {{ tutor.location }}</p>
-                <p><strong>Schedule:</strong> {{ tutor.schedule.join(' / ') }}</p>
+                <p><strong>Schedule:</strong> {{ tutor.schedule }}</p>
 
                 <p v-if="tutor.professor">
                     <strong>Professor:</strong> {{ tutor.professor }}

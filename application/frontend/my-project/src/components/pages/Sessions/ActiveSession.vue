@@ -192,8 +192,6 @@ const canSendMessage = computed(() => {
 </script>
 
 <template>
-  <Nav />
-
   <div class="student-dashboard">
     <div class="dashboard-container">
 
@@ -574,7 +572,7 @@ const canSendMessage = computed(() => {
 
 <style scoped>
 .active-sessions-page {
-  min-height: calc(90vh - 90px);
+  height: calc(90vh - 80px);
 }
 
 .page-header {

@@ -5,13 +5,12 @@ import { useRouter } from 'vue-router';
 import { useAuth } from '../../composables/useAuth.js';
 import { useRequest } from '../../composables/useRequests.js';
 import SearchTutorBar from '../FilterTutors/SearchTutorBar.vue';
-import TutorCard from './TutorProfile.vue';
+import TutorCard from './TutorMainProfile.vue';
 
 const router = useRouter();
 const { isAuthenticated, user } = useAuth();
 const { submitRequest: postSubmitRequest, submitError } = useRequest();
 
-// State
 const tutors = ref([]);
 const loading = ref(true);
 const showAuthPrompt = ref(false);
@@ -24,11 +23,9 @@ const searchQuery = ref('');
 const selectedSessionType = ref('');
 const selectedWeekday = ref('');
 
-// Dropdown values (frontend, hardcoded)
 const sessionTypes = ['In-Person', 'Zoom'];
 const weekdays = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 
-// Fetch tutors with optional filters
 const fetchTutors = async () => {
   loading.value = true;
   try {
@@ -146,9 +143,8 @@ const routeToAuth = (path) => {
       </select>
     </div>
 
-    <!-- Tutors List -->
     <div v-if="loading">
-      Loading tutors...
+      Loading tutors
     </div>
     <div v-else>
       <div v-if="tutors.length === 0">
@@ -168,15 +164,6 @@ const routeToAuth = (path) => {
       </div>
     </div>
 
-    <!-- Error Banner -->
-    <div
-      v-if="showErrorBanner"
-      class="error-alert"
-      @click="showErrorBanner = false"
-    >
-      {{ localErrorMessage }}
-    </div>
-
     <!-- Auth Prompt Modal -->
     <div
       v-if="showAuthPrompt"
@@ -184,7 +171,8 @@ const routeToAuth = (path) => {
       @click.self="closeAuthPrompt"
     >
       <div class="auth-popup">
-        <h2>Start Tutoring Requests</h2>
+        <button class="btn-close" @click="closeAuthPrompt">x</button>
+        <h2>Start Connecting with Tutors</h2>
         <p>{{ authMessage }}</p>
 
         <div class="auth-buttons">
@@ -192,7 +180,6 @@ const routeToAuth = (path) => {
           <button class="btn-register" @click="routeToAuth('/register')">Register</button>
         </div>
 
-        <button class="btn-close" @click="closeAuthPrompt">Close</button>
       </div>
     </div>
   </div>
@@ -202,17 +189,21 @@ const routeToAuth = (path) => {
 <style scoped>
 .tutor-dashboard {
   padding: 20px;
+  max-height: 150vh;
+  max-width: 100vw;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 .filters {
   display: flex;
   gap: 16px;
-  margin-bottom: 16px;
   align-items: center;
 }
 .tutor-list {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
 select {
@@ -223,18 +214,6 @@ select {
   font-size: 14px;
 }
 
-/* Styles for the Error Alert */
-.error-alert {
-    background-color: #fdd;
-    color: #c00;
-    padding: 10px;
-    border-radius: 5px;
-    margin-top: 20px;
-    text-align: center;
-    font-weight: bold;
-}
-
-/* Styles for the Auth Prompt Modal */
 .auth-overlay {
     position: fixed;
     top: 0;
@@ -254,6 +233,7 @@ select {
     border-radius: 10px;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
     text-align: center;
+    position: relative;
     max-width: 400px;
 }
 
@@ -261,53 +241,58 @@ select {
     color: #253D2C;
 }
 
+.auth-popup p {
+    font-weight: 600;
+    color: #253D2C;
+}
+
 .auth-buttons {
     display: flex;
-    justify-content: space-around;
-    gap: 15px;
-    margin: 20px 0;
+    justify-content: center;
+    gap: 5px;
 }
 
 .btn-login {
     background-color: #68BA7F;
     color: white;
-    padding: 10px 20px;
+    padding: 15px 25px;
     border: none;
-    border-radius: 5px;
+    border-radius: 16px;
     font-weight: bold;
+    font-size: 15px;
     cursor: pointer;
+}
+
+.btn-login:hover {
+    background-color: #5AA66F;
 }
 
 .btn-register {
     background-color: #253D2C;
     color: white;
-    padding: 10px 20px;
+    padding: 15px 25px;
     border: none;
-    border-radius: 5px;
+    border-radius: 16px;
     font-weight: bold;
+    font-size: 15px;
     cursor: pointer;
+}
+
+.btn-register:hover {
+    background-color: #1d3326;
 }
 
 .btn-close {
     background: none;
-    border: 1px solid #ccc;
+    border: 2px solid #ccc;
     color: #555;
-    padding: 8px 15px;
-    margin-top: 10px;
+    padding: 5px 8px;
     border-radius: 5px;
+    position: absolute; 
+    top: 10px;
+    right: 10px;
+    cursor: pointer;
+    z-index: 1
 }
 
-/* Tablet */
-@media (max-width: 768px) {
-  .tutor-list {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-/* Phone */
-@media (max-width: 480px) {
-  .tutor-list {
-    grid-template-columns: 1fr;
-  }
-}
 </style>

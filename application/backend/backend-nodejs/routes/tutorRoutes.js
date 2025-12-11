@@ -57,9 +57,16 @@ const getTutorPosts = async (searchQuery = "", sessionType = "", weekdayFilter =
     params.push(sessionType);
   }
 
-  // Weekday filter
+  // Weekday filter must use EXISTS to filter posts but still get all schedule rows
   if (weekdayFilter) {
-    query += ` AND s.weekday = ?`;
+    query += `
+      AND EXISTS (
+        SELECT 1 
+        FROM schedule s2 
+        WHERE s2.post_id = tp.post_id 
+          AND s2.weekday = ?
+      )
+    `;
     params.push(weekdayFilter);
   }
 
@@ -99,6 +106,7 @@ const getTutorPosts = async (searchQuery = "", sessionType = "", weekdayFilter =
 
   return Object.values(postsMap);
 };
+
 
 // Routes
 router.get("/tutors", async (req, res) => {

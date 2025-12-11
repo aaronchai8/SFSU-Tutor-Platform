@@ -103,9 +103,7 @@ const viewTutorProfile = (tutor) => {
     <div class="student-dashboard">
         <div class="dashboard-container">
             
-            <!-- Main Content Area -->
             <div class="main-content">
-                <!-- Request Section (Left) -->
                 <StudentRequestList 
                     :tutors="studentRequests"
                     @update-status="updateRequestStatus"
@@ -121,7 +119,7 @@ const viewTutorProfile = (tutor) => {
                 <div v-else class="placeholder-section">
                     <div class="placeholder-content">
                         <h2>Select a Tutor</h2>
-                        <p>Click on a tutor card to view their profile and submit a request.</p>
+                        <p>Click on a tutor card to view their profile</p>
                     </div>
                 </div>
             </div>

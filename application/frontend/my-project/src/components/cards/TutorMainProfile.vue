@@ -150,7 +150,8 @@ async function handleButtonClick() {
 .card {
     background-color: #A4D3A1;
     color: #CFFFDC;
-    width: 300px;
+    width: 100%;
+    max-width: 300px;
     border-radius: 8px;
     height: 350px;
     max-height: 350px;

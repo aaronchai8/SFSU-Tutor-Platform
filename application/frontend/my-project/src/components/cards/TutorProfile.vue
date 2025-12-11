@@ -5,83 +5,11 @@ const props = defineProps({
     tutor: { type: Object, required: true },
     isAuthenticated: { type: Boolean, required: true },
     currentUserId: { type: [Number, String, null], default: null },
-    submitRequest: { type: Function, required: true }   // <--- ADD THIS
+    submitRequest: { type: Function, required: true }
 })
 
 const emit = defineEmits(['submit-request', 'unauthenticated-click'])
 
-
-const popupMessage = ref(null) 
-let popupTimer = null // To manage the timeout for hiding the message
-
-
-// Checks if the logged-in user owns this post
-const isOwnPost = computed(() => {
-    const currentId = Number(props.currentUserId); // force number
-    const tutorId = Number(props.tutor.id || props.tutor.tutor_id); // force number
-    return currentId === tutorId;  
-});
-
-
-/**
- * Displays a temporary message popup.
- * @param {string} message The message to show ('Success', 'Own Post', 'Already Sent')
- * @param {string} durationMs How long to show the message.
- */
-const showPopup = (message, durationMs = 2000) => {
-    // Clear any existing timer to prevent conflicts
-    clearTimeout(popupTimer) 
-    
-    popupMessage.value = message
-    
-    // Set a new timer to clear the message
-    popupTimer = setTimeout(() => {
-        popupMessage.value = null
-    }, durationMs)
-}
-
-// Handles the button click flow 
-async function handleButtonClick() {
-    // Clear previous popup message immediately upon new click
-    clearTimeout(popupTimer)
-    popupMessage.value = null 
-
-    // 1. Check Authentication (handled by parent modal)
-    if (!props.isAuthenticated) {
-        emit('unauthenticated-click', 'You must log in or register to submit a request.');  
-        return;
-    }
-    
-    // 2. Prevent Self-Request
-    if (isOwnPost.value) {
-        showPopup('Cannot request your own post.', 2000)
-        return; 
-    }
-
-    // 3. Submit Request
-    try {
-        // Await the API call from the parent (DashboardTutor.vue)
-        await props.submitRequest(props.tutor)
-        
-        // Success: Only runs if the parent's API call was successful (200 OK)
-        showPopup('Request successfully sent!', 2000)
-
-    } catch (err) {
-        const msg = err?.message || "Unknown error";
-
-        let displayMsg = msg;
-
-        if (msg.includes("pending") || msg.includes("accepted")) {
-            displayMsg = "Request already sent.";
-        }
-        if (msg.includes("own tutor post")) {
-            displayMsg = "Cannot request your own post.";
-        }
-
-        showPopup(displayMsg, 2000);
-        console.error("Request submission failed:", err);
-    }
-}
 </script>
 
 <template>
@@ -97,7 +25,7 @@ async function handleButtonClick() {
                         alt="Tutor Photo"
                         class="tutor-photo"
                     />
-                    <h2>{{ tutor.tutor_name }}</h2>
+                    <h2>{{ tutor.name }}</h2>
                 </div>
 
                 <p><strong>Class:</strong> {{ tutor.subject }}</p>
@@ -107,30 +35,6 @@ async function handleButtonClick() {
                 <p v-if="tutor.professor">
                     <strong>Professor:</strong> {{ tutor.professor }}
                 </p>
-
-                <button
-                    class="submit-btn"
-                    @click="handleButtonClick"
-                >
-                    Submit Request
-                </button>
-            </div>
-        </div>
-
-        <!-- Popup Overlay -->
-        <div
-            v-if="popupMessage"
-            class="confirmation-overlay"
-            @click="popupMessage = null"
-        >
-            <div
-                class="confirmation-popup"
-                :class="{
-                    success: popupMessage.includes('successfully sent'),
-                    failure: !popupMessage.includes('successfully sent')
-                }"
-            >
-                <p>{{ popupMessage }}</p>
             </div>
         </div>
     </div>

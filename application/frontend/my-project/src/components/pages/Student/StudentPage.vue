@@ -6,13 +6,14 @@ import PageStudFindTutor from './PageStudFindTutor.vue';
 import CompletedSession from '../Sessions/CompletedSession.vue';
 import ActiveSession from '../Sessions/ActiveSession.vue';
 
-const currentView = ref('Active');
+const currentView = ref('Status');
 
 const changeView = (viewName) => {
     currentView.value = viewName;
 };
 
 const viewComponents = {
+    Status: PageStudFindTutor,
     Completed: CompletedSession,
     Active: ActiveSession
 };

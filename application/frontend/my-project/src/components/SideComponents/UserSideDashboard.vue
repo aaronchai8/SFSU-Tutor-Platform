@@ -4,7 +4,7 @@ import SideDashboardButton from '../buttons/SideDashboard.vue';
 import { useAuth } from '../../composables/useAuth.js';
 
 const {user} = useAuth();
-const activeButton = ref('active');
+const activeButton = ref('status');
 const userPfp = ref('');
 
 const emit = defineEmits(['select-view']);
@@ -12,6 +12,7 @@ const emit = defineEmits(['select-view']);
 const setActive = (buttonName) => {
   activeButton.value = buttonName;
   let viewMap = {
+    status: 'Status',
     active: 'Active',
     complete: 'Completed'
   };
@@ -31,6 +32,13 @@ if (user.value && user.value.profile_pic) {
   <nav class="UserSideDashboardApp">
     <img :src="userPfp" />
     <div class="role-selection">
+      <SideDashboardButton 
+        imageSrc="/dashboard.png"
+        :isActive="activeButton === 'status'"
+        @click="setActive('status')"
+      >
+        Status
+      </SideDashboardButton>
       
       <SideDashboardButton 
         imageSrc="/active.png" 

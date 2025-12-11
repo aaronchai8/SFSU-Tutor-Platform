@@ -1,8 +1,5 @@
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue';
-import { useRouter } from 'vue-router'
-import Nav from '../../Nav.vue';
-import UserSideDashboard from '../../SideComponents/UserSideDashboard.vue';
 import { useAuth } from '../../../composables/useAuth.js';
 import { useSessions } from '../../../composables/useSessions.js';
 import { useMessages } from '../../../composables/useMessages.js';
@@ -276,24 +273,20 @@ const canSendMessage = computed(() => {
               </div>
             </div>
 
-            <!-- MAIN GRID -->
             <div
               :class="[
                 'active-sessions-grid',
                 { 'detail-open': selectedSession }
               ]"
             >
-              <!-- LOADING -->
               <div v-if="isLoading" class="loading-state">
-                <p>Loading sessions...</p>
+                <p>Loading sessions</p>
               </div>
 
-              <!-- ERROR -->
               <div v-else-if="error" class="error-state">
                 <p>{{ error }}</p>
               </div>
 
-              <!-- SESSIONS LIST -->
               <div v-else class="sessions-list">
                 <div
                   v-for="session in filteredSessions"
@@ -422,23 +415,9 @@ const canSendMessage = computed(() => {
                     </div>
 
                     <div class="info-row">
-                      <span class="label">Professor:</span>
-                      <span class="value">
-                        {{ selectedSession.professor }}
-                      </span>
-                    </div>
-
-                    <div class="info-row">
                       <span class="label">Duration:</span>
                       <span class="value">
                         {{ selectedSession.date_range }}
-                      </span>
-                    </div>
-
-                    <div class="info-row">
-                      <span class="label">Schedule:</span>
-                      <span class="value">
-                        {{ selectedSession.schedule.join(' • ') }}
                       </span>
                     </div>
 
@@ -477,7 +456,7 @@ const canSendMessage = computed(() => {
                         v-if="messagesLoading"
                         class="loading-messages"
                       >
-                        Loading chat history...
+                        Loading chat history
                       </p>
 
                       <p
@@ -528,7 +507,7 @@ const canSendMessage = computed(() => {
                       <input
                         type="text"
                         v-model="newMessageContent"
-                        placeholder="Type your message..."
+                        placeholder="Type your message"
                         :disabled="
                           !canSendMessage || messagesLoading
                         "
@@ -583,7 +562,6 @@ const canSendMessage = computed(() => {
   color: #253D2C;
   font-size: 32px;
   font-weight: 800;
-  margin: 0 0 8px 0;
 }
 
 .subtitle {
@@ -737,14 +715,12 @@ const canSendMessage = computed(() => {
   height: 56px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid #E8F5E9;
 }
 
 .user-details h3 {
   color: #253D2C;
   font-size: 18px;
   font-weight: 700;
-  margin: 0 0 6px 0;
 }
 
 .session-type-badge {
@@ -786,6 +762,10 @@ const canSendMessage = computed(() => {
   color: #253D2C;
 }
 
+.info-row p {
+  font-weight: 600;
+}
+
 .no-sessions {
   text-align: center;
   padding: 50px;
@@ -808,7 +788,6 @@ const canSendMessage = computed(() => {
 .detail-header-info {
   text-align: center;
   padding-bottom: 20px;
-  margin-bottom: 20px;
   border-bottom: 1px solid #E8F5E9;
 }
 
@@ -817,21 +796,18 @@ const canSendMessage = computed(() => {
   height: 80px;
   border-radius: 50%;
   object-fit: cover;
-  margin-bottom: 10px;
-  border: 4px solid #F5F9F1;
 }
 
 .detail-header-info h2 {
   font-size: 22px;
   font-weight: 700;
   color: #253D2C;
-  margin: 0 0 4px 0;
 }
 
 .detail-email {
   color: #667770;
   font-size: 14px;
-  margin-bottom: 12px;
+  font-weight: 600;
 }
 
 .detail-grid {
@@ -841,21 +817,14 @@ const canSendMessage = computed(() => {
   margin-bottom: 20px;
 }
 
-.detail-notes {
-  padding: 16px;
-  background-color: #F5F9F1;
-  border-radius: 8px;
-  margin-bottom: 20px;
-}
-
 .detail-notes .label {
   display: block;
-  margin-bottom: 8px;
+  font-weight: 600;
 }
 
 .detail-notes .value {
   color: #253D2C;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.5;
 }
 
@@ -866,10 +835,9 @@ const canSendMessage = computed(() => {
 }
 
 .messaging-header {
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
   color: #253D2C;
-  margin-bottom: 15px;
 }
 
 .message-history {
@@ -878,7 +846,6 @@ const canSendMessage = computed(() => {
   padding: 10px;
   background-color: #fcfcfc;
   border-radius: 8px;
-  margin-bottom: 15px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -954,12 +921,10 @@ const canSendMessage = computed(() => {
   border-bottom-right-radius: 18px;
 }
 
-/* Use :has() where supported */
 .message-item-wrapper:has(.sent-by-me) {
   justify-content: flex-start;
 }
 
-/* Fallback alignment */
 .message-item.sent-by-me {
   margin-left: 0;
   margin-right: auto;
@@ -1026,13 +991,8 @@ const canSendMessage = computed(() => {
   }
 }
 
-.dashboard-container {
-  display: flex;
-}
-
 .main-content {
   flex: 1;
-  padding: 30px 40px;
   overflow-x: hidden;
 }
 

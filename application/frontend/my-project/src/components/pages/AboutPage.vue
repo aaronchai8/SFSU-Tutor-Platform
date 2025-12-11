@@ -30,13 +30,11 @@ function closeModal() { selectedMember.value = null; }
   <div class="about-page">
     <Nav />
 
-    <!-- Hero Section -->
     <section class="hero">
       <h1>Meet Our Team</h1>
       <div class="divider"><span>🐊</span></div>
     </section>
 
-    <!-- Team Section -->
     <section class="team">
       <h2>Our Developers</h2>
       <p class="subtitle">A dedicated team of SFSU Computer Science students building the future of peer tutoring</p>

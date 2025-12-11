@@ -1,41 +1,6 @@
 <script setup>
-import { ref } from 'vue';
 import DashBoardTutor from '../../cards/DashBoardTutor.vue';
 import Nav from '../../Nav.vue';
-import axios from 'axios';
-
-const loading = ref(false);
-
-const selectedTutor = ref(null);
-
-const updateRequestStatus = ({ request, action }) => {
-    const req = studentRequests.value.find(r => r.id === request.id);
-    if (req) {
-        req.status = action;
-    }
-};
-
-// Handler for when user submits request from profile page
-const handleProfileRequest = ({ tutor, message }) => {
-    const req = studentRequests.value.find(r => r.id === tutor.id);
-    if (req) {
-        req.status = 'pending';
-    }
-    // try {
-    //     await axios.post('/api/student/requests', {
-    //         tutorId: tutor.id,
-    //         message: message
-    //     });
-    // } catch (err) {
-    //     console.error("Error submitting request:", err);
-    // } finally {
-    //     loading.value = false;
-    // }
-};
-
-const viewTutorProfile = (tutor) => {
-    selectedTutor.value = tutor;
-};
 </script>
 
 <template>
@@ -62,7 +27,6 @@ const viewTutorProfile = (tutor) => {
 .main-content {
     flex: 1;
     display: flex;
-    gap: 0;
     background-color: white;
 }
 
@@ -73,6 +37,7 @@ const viewTutorProfile = (tutor) => {
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 12px;
     height: calc(100vh - 80px);
 }
 

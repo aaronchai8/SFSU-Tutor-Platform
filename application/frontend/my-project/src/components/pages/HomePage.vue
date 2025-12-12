@@ -1,17 +1,19 @@
 <script setup>
-    import Nav from '../Nav.vue';
-    import HeroCard from '../cards/HeroCard.vue';
+import Nav from '../Nav.vue';
+import HeroCard from '../cards/HeroCard.vue';
+import HowItWorks from '../cards/HowItWorks.vue';
+import PopularSubjects from '../cards/PopularSubjects.vue';
+import Footer from '../cards/Footer.vue';
+
 </script>
 
 <template>
-    <Nav />
-    <div class="hero-section">
-        <HeroCard />
-    </div>
-    <div class="about-section">
-    </div>
+  <Nav />
+  <HeroCard />
+  <PopularSubjects />
+  <HowItWorks />
+  <Footer />
+
 </template>
 
-<style scoped>
-
-</style>
+<style scoped></style>

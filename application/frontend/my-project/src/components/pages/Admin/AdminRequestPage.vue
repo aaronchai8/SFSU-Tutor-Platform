@@ -1,13 +1,44 @@
 <script setup>
 import Nav from '../../Nav.vue';
 import AdminUserSideDashboard from '../../SideComponents/AdminUserSideDashboard.vue';
+import { ref } from 'vue';
+import axios from 'axios';
+import { onMounted } from 'vue';
 
-// dummy info list, will replace with backend data later 
-// to test the "no requests" message, set this to: const requests = [];
-const requests = [
-  { id: 1, name: "John Doe" },
-  { id: 2, name: "Alice Lee" }
-];
+const requests = ref([]);
+const loading = ref(true);
+const error = ref(null);
+
+const fetchRequests = async () => {
+    try {
+        const response = await axios.get('/api/admin/requests');
+        requests.value = response.data;
+    } catch (err) {
+        console.error("Error fetching requests:");
+        error.value = 'Failed to load requests.';
+    } finally {
+        loading.value = false;
+    }
+};
+
+const acceptRequest = async (requestId) => {
+    try {
+        await axios.post(`/api/admin/requests/${requestId}/accept`);
+    } catch (err) {
+        console.error("Error accepting request:", err);
+    }
+};
+
+const denyRequest = async (requestId) => {
+    try {
+        await axios.post(`/api/admin/requests/${requestId}/deny`);
+    } catch (err) {
+        console.error("Error denying request:", err);
+    }
+};
+
+onMounted(fetchRequests);
+              
 </script>
 
 <template>
@@ -15,8 +46,6 @@ const requests = [
     <Nav />
 
     <div class="admin-layout">
-      <!-- left admin sidebar -->
-      <AdminUserSideDashboard />
 
       <!-- admin requests content -->
       <div class="admin-dashboard">
@@ -56,8 +85,8 @@ const requests = [
               </div>
 
               <div class="actions">
-                <button class="btn-accept">Accept</button>
-                <button class="btn-deny">Deny</button>
+                <button class="btn-accept" @click="acceptRequest">Accept</button>
+                <button class="btn-deny" @click ="denyRequest">Deny</button>
               </div>
             </div>
 
@@ -84,11 +113,9 @@ const requests = [
 <style scoped>
 
 .admin-layout {
-  display: grid;
-  grid-template-columns: 130px 1fr;
-  background-color: #f4f4f4;
-  padding: 16px;
-  min-height: calc(100vh - 80px);
+  display: flex;
+  padding: 20px;
+  height: calc(90vh - 90px);
   gap: 20px;
 }
 
@@ -96,6 +123,7 @@ const requests = [
   display: flex;
   flex-direction: column;
   gap: 20px;
+  flex: 1;
 }
 
 .page-title {
@@ -106,8 +134,8 @@ const requests = [
 }
 
 .request-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 20px;
 }
 
@@ -120,6 +148,8 @@ const requests = [
   flex-direction: column;
   gap: 8px;
   font-weight: 600;
+  flex: 1 1 380px;
+  max-width: 480px;
 }
 
 .request-header {
@@ -185,7 +215,6 @@ const requests = [
   font-size: 15px;
   font-weight: 600;
 }
-
 
 .empty-state {
   text-align: center;

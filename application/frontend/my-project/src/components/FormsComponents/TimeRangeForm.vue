@@ -2,23 +2,47 @@
     <div class="field">
         <label for="availability">Availability</label>
         
-        <!-- Days Selection -->
-        <div class="days-selection">
-            <label class="days-label">Days of Week</label>
-            <div class="days-checkboxes">
-                <div 
-                    v-for="day in daysOfWeek" 
-                    :key="day.value"
-                    class="day-checkbox"
-                    :class="{ active: selectedDays.includes(day.value) }"
-                    @click="toggleDay(day.value)"
-                >
-                    <span class="checkbox-label">{{ day.label }}</span>
+        <!-- Days Input with Dropdown -->
+        <div class="days-input-container">
+            <label for="days-input" class="days-label">Days of Week</label>
+            <div class="days-dropdown-wrapper">
+                <div class="days-input-wrapper" @click="toggleDropdown">
+                    <input
+                        id="days-input"
+                        type="text"
+                        :value="daysInput"
+                        @input="handleDaysInput"
+                        @focus="showDropdown = true"
+                        placeholder="Select days or type to search"
+                        class="days-input"
+                    />
+                    <span class="dropdown-arrow" :class="{ open: showDropdown }">▼</span>
+                </div>
+                <div v-if="showDropdown" class="days-dropdown" @click.stop>
+                    <div 
+                        v-for="day in daysOfWeek" 
+                        :key="day.value"
+                        class="dropdown-option"
+                        :class="{ selected: isDaySelected(day.value) }"
+                        @click="toggleDaySelection(day.value)"
+                    >
+                        <span class="checkbox-icon">{{ isDaySelected(day.value) ? '✓' : '' }}</span>
+                        <span>{{ day.label }}</span>
+                    </div>
                 </div>
             </div>
+            <div v-if="selectedDaysList.length > 0" class="selected-days-display">
+                <span 
+                    v-for="day in selectedDaysList" 
+                    :key="day"
+                    class="selected-day-tag"
+                    @click="removeDay(day)"
+                >
+                    {{ day }} ×
+                </span>
+            </div>
+            <p class="days-hint">Click to select days from dropdown or type to search</p>
         </div>
-
-        <!-- Selection Summary -->
 
         <!-- Time Range -->
         <div class="time-range-container">
@@ -32,7 +56,7 @@
                     class="time-input"
                 />
             </div>
-            <div class="time-separator">–</div>
+            <span class="time-separator">-</span>
             <div class="time-input-group">
                 <label for="end-time" class="time-label">End Time</label>
                 <input
@@ -48,7 +72,7 @@
 </template>
 
 <script setup>
-import { ref, watch, computed } from 'vue';
+import { ref, watch, computed, onMounted, onUnmounted } from 'vue';
 
 const props = defineProps({
     modelValue: {
@@ -59,66 +83,39 @@ const props = defineProps({
 
 const emit = defineEmits(['update:modelValue']);
 
-// Days of the week
+// Days of the week options
 const daysOfWeek = [
-    { value: 'Mon', label: 'Mon' },
-    { value: 'Tue', label: 'Tue' },
-    { value: 'Wed', label: 'Wed' },
-    { value: 'Thu', label: 'Thu' },
-    { value: 'Fri', label: 'Fri' },
-    { value: 'Sat', label: 'Sat' },
-    { value: 'Sun', label: 'Sun' }
+    { value: 'Mon', label: 'Monday' },
+    { value: 'Tue', label: 'Tuesday' },
+    { value: 'Wed', label: 'Wednesday' },
+    { value: 'Thu', label: 'Thursday' },
+    { value: 'Fri', label: 'Friday' },
+    { value: 'Sat', label: 'Saturday' },
+    { value: 'Sun', label: 'Sunday' }
 ];
 
-// Format time for display (24h to 12h format)
-const formatTime = (time) => {
-    if (!time) return '';
-    const [hours, minutes] = time.split(':');
-    const hour = parseInt(hours);
-    const ampm = hour >= 12 ? 'PM' : 'AM';
-    const displayHour = hour % 12 || 12;
-    return `${displayHour}:${minutes} ${ampm}`;
-};
+const showDropdown = ref(false);
+const selectedDaysList = ref([]);
 
 // Parse the modelValue to extract days, start and end times
 // Format: "Mon,Wed:09:00-17:00" or "Mon,Wed,Fri" or "09:00-17:00" (backward compatible)
 const parseAvailability = (value) => {
     if (!value || value === '') {
-        return { days: [], start: '', end: '' };
+        return { days: '', start: '', end: '' };
     }
     
-    let days = [];
+    let days = '';
     let start = '';
     let end = '';
     
     // Check for colon separator between days and time
     if (value.includes(':')) {
-        const parts = value.split(':');
-        const daysPart = parts[0];
-        // Join remaining parts in case time somehow has colon (though HH:mm format is handled by split)
-        // Actually for HH:mm, split(':') would split the time too. 
-        // Example: Mon:09:00-17:00 -> parts=["Mon", "09", "00-17", "00"]
-        // We need to be careful.
-        
-        // Better approach: Find first colon that separates days from time
-        // Days part usually doesn't have numbers. Time part starts with numbers.
-        // But let's stick to the previous logic but relaxed.
-        
-        // If we assume days don't contain colon, and time might.
-        // But wait, "09:00" contains colon.
-        // "Mon,Wed:09:00-17:00"
-        // split(':') -> ["Mon,Wed", "09", "00-17", "00"]
-        
-        // We should find the index of the first colon that is likely the separator.
-        // The separator colon usually follows letters and precedes numbers.
-        
-        // Let's use a regex to find the separator colon
-        const match = value.match(/^([A-Za-z,]+):/);
+        const match = value.match(/^([A-Za-z,\s]+):/);
         if (match) {
             const daysPart = match[1];
             const timePart = value.substring(match[0].length);
             
-            days = daysPart.split(',').filter(d => d.trim() !== '');
+            days = daysPart.trim();
             
             if (timePart && timePart.includes('-')) {
                 const timeParts = timePart.split('-');
@@ -129,9 +126,9 @@ const parseAvailability = (value) => {
             }
         } else {
             // Maybe it's just days?
-             if (!value.includes('-') && !value.match(/\d/)) {
-                 days = value.split(',').filter(d => d.trim() !== '');
-             }
+            if (!value.includes('-') && !value.match(/\d/)) {
+                days = value.trim();
+            }
         }
     } else {
         // No colon
@@ -145,7 +142,7 @@ const parseAvailability = (value) => {
         } else {
             // Likely just days: Mon,Wed,Fri
             if (!value.match(/\d/)) {
-                days = value.split(',').filter(d => d.trim() !== '');
+                days = value.trim();
             }
         }
     }
@@ -154,17 +151,38 @@ const parseAvailability = (value) => {
 };
 
 const availability = computed(() => parseAvailability(props.modelValue));
-const selectedDays = ref([...availability.value.days]);
+const daysInput = ref(availability.value.days);
 const startTime = ref(availability.value.start);
 const endTime = ref(availability.value.end);
+
+// Initialize selected days from modelValue
+const initializeSelectedDays = () => {
+    const parsed = parseAvailability(props.modelValue);
+    if (parsed.days) {
+        selectedDaysList.value = parsed.days.split(',').map(d => d.trim()).filter(d => d);
+        daysInput.value = selectedDaysList.value.join(', ');
+    } else {
+        selectedDaysList.value = [];
+        daysInput.value = '';
+    }
+};
+
+// Initialize on mount
+initializeSelectedDays();
 
 // Watch for external changes to modelValue
 watch(() => props.modelValue, (newValue) => {
     const parsed = parseAvailability(newValue);
     
     // Only update if different to avoid unnecessary updates/resets
-    if (JSON.stringify(selectedDays.value) !== JSON.stringify(parsed.days)) {
-        selectedDays.value = [...parsed.days];
+    if (daysInput.value !== parsed.days) {
+        if (parsed.days) {
+            selectedDaysList.value = parsed.days.split(',').map(d => d.trim()).filter(d => d);
+            daysInput.value = selectedDaysList.value.join(', ');
+        } else {
+            selectedDaysList.value = [];
+            daysInput.value = '';
+        }
     }
     if (startTime.value !== parsed.start) {
         startTime.value = parsed.start;
@@ -174,14 +192,66 @@ watch(() => props.modelValue, (newValue) => {
     }
 });
 
-const toggleDay = (day) => {
-    if (selectedDays.value.includes(day)) {
-        selectedDays.value = selectedDays.value.filter(d => d !== day);
+const toggleDropdown = () => {
+    showDropdown.value = !showDropdown.value;
+};
+
+const isDaySelected = (day) => {
+    return selectedDaysList.value.includes(day);
+};
+
+const toggleDaySelection = (day) => {
+    if (isDaySelected(day)) {
+        selectedDaysList.value = selectedDaysList.value.filter(d => d !== day);
     } else {
-        selectedDays.value.push(day);
+        selectedDaysList.value.push(day);
     }
+    daysInput.value = selectedDaysList.value.join(', ');
+    updateModelValue();
+    
+    // Close dropdown after selection
+    setTimeout(() => {
+        showDropdown.value = false;
+    }, 200);
+};
+
+const removeDay = (day) => {
+    selectedDaysList.value = selectedDaysList.value.filter(d => d !== day);
+    daysInput.value = selectedDaysList.value.join(', ');
     updateModelValue();
 };
+
+const handleDaysInput = (event) => {
+    // Allow manual input but also parse it
+    const inputValue = event.target.value;
+    daysInput.value = inputValue;
+    
+    // Try to parse comma-separated days
+    const days = inputValue.split(',').map(d => d.trim()).filter(d => d);
+    const validDays = days.filter(d => daysOfWeek.some(opt => opt.value === d || opt.label.toLowerCase().includes(d.toLowerCase())));
+    
+    if (validDays.length > 0) {
+        selectedDaysList.value = validDays;
+    }
+    
+    updateModelValue();
+};
+
+// Close dropdown when clicking outside
+const handleClickOutside = (event) => {
+    if (!event.target.closest('.days-dropdown-wrapper')) {
+        showDropdown.value = false;
+    }
+};
+
+// Add click outside listener
+onMounted(() => {
+    document.addEventListener('click', handleClickOutside);
+});
+
+onUnmounted(() => {
+    document.removeEventListener('click', handleClickOutside);
+});
 
 const handleStartTimeChange = (event) => {
     startTime.value = event.target.value;
@@ -194,22 +264,25 @@ const handleEndTimeChange = (event) => {
 };
 
 const updateModelValue = () => {
+    const daysStr = selectedDaysList.value.length > 0 
+        ? selectedDaysList.value.join(',') 
+        : daysInput.value.trim();
+    
     if (startTime.value && endTime.value) {
         // Both times are set
-        const daysStr = selectedDays.value.length > 0 ? selectedDays.value.join(',') + ':' : '';
-        emit('update:modelValue', `${daysStr}${startTime.value}-${endTime.value}`);
-    } else if (selectedDays.value.length > 0 && !startTime.value && !endTime.value) {
-        // Only days selected, no times
-        emit('update:modelValue', selectedDays.value.join(','));
-    } else if (selectedDays.value.length > 0 && (startTime.value || endTime.value)) {
-        // Days selected with partial time - emit with colon format
-        const daysStr = selectedDays.value.join(',') + ':';
-        emit('update:modelValue', `${daysStr}${startTime.value || ''}-${endTime.value || ''}`);
-    } else if (!selectedDays.value.length && (startTime.value || endTime.value)) {
+        const daysPart = daysStr ? daysStr + ':' : '';
+        emit('update:modelValue', `${daysPart}${startTime.value}-${endTime.value}`);
+    } else if (daysStr && !startTime.value && !endTime.value) {
+        // Only days entered, no times
+        emit('update:modelValue', daysStr);
+    } else if (daysStr && (startTime.value || endTime.value)) {
+        // Days entered with partial time - emit with colon format
+        emit('update:modelValue', `${daysStr}:${startTime.value || ''}-${endTime.value || ''}`);
+    } else if (!daysStr && (startTime.value || endTime.value)) {
         // No days, but has time
         emit('update:modelValue', `${startTime.value || ''}-${endTime.value || ''}`);
     } else {
-        // Nothing selected
+        // Nothing entered
         emit('update:modelValue', '');
     }
 };
@@ -219,7 +292,7 @@ const updateModelValue = () => {
 .field {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
     width: 400px;
 }
 
@@ -245,8 +318,8 @@ label {
 
 .time-label {
     font-size: 14px;
-    font-weight: 500;
-    color: #666;
+    font-weight: 600;
+    color: #253D2C;
 }
 
 .time-input {
@@ -276,7 +349,6 @@ label {
     font-weight: 600;
     color: #253D2C;
     padding-bottom: 8px;
-    align-self: flex-end;
 }
 
 /* Selection Summary */
@@ -364,66 +436,141 @@ label {
     opacity: 1;
 }
 
-.days-selection {
+.days-input-container {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
     margin-bottom: 12px;
+    position: relative;
 }
 
 .days-label {
     font-size: 14px;
-    font-weight: 500;
-    color: #666;
+    font-weight: 600;
+    color: #253D2C;
 }
 
-.days-checkboxes {
+.days-dropdown-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.days-input-wrapper {
+    position: relative;
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
+    cursor: pointer;
+}
+
+.days-input {
+    width: 100%;
+    padding: 10px 35px 10px 10px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    font-family: inherit;
+    background-color: white;
+    transition: border-color 0.2s ease;
+    cursor: pointer;
+}
+
+.days-input:hover {
+    border-color: #253D2C;
+}
+
+.days-input:focus {
+    outline: none;
+    border-color: #253D2C;
+    box-shadow: 0 0 0 2px rgba(37, 61, 44, 0.1);
+}
+
+.dropdown-arrow {
+    position: absolute;
+    right: 12px;
+    font-size: 12px;
+    color: #666;
+    transition: transform 0.2s ease;
+    pointer-events: none;
+}
+
+.dropdown-arrow.open {
+    transform: rotate(180deg);
+}
+
+.days-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-top: 4px;
+    max-height: 200px;
+    overflow-y: auto;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+}
+
+.dropdown-option {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
     gap: 8px;
 }
 
-.day-checkbox {
+.dropdown-option:hover {
+    background-color: #F5F9F1;
+}
+
+.dropdown-option.selected {
+    background-color: #E8F5E9;
+    font-weight: 600;
+}
+
+.checkbox-icon {
+    width: 18px;
+    height: 18px;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 10px 16px;
-    border: 2px solid #ccc;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    background-color: white;
-    user-select: none;
-    min-width: 60px;
+    color: #253D2C;
+    font-weight: bold;
+    font-size: 14px;
 }
 
-.day-checkbox:hover {
-    border-color: #253D2C;
-    background-color: #F5F9F1;
-    transform: translateY(-2px);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+.selected-days-display {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
 }
 
-.day-checkbox.active {
-    border-color: #253D2C;
+.selected-day-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
     background-color: #253D2C;
     color: white;
-    transform: scale(1.05);
-    box-shadow: 0 2px 8px rgba(37, 61, 44, 0.3);
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
 }
 
-.day-checkbox.active:hover {
+.selected-day-tag:hover {
     background-color: #2E6F40;
-    border-color: #2E6F40;
+    transform: scale(1.05);
 }
 
-.checkbox-label {
-    font-size: 14px;
-    font-weight: 500;
-}
-
-.day-checkbox.active .checkbox-label {
-    color: white;
+.days-hint {
+    font-size: 12px;
+    color: #666;
+    margin: 0;
+    font-style: italic;
 }
 </style>
 

@@ -4,7 +4,7 @@ const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const router = express.Router();
 
-const db = require('../db'); // your MySQL pool/connection
+const db = require('../db'); 
 const { verifyToken } = require('../middleware/authMiddleware');
 
 const JWT_SECRET = process.env.JWT_SECRET;
@@ -53,19 +53,32 @@ router.post('/auth/register', async (req, res) => {
     const saltRounds = 10;
     const passwordHash = await bcrypt.hash(password, saltRounds);
 
-    // 4) Decide profile picture (avatar)
+    // 4) Profile picture
     const profilePic = avatar || 'default.png';
 
-    // 5) Insert into DB
+    // 5) Insert new user
     const [result] = await db.query(
       `INSERT INTO users (name, email, password_hash, role, profile_pic)
        VALUES (?, ?, ?, 'Student', ?)`,
       [name, email.toLowerCase(), passwordHash, profilePic]
     );
 
-    // 6) Respond success
+    // 6) Generate JWT token (immediately logs in the user)
+    const token = jwt.sign(
+      {
+        user_id: result.insertId,
+        role: 'Student',
+        name,
+        email: email.toLowerCase()
+      },
+      JWT_SECRET,
+      { expiresIn: JWT_EXPIRES_IN }
+    );
+
+    // 7) Send response with token + user
     return res.status(201).json({
       message: 'Account created successfully.',
+      token,
       user: {
         user_id: result.insertId,
         name,
@@ -74,11 +87,13 @@ router.post('/auth/register', async (req, res) => {
         profile_pic: profilePic
       }
     });
+
   } catch (err) {
     console.error('Error in /auth/register:', err);
     return res.status(500).json({ error: 'Internal server error.' });
   }
 });
+
 
 // =====================
 // POST /api/auth/login

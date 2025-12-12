@@ -24,7 +24,7 @@ defineProps({
   },
   rows: {
     type: Number,
-    default: 5
+    default: 3
   },
   modelValue: {
     type: String,
@@ -49,7 +49,7 @@ defineEmits(['update:modelValue'])
     }
 
     .notes-input {
-        width: 100%;
+        width: 420px;
         padding: 10px;
         border: 1px solid #ccc;
         border-radius: 8px;

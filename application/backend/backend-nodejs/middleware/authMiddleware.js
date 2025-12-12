@@ -29,7 +29,6 @@ function verifyToken(req, res, next) {
   }
 }
 
-// Optional: check that user has one of the allowed roles
 function requireRole(...allowedRoles) {
   return (req, res, next) => {
     if (!req.user) {

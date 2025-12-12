@@ -1,11 +1,8 @@
 <script setup>
 import { ref, onMounted } from 'vue';
-import Nav from '../../Nav.vue';
-import TutorUserSideDashboard from '../../SideComponents/TutorUserSideDashboard.vue';
 import TutorRequestList from '../../cards/RequestList/TutorRequestList.vue';
 import TutorPostsSection from '../../cards/TutorPostsSection.vue';
 
-// Mock data for tutor posts
 const tutorPosts = ref([
     {
         id: 1,
@@ -100,9 +97,7 @@ const requests = ref([
 const selectedPost = ref(tutorPosts.value.find(p => p.selected) || null);
 
 const handlePostSelected = (post) => {
-    // Unselect all posts
     tutorPosts.value.forEach(p => p.selected = false);
-    // Select the current post
     post.selected = true;
     selectedPost.value = post;
 };
@@ -160,13 +155,7 @@ const handleNewPostClick = () => {
 
 <template>
     <div class="tutor-dashboard">
-        <Nav />
         <div class="dashboard-container">
-            <!-- Left Sidebar -->
-            <TutorUserSideDashboard 
-                :posts="tutorPosts"
-                @post-selected="handlePostSelected"
-            />
 
             <!-- Main Content Area -->
             <div class="main-content">
@@ -176,7 +165,6 @@ const handleNewPostClick = () => {
                     @request-action="handleRequestAction"
                 />
 
-                <!-- Posts Section (Right) -->
                 <TutorPostsSection 
                     :selectedPost="selectedPost"
                     @create-post="handleCreatePost"
@@ -191,8 +179,6 @@ const handleNewPostClick = () => {
 <style scoped>
 .tutor-dashboard {
     height: calc(100vh - 80px);
-    
-    background-color: #f4f4f4;
 }
 
 .dashboard-container {

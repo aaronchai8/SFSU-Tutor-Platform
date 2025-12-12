@@ -13,23 +13,15 @@ const emit = defineEmits(["update-status", "view-profile"]);
 
 const activeTab = ref("all");
 
-// FILTERS
-const allTutors = computed(() => props.tutors.filter(t => t.status === "free"));
-const requestTutors = computed(() => props.tutors.filter(t => t.status !== "free"));
+const allTutors = computed(() => props.tutors.filter(t => t.status === "accepted" || t.status === "denied" || t.status === "pending"));
+const requestTutors = computed(() => props.tutors.filter(t => t.status === "pending"));
 
-// ACTION HANDLER
-const submitRequest = (tutor) => {
-    emit("update-status", { request: tutor, action: "pending" });
 
-    // auto-switch tab so user sees request animation
-    activeTab.value = "requests";
-};
 </script>
 
 <template>
     <div class="request-section">
 
-        <!-- HEADER -->
         <div class="request-header">
             <TutorSearchBar />
 
@@ -47,12 +39,11 @@ const submitRequest = (tutor) => {
                     :class="{ active: activeTab === 'requests' }"
                     @click="activeTab = 'requests'"
                 >
-                    Requests
+                    Pending
                 </button>
             </div>
         </div>
 
-        <!-- ALL TUTORS -->
         <div class="request-list">
             <TransitionGroup name="list" tag="div" style="display: contents;" v-if="activeTab === 'all'">
                 <div 
@@ -67,7 +58,9 @@ const submitRequest = (tutor) => {
                             <h3>{{ tutor.name }}</h3>
                         </div>
 
-                        <span class="request-status-badge free">Free</span>
+                        <span class="request-status-badge" :class="tutor.status">
+                            {{ tutor.status }}
+                        </span>
                     </div>
 
                     <div class="request-card-body">
@@ -75,19 +68,9 @@ const submitRequest = (tutor) => {
                         <p><strong>Location:</strong> {{ tutor.location }}</p>
                         <p class="request-date">{{ tutor.date }}</p>
                     </div>
-
-                    <div class="request-actions">
-                        <button 
-                            class="btn-accept"
-                            @click.stop="submitRequest(tutor)"
-                        >
-                            Submit Request
-                        </button>
-                    </div>
                 </div>
             </TransitionGroup>
 
-            <!-- REQUESTS TAB -->
             <TransitionGroup name="list" tag="div" style="display: contents;" v-if="activeTab === 'requests'">
                 <div 
                     v-for="tutor in requestTutors" 

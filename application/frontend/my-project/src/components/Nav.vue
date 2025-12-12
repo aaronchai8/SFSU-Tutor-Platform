@@ -1,31 +1,67 @@
 <script setup>
-const props = defineProps({
-  showAuthLinks: {
-    type: Boolean,
-    default: true
+import { ref, watchEffect, computed } from 'vue'
+import { useAuth } from '../composables/useAuth.js'
+import { useRouter } from 'vue-router'
+
+const { logout, user } = useAuth()
+const router = useRouter()
+
+const userName = ref('')
+const userAvatar = ref('/public/default.png')
+const userRole = ref('')
+
+watchEffect(() => {
+  if (user.value) {
+    console.log('User:', user.value)
+    userRole.value = user.value.role
+    userName.value = user.value.name
+    userAvatar.value = `/${user.value.profile_pic}` || '/public/default.png'
+  } else {
+    userName.value = ''
+    userAvatar.value = '/public/default.png'
   }
 })
+
+const useRoleRoute = computed(() => {
+  const role = userRole.value.toLowerCase()
+  switch (role) {
+    case 'tutor':
+      return '/tutor/page'
+    case 'admin':
+      return '/admin/page'
+    case 'student':
+      return '/student/page'
+    default:
+      return '/'
+  }
+})
+
+function handleLogout() {
+  logout()
+}
 </script>
 
 <template>
   <nav class="NavigationApp">
     <router-link to="/" class="app-logo">
       <img src="../../../public/alligator-head.png" alt="EduGator Logo" class="logo-img" />
+      <h1>EduGator</h1>
     </router-link>
-    <router-link to="/" class="app-title">EduGator</router-link>
 
-    <div class="nav-links" v-if="showAuthLinks">
+    <div class="nav-links">
       <router-link to="/apply" class="nav-link">Apply</router-link>
-      <router-link to="/find-tutor" class="nav-link">Find Tutor</router-link>
-      <router-link to="/register" class="nav-link">Sign Up</router-link>
-      <router-link to="/login" class="nav-link">Login</router-link>
-      <router-link to="/profile" class="user-avatar">
-        <img src="../../../public/boy2.png" alt="User avatar" />
-      </router-link>
-    </div>
+      <router-link to="/search" class="nav-link">Find Tutor</router-link>
 
-    <div class="nav-links" v-else>
-      <router-link to="/logout" class="nav-link">Sign Out</router-link>
+      <router-link v-if="!userName" to="/register" class="nav-link">Sign Up</router-link>
+      <router-link v-if="!userName" to="/login" class="nav-link">Login</router-link>
+
+      <div v-if="userName" class="user-section">
+        <button @click="handleLogout" class="nav-link logout-btn">Sign Out</button>
+        <router-link :to="useRoleRoute" class="user-avatar">
+          <span class="greeting">Hi, {{ userName }}</span>
+          <img :src="userAvatar" alt="User avatar" />
+        </router-link>
+      </div>
     </div>
   </nav>
 </template>
@@ -45,25 +81,21 @@ const props = defineProps({
   gap: 10px;
 }
 
-/* logo styling */
 .app-logo {
   display: inline-flex;
-  width: 30px;
-  height: px;
-  display: flex;
   align-items: center;
   text-decoration: none;
 }
 
 .logo-img {
-  width: 80px; /* doubled from 60px */
+  width: 80px;
   height: auto;
   transition: transform 0.2s ease;
 }
 
-.app-title {
+.app-logo {
   margin-left: 30px;
-  font-size: 30px;
+  font-size: 20px;
   font-weight: 800;
   text-decoration: none;
   color: inherit;
@@ -71,35 +103,21 @@ const props = defineProps({
   height: auto;
 }
 
-.app-logo, 
-.app-title {
-  display: inline-flex;
-  align-items: center;
-  margin-right: 10px; /* small space between logo and title */
-}
-
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  margin-left: auto;             /* pushes links to the right */
-}
-
-/* link styling */
-.nav-link {
-  color: #ecf8e0;
-  text-decoration: none;
+.greeting {
+  margin-right: 8px;
   font-weight: 700;
   font-size: 18px;
-  letter-spacing: 0.3px;
-  transition: color 0.2s ease, transform 0.1s ease;
-}
-.nav-link:hover {
-  opacity: 0.8;
+  color: #ecf8e0;
+  white-space: nowrap;
 }
 
-/* avatar circle style */
+.user-avatar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
 .user-avatar img {
   width: 46px;
   height: 46px;
@@ -108,8 +126,42 @@ const props = defineProps({
   object-fit: cover;
   transition: box-shadow 0.2s ease;
 }
+
 .user-avatar img:hover {
   box-shadow: 0 0 6px #ecf8e0aa;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-left: auto;
+}
+
+.nav-link {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 18px;
+  color: #ecf8e0;
+  text-decoration: none;
+  padding: 0;
+  transition: opacity 0.2s ease;
+}
+
+.nav-link:hover {
+  opacity: 0.8;
+}
+
+.logout-btn {
+  margin-left: 12px;
+}
+
+.user-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 @media (max-width: 720px) {

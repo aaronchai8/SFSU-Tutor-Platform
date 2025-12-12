@@ -1,51 +1,95 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomePage from '../src/components/pages/HomePage.vue'
-import PageStudFindTutor from '../src/components/pages/Student/PageStudFindTutor.vue'
 import LoginPage from '../src/components/pages/SignUp/LoginPage.vue'
 import RegisterPage from '../src/components/pages/SignUp/RegisterPage.vue'
-import TutorDashboard from '../src/components/pages/Tutor/TutorDashboard.vue'
+import TutorPage from '../src/components/pages/Tutor/TutorPage.vue'
 import AdminRequestPage from '../src/components/pages/Admin/AdminRequestPage.vue'
 import ApplyPage from '../src/components/pages/ApplyPage.vue'
-import CompletedSession from '../src/components/pages/Sessions/CompletedSession.vue'
-import ActiveSession from '../src/components/pages/Sessions/ActiveSession.vue'
+import StudentPage from '../src/components/pages/Student/StudentPage.vue'
+import ActiveSessions from '../src/components/pages/Sessions/ActiveSession.vue'
+import CompletedSessions from '../src/components/pages/Sessions/CompletedSession.vue'
+import SearchMain from '../src/components/pages/NonUsers/NewUser.vue'
+import AboutPage from '../src/components/pages/AboutPage.vue'
 
 const routes = [
   { path: '/', name: 'home', component: HomePage },
-  { path: '/find-tutor', name: 'findTutor', component: PageStudFindTutor },
+  { path: '/about', name: 'about', component: AboutPage },
+
   { path: '/login', name: 'login', component: LoginPage },
   { path: '/register', name: 'register', component: RegisterPage },
-  { path: '/logout', name: 'logout', redirect: '/' },
-  { path: '/tutor/dashboard', name: 'tutorDashboard', component: TutorDashboard },
-  { path: '/admin-request', name: 'adminRequest', component: AdminRequestPage },
-  { path: '/apply', name: 'ApplyTutor', component: ApplyPage },
-  { path: '/sessions/completed', name: 'completedSessions', component: CompletedSession },
-  { path: '/sessions/active', name: 'activeSessions', component: ActiveSession }
+  { path: '/search', name: 'searchmain', component: SearchMain },
+
+  // Protects student page
+  { 
+    path: '/student/page', 
+    name: 'studentpage', 
+    component: StudentPage,
+    meta: { requiresAuth: true }
+  },
+
+  // Protects tutor page
+  { 
+    path: '/tutor/page', 
+    name: 'tutorpage', 
+    component: TutorPage, 
+    meta: { requiresAuth: true, roles: ['tutor'] } 
+  },
+
+  // Protect admin page
+  { 
+    path: '/admin/page', 
+    name: 'adminpage', 
+    component: AdminRequestPage,
+    meta: { requiresAuth: true, roles: ['admin'] }
+  },
+
+  // Apply page (student only)
+  { 
+    path: '/apply', 
+    name: 'ApplyTutor', 
+    component: ApplyPage, 
+    meta: { requiresAuth: true, roles: ['student'] } 
+  },
+  
+    // Sessions (UNPROTECTED for now)
+  { path: '/sessions/active', name: 'activesessions', component: ActiveSessions },
+  { path: '/sessions/completed', name: 'completedsessions', component: CompletedSessions }
 ]
 
-
-const router = createRouter({
+export const routerOptions = {
   history: createWebHistory(),
   routes
-})
+}
 
+const router = createRouter(routerOptions)
 
-//protect routes that require authentication
+// Route protection logic
 router.beforeEach((to, from, next) => {
   const token = localStorage.getItem('token')
+  const role = (localStorage.getItem('role') || 'student').toLowerCase()
   const isAuthenticated = !!token
 
-  // If accessing login or register page and already logged in, redirect to home page
+  // Cannot access login/register if already logged in
   if ((to.name === 'login' || to.name === 'register') && isAuthenticated) {
-    next('/')
-    return
+    return next('/')
   }
 
- if (to.name === 'logout') {
+  // Logout handler
+  if (to.name === 'logout') {
     localStorage.removeItem('token')
-    next()
-    return
+    localStorage.removeItem('role')
+    return next('/login')
   }
- 
+
+  // Must be authenticated for restricted routes
+  if (to.meta.requiresAuth && !isAuthenticated) {
+    return next('/login')
+  }
+
+  // Must have correct role
+  if (to.meta.roles && !to.meta.roles.includes(role)) {
+    return next('/')
+  }
 
   next()
 })

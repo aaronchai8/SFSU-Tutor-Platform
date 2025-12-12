@@ -15,10 +15,13 @@ const getTutorPosts = async (searchQuery = "", sessionType = "", weekdayFilter =
   let query = `
     SELECT 
       tp.post_id AS id,
+      tp.tutor_id,
       u.name AS tutor_name,
+      u.email AS tutor_email,
       u.profile_pic AS image,
       CONCAT(tp.department, ' ', tp.course_no) AS subject,
       tp.professor,
+      tp.description,
       tp.location,
       tp.start_date,
       tp.end_date,
@@ -54,9 +57,16 @@ const getTutorPosts = async (searchQuery = "", sessionType = "", weekdayFilter =
     params.push(sessionType);
   }
 
-  // Weekday filter
+  // Weekday filter must use EXISTS to filter posts but still get all schedule rows
   if (weekdayFilter) {
-    query += ` AND s.weekday = ?`;
+    query += `
+      AND EXISTS (
+        SELECT 1 
+        FROM schedule s2 
+        WHERE s2.post_id = tp.post_id 
+          AND s2.weekday = ?
+      )
+    `;
     params.push(weekdayFilter);
   }
 
@@ -73,10 +83,13 @@ const getTutorPosts = async (searchQuery = "", sessionType = "", weekdayFilter =
 
       postsMap[row.id] = {
         id: row.id,
+        tutor_id: row.tutor_id,
         tutor_name: row.tutor_name,
+        email: row.tutor_email,
         image: row.image || "/public/default.png",
         subject: row.subject,
         professor: row.professor,
+        description: row.description,
         location: row.location || "TBD",
         session_type: row.session_type || "TBD",
         schedule: [],
@@ -93,6 +106,7 @@ const getTutorPosts = async (searchQuery = "", sessionType = "", weekdayFilter =
 
   return Object.values(postsMap);
 };
+
 
 // Routes
 router.get("/tutors", async (req, res) => {

@@ -1,43 +1,43 @@
 <script setup>
 import { ref } from 'vue';
-import { useRouter } from 'vue-router';
 import SideDashboardButton from '../buttons/SideDashboard.vue';
+import { useAuth } from '../../composables/useAuth.js';
 
-const router = useRouter();
-const activeButton = ref('dashboard'); // Track which button is active
+const {user} = useAuth();
+const activeButton = ref('status');
+const userPfp = ref('');
+
+const emit = defineEmits(['select-view']);
 
 const setActive = (buttonName) => {
   activeButton.value = buttonName;
+  let viewMap = {
+    status: 'Status',
+    active: 'Active',
+    complete: 'Completed'
+  };
+  if (viewMap[buttonName]) {
+    emit('select-view', viewMap[buttonName]);
+  }
 };
 
-const navigateToTutor = () => {
-  router.push('/tutor/dashboard');
-};
+if (user.value && user.value.profile_pic) {
+  userPfp.value = `/${user.value.profile_pic}`;
+}
 
-const navigateToCompletedSessions = () => {
-  setActive('complete');
-  router.push('/sessions/completed');
-};
+
 </script>
 
 <template>
   <nav class="UserSideDashboardApp">
-    <img src="/boy.png"/>
+    <img :src="userPfp" />
     <div class="role-selection">
       <SideDashboardButton 
-        imageSrc="/dashboard.png" 
-        :isActive="activeButton === 'dashboard'"
-        @click="setActive('dashboard')"
+        imageSrc="/dashboard.png"
+        :isActive="activeButton === 'status'"
+        @click="setActive('status')"
       >
-        Dashboard
-      </SideDashboardButton>
-      
-      <SideDashboardButton 
-        imageSrc="/inbox.png" 
-        :isActive="activeButton === 'inbox'"
-        @click="setActive('inbox')"
-      >
-        Inbox
+        Status
       </SideDashboardButton>
       
       <SideDashboardButton 
@@ -51,13 +51,14 @@ const navigateToCompletedSessions = () => {
       <SideDashboardButton 
         imageSrc="/complete.png" 
         :isActive="activeButton === 'complete'"
-        @click="navigateToCompletedSessions"
+        @click="setActive('complete')"
       >
         Completed Sessions
       </SideDashboardButton>
     </div>
   </nav>
 </template>
+
 
 <style scoped>
 .UserSideDashboardApp {

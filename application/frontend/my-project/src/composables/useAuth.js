@@ -54,28 +54,29 @@ export function useAuth() {
   }
 
   // Register
-  async function register(name, email, password) {
-    loading.value = true;
-    error.value = null;
+async function register(name, email, password, confirmPassword, avatar) {
+  loading.value = true
+  error.value = null
 
-    try {
-      const response = await apiRegister(name, email, password);
-      
-      // Save token and user data
-      token.value = response.token;
-      user.value = response.user;
-      
-      localStorage.setItem('token', response.token);
-      localStorage.setItem('user', JSON.stringify(response.user));
+  try {
+    const response = await apiRegister(name, email, password, confirmPassword, avatar)
 
-      return { success: true, data: response };
-    } catch (err) {
-      error.value = err.message || 'Registration failed';
-      return { success: false, error: err.message || 'Registration failed' };
-    } finally {
-      loading.value = false;
-    }
+    token.value = response.token
+    user.value = response.user
+
+    localStorage.setItem('token', response.token)
+    localStorage.setItem('user', JSON.stringify(response.user))
+
+    return { success: true, data: response }
+  } catch (err) {
+    error.value = err.message || 'Registration failed'
+    return { success: false, error: err.message || 'Registration failed' }
+  } finally {
+    loading.value = false
   }
+}
+
+
 
   // Logout
   function logout() {

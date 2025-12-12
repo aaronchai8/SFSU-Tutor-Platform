@@ -186,27 +186,6 @@ const displayPost = computed(() => {
                     </div>
                 </div>
 
-                <div v-else-if="displayPost" class="post-display">
-                    <div class="post-content">
-
-                        <div class="post-details">
-                            <h3>{{ displayPost.name || displayPost.subject }}</h3>
-                            <div class="post-info">
-                                <p><strong>Subject:</strong> {{ displayPost.subject }}</p>
-                                <p><strong>Professor:</strong> {{ displayPost.professor }}</p>
-                                <p><strong>Availability:</strong> {{ formatTimeRange(displayPost.availability) }}</p>
-                                <p v-if="displayPost.notes"><strong>Notes:</strong> {{ displayPost.notes }}</p>
-                                <p class="post-status">
-                                    <strong>Status:&nbsp;</strong> 
-                                    <span :class="displayPost.status.toLowerCase()">
-                                        {{ displayPost.status }}
-                                    </span>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
                 <div v-else class="empty-state">
                     <p>Select a post from the sidebar or create a new post</p>
                 </div>

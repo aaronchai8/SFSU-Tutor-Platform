@@ -146,10 +146,7 @@ const handleNewPostClick = () => {
 <template>
     <div class="tutor-dashboard">
         <div class="dashboard-container">
-
-            <!-- Main Content Area -->
             <div class="main-content">
-                <!-- Request Section (Left) -->
                 <TutorRequestList 
                     :requests="requests"
                     @request-action="handleRequestAction"

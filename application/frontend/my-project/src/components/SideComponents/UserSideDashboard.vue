@@ -33,7 +33,7 @@ if (user.value && user.value.profile_pic) {
     <img :src="userPfp" />
     <div class="role-selection">
       <SideDashboardButton 
-        imageSrc="/dashboard.png"
+        imageSrc="/loading.png"
         :isActive="activeButton === 'status'"
         @click="setActive('status')"
       >

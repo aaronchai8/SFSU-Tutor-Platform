@@ -552,10 +552,11 @@ const canSendMessage = computed(() => {
 <style scoped>
 .active-sessions-page {
   height: calc(90vh - 80px);
+  padding-left: 16px;
 }
 
 .page-header {
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 
 .page-header h1 {
@@ -687,7 +688,6 @@ const canSendMessage = computed(() => {
 
 .session-card:hover {
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-  transform: translateY(-2px);
 }
 
 .session-card.selected {
@@ -979,16 +979,6 @@ const canSendMessage = computed(() => {
   border-radius: 6px;
   text-align: center;
   font-weight: 500;
-}
-
-@media (max-width: 1024px) {
-  .active-sessions-grid.detail-open {
-    grid-template-columns: 1fr;
-  }
-  .detail-panel {
-    position: relative;
-    top: 0;
-  }
 }
 
 .main-content {

@@ -9,6 +9,7 @@ const router = useRouter()
 const userName = ref('')
 const userAvatar = ref('/public/default.png')
 const userRole = ref('')
+const showDropdown = ref(false)
 
 watchEffect(() => {
   if (user.value) {
@@ -22,19 +23,33 @@ watchEffect(() => {
   }
 })
 
-const useRoleRoute = computed(() => {
-  const role = userRole.value.toLowerCase()
-  switch (role) {
-    case 'tutor':
-      return '/tutor/page'
-    case 'admin':
-      return '/admin/page'
-    case 'student':
-      return '/student/page'
-    default:
-      return '/'
+const dashboardOptions = computed(() => {
+  const role = userRole.value?.toLowerCase()
+  if (role === 'tutor') {
+    return [
+      { label: 'Tutor Dashboard', route: '/tutor/page' },
+      { label: 'Student Dashboard', route: '/student/page' }
+    ]
   }
+
+  if (role === 'student') {
+    return [
+      { label: 'Student Dashboard', route: '/student/page' }
+    ]
+  }
+
+  if (role === 'admin') {
+    return [
+      { label: 'Admin Dashboard', route: '/admin/page' }
+    ]
+  }
+
+  return []
 })
+
+function toggleDropdown() {
+  showDropdown.value = !showDropdown.value
+}
 
 function handleLogout() {
   logout()
@@ -48,19 +63,36 @@ function handleLogout() {
       <h1>EduGator</h1>
     </router-link>
 
+    <p>SFSU Software Engineering Project CSC 648-848, Fall 2025. For Demonstration Only</p>
     <div class="nav-links">
       <router-link to="/apply" class="nav-link">Apply</router-link>
       <router-link to="/search" class="nav-link">Find Tutor</router-link>
 
       <router-link v-if="!userName" to="/register" class="nav-link">Sign Up</router-link>
       <router-link v-if="!userName" to="/login" class="nav-link">Login</router-link>
+      <div class="dashboard-container" v-if="userName">
+        <button class="nav-link" @click="toggleDropdown">
+          Dashboard
+        </button>
+
+        <div v-if="showDropdown" class="dashboard-menu">
+          <button
+            v-for="option in dashboardOptions"
+            :key="option.route"
+            class="dropdown-item"
+            @click="router.push(option.route); showDashboardMenu = false"
+          >
+            {{ option.label }}
+          </button>
+        </div>
+      </div>
 
       <div v-if="userName" class="user-section">
         <button @click="handleLogout" class="nav-link logout-btn">Sign Out</button>
-        <router-link :to="useRoleRoute" class="user-avatar">
+        <div class="user-avatar">
           <span class="greeting">Hi, {{ userName }}</span>
           <img :src="userAvatar" alt="User avatar" />
-        </router-link>
+        </div>
       </div>
     </div>
   </nav>
@@ -79,6 +111,13 @@ function handleLogout() {
   color: #ecf8e0;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
   gap: 10px;
+}
+
+.NavigationApp p {
+  margin: 0;
+  font-size: 12px;
+  color: #ecf8e0;
+  font-weight: 600;
 }
 
 .app-logo {
@@ -116,6 +155,38 @@ function handleLogout() {
   align-items: center;
   gap: 6px;
   text-decoration: none;
+}
+
+.dashboard-container {
+  position: relative;
+}
+
+.dashboard-menu {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  background: white;
+  color: #253D2C;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  width: 200px;
+  z-index: 1000;
+}
+
+.dropdown-item {
+  width: 100%;
+  font-weight: 600;
+  background: none;
+  border: none;
+  padding: 10px 16px;
+  text-align: left;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.dropdown-item:hover {
+  background: #ecf8e0;
 }
 
 .user-avatar img {

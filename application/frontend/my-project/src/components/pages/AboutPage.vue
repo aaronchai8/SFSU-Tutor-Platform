@@ -4,20 +4,20 @@ import Footer from '../cards/Footer.vue';
 import { ref } from 'vue';
 
 const teamMembers = [
-  { name: 'Aaron Chai', role: 'Developer', goal: 'Cybersecurity', email: 'achai@sfsu.edu', photo: '/team/aaron.jpg',
+  { name: 'Aaron Chai', role: 'Backend Lead', goal: 'Cybersecurity', email: 'achai@sfsu.edu', photo: '/team/aaron.jpg',
     bio: 'A CS student at SFSU. His goal is to work in Cybersecurity. Enjoys going out with friends and taking care of his guinea pigs.' },
-  { name: 'Doris Tsai', role: 'Developer', goal: 'Software Development', email: 'stsai@sfsu.edu', photo: '/team/doris.jpg',
+  { name: 'Doris Tsai', role: 'Backend', goal: 'Software Development', email: 'stsai@sfsu.edu', photo: '/team/doris.jpg',
     bio: 'A senior CS student at SFSU. She has a dog named Gordon who keeps her company.' },
-  { name: 'Gurtej Sangha', role: 'Developer', goal: 'Full Stack Developer', email: 'gsangha@sfsu.edu', photo: '/team/gurtej.jpg',
+  { name: 'Gurtej Sangha', role: 'Documentation/Developer', goal: 'Full Stack Developer', email: 'gsangha@sfsu.edu', photo: '/team/gurtej.jpg',
     bio: 'Passionate about sports, loves soccer and volleyball. Enjoys anime, guitar, and singing. Originally from India.' },
   { name: 'Ian Weng', role: 'Front-end Lead', goal: 'Front-end Development', email: 'ian921030@gmail.com', photo: '/team/ian.jpg',
     bio: 'A front-end engineer who loves technology. Enjoys creating beautiful UIs while continuously learning new technologies.',
     linkedin: 'https://www.linkedin.com/in/weng-li-en/', github: 'https://github.com/IannnWENG' },
-  { name: 'Marco Lee', role: 'Team Lead', goal: 'Software Engineering', email: 'mlee@sfsu.edu', photo: '/team/marco.jpg',
-    bio: 'Based in San Francisco, passionate about building innovative software solutions.' },
-  { name: 'Rafael Barajas', role: 'Developer', goal: 'AI Developer', email: 'rbarajasmendoza@mail.sfsu.edu', photo: '/team/rafael.jpg',
+  { name: 'Marco Lee', role: 'Team Lead', goal: 'Frontend Developer', email: 'mlee@sfsu.edu', photo: '/team/marco.jpg',
+    bio: 'Pursing in web development but interested in AI from my past experience' },
+  { name: 'Rafael Barajas', role: 'Documentation', goal: 'AI Developer', email: 'rbarajasmendoza@mail.sfsu.edu', photo: '/team/rafael.jpg',
     bio: 'Pursuing a career in AI. Loves Mexican food, nature, and playing guitars.' },
-  { name: 'Ryan Quach', role: 'Developer', goal: 'Software Development', email: 'rquach2@sfsu.edu', photo: '/team/ryan.jpg',
+  { name: 'Ryan Quach', role: 'Full Stack', goal: 'Software Development', email: 'rquach2@sfsu.edu', photo: '/team/ryan.jpg',
     bio: 'A CS student at SFSU, dedicated to learning and growing in software development.' }
 ];
 
@@ -48,7 +48,7 @@ function closeModal() { selectedMember.value = null; }
           <div class="info">
             <h3>{{ member.name }}</h3>
             <span class="badge">{{ member.role }}</span>
-            <p>{{ member.goal }}</p>
+            <p>Goal: {{ member.goal }}</p>
           </div>
         </div>
       </div>

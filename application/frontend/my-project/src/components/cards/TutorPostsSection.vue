@@ -46,19 +46,6 @@ const startCreate = () => {
     emit('new-post-click');
 };
 
-const startEdit = () => {
-    if (props.selectedPost) {
-        formData.value = {
-            subject: props.selectedPost.subject || '',
-            professor: props.selectedPost.professor || '',
-            availability: props.selectedPost.availability || '',
-            notes: props.selectedPost.notes || ''
-        };
-        isEditing.value = true;
-        isCreating.value = false;
-    }
-};
-
 const handleSubmit = () => {
     if (isCreating.value) {
         emit('create-post', { ...formData.value });
@@ -153,12 +140,13 @@ const displayPost = computed(() => {
         </div>
 
         <transition name="fade-slide" mode="out-in">
-            <div :key="displayPost ? 'post' : (isCreating || isEditing ? 'form' : 'empty')">
-                <!-- Form -->
-                <div v-if="isCreating || isEditing" class="post-form-container">
+            <div :key="displayPost ? 'post' : (isCreating ? 'form' : 'empty')">
+                
+                <!-- CREATE FORM ONLY -->
+                <div v-if="isCreating" class="post-form-container">
                     <div class="post-form">
                         <header class="form-header">
-                            <h3>{{ isCreating ? 'Create Post' : 'Edit Post' }}</h3>
+                            <h3>Create Post</h3>
                             <p class="sub">Describe your expertise and availability</p>
                         </header>
 
@@ -185,9 +173,10 @@ const displayPost = computed(() => {
                                 :modelValue="formData.availability"
                                 @update:modelValue="formData.availability = $event"
                             />
+
                             <div class="actions">
                                 <button type="submit" class="btn-submit">
-                                    {{ isCreating ? 'Submit Post' : 'Update Post' }}
+                                    Submit Post
                                 </button>
                                 <button type="button" class="btn-cancel" @click="handleCancel">
                                     Cancel
@@ -199,11 +188,7 @@ const displayPost = computed(() => {
 
                 <div v-else-if="displayPost" class="post-display">
                     <div class="post-content">
-                        <div class="post-header-actions">
-                            <button class="btn-edit" @click="startEdit">
-                                Edit Post
-                            </button>
-                        </div>
+
                         <div class="post-details">
                             <h3>{{ displayPost.name || displayPost.subject }}</h3>
                             <div class="post-info">
@@ -222,14 +207,15 @@ const displayPost = computed(() => {
                     </div>
                 </div>
 
-                <!-- Empty State -->
                 <div v-else class="empty-state">
                     <p>Select a post from the sidebar or create a new post</p>
                 </div>
+
             </div>
         </transition>
     </div>
 </template>
+
 
 <style scoped>
 .posts-section {

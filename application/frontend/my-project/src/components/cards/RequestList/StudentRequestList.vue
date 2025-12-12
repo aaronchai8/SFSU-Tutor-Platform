@@ -16,7 +16,6 @@ const activeTab = ref("all");
 const allTutors = computed(() => props.tutors.filter(t => t.status === "accepted" || t.status === "denied" || t.status === "pending"));
 const requestTutors = computed(() => props.tutors.filter(t => t.status === "pending"));
 
-
 </script>
 
 <template>

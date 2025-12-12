@@ -103,7 +103,7 @@ async function handleButtonClick() {
                 <p><strong>Schedule:</strong> {{ tutor.schedule }}</p>
 
                 <p>
-                    <strong>Notes:</strong> {{ tutor.notes }}
+                    <strong>Notes:</strong> {{ tutor.description }}
                 </p>
 
                 <button

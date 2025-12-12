@@ -92,6 +92,12 @@ export async function getCompletedSessions(params = {}) {
 // ==========================
 // Requests (student)
 // ==========================
+
+export async function getStudentRequests(status = null) {
+  const query = status ? `?status=${status}` : '';
+  return apiRequest(`/api/post-requests/student${query}`, { method: 'GET' });
+}
+
 export async function getPendingRequests() {
   return apiRequest('/api/requests/pending', { method: 'GET' });
 }

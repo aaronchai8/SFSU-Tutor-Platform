@@ -92,12 +92,33 @@ export async function getCompletedSessions(params = {}) {
 // ==========================
 // Requests (student)
 // ==========================
+
+export async function getStudentRequests(status = null) {
+  const query = status ? `?status=${status}` : '';
+  return apiRequest(`/api/post-requests/student${query}`, { method: 'GET' });
+}
+
 export async function getPendingRequests() {
   return apiRequest('/api/requests/pending', { method: 'GET' });
 }
 
 export async function getDeniedRequests() {
   return apiRequest('/api/requests/denied', { method: 'GET' });
+}
+
+// ==========================
+// Requests (tutor)
+// ==========================
+export async function getTutorRequests(status = null) {
+  const query = status ? `?status=${status}` : '';
+  return apiRequest(`/api/post-requests/tutor${query}`, { method: 'GET' });
+}
+
+export async function decidePostRequest(requestId, decision) {
+  return apiRequest(`/api/post-requests/${requestId}/decision`, {
+    method: 'PATCH',
+    body: { decision },
+  });
 }
 
 // ==========================

@@ -23,13 +23,6 @@ const handleAction = (request, action) => {
     emit('request-action', { request, action });
 };
 
-const statusUpdate = (requestId, newStatus) => {
-    const req = props.requests.find(r => r.id === requestId);
-    if (req) {
-        req.status = newStatus;
-    }
-};
-
 </script>
 
 <template>

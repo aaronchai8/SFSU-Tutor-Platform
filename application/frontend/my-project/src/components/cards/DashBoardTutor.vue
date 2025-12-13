@@ -202,8 +202,9 @@ const routeToAuth = (path) => {
 }
 .tutor-list {
   display: flex;
-  gap: 20px;
+  flex-direction: row;
   flex-wrap: wrap;
+  gap: 20px;
 }
 
 select {

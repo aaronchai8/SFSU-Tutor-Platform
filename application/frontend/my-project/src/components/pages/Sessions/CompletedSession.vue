@@ -285,17 +285,17 @@ const formatDate = (dateRangeStr) => {
 <style scoped>
 .completed-sessions-page {
     height: calc(90vh - 80px);
+    padding-left: 16px;
 }
 
 .page-header {
-    margin-bottom: 24px;
+    margin-bottom: 16px;
 }
 
 .page-header h1 {
     color: #253D2C;
     font-size: 32px;
     font-weight: 800;
-    margin: 0 0 8px 0;
 }
 
 .subtitle {
@@ -305,7 +305,6 @@ const formatDate = (dateRangeStr) => {
     margin: 0;
 }
 
-/* Filters Section */
 .filters-section {
     background-color: white;
     border-radius: 12px;
@@ -409,7 +408,6 @@ const formatDate = (dateRangeStr) => {
 
 .session-card:hover {
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-    transform: translateY(-2px);
 }
 
 .session-header {
@@ -432,14 +430,12 @@ const formatDate = (dateRangeStr) => {
     height: 56px;
     border-radius: 50%;
     object-fit: cover;
-    border: 3px solid #E8F5E9;
 }
 
 .tutor-details h3 {
     color: #253D2C;
     font-size: 18px;
     font-weight: 700;
-    margin: 0 0 6px 0;
 }
 
 .session-type-badge {
@@ -513,7 +509,7 @@ const formatDate = (dateRangeStr) => {
 
 .main-content {
     flex: 1;
-    padding: 30px 40px;
+    overflow-x: hidden;
 }
 
 </style>

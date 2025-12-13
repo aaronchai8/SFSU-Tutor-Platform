@@ -151,6 +151,16 @@ export async function getAcceptedUnfilledPosts() {
 }
 
 // ==========================
+// Tutor Posts (Create)
+// ==========================
+export async function createTutorPost(payload) {
+  return apiRequest('/tutor/posts', {
+    method: 'POST',
+    body: payload,
+  });
+}
+
+// ==========================
 // Messaging
 // ==========================
 export async function getSessionMessages(requestId) {

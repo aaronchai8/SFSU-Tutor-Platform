@@ -103,7 +103,7 @@ async function handleButtonClick() {
                 <p><strong>Schedule:</strong> {{ tutor.schedule }}</p>
 
                 <p>
-                    <strong>Notes:</strong> {{ tutor.notes }}
+                    <strong>Notes:</strong> {{ tutor.description }}
                 </p>
 
                 <button
@@ -150,7 +150,7 @@ async function handleButtonClick() {
 .card {
     background-color: #A4D3A1;
     color: #CFFFDC;
-    width: 100%;
+    width: 300px;
     max-width: 300px;
     border-radius: 8px;
     height: 350px;

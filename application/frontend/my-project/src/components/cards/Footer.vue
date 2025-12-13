@@ -24,6 +24,7 @@
           <li><router-link to="/apply">Become a Tutor</router-link></li>
           <li><router-link to="/register">Sign Up</router-link></li>
           <li><router-link to="/login">Login</router-link></li>
+          <li><router-link to="/about">About</router-link></li>
         </ul>
       </div>
     </div>

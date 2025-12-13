@@ -111,6 +111,106 @@ router.post(
   }
 );
 
+// Helper function to format date
+const formatDateLong = (dateStr) => {
+  if (!dateStr) return "N/A";
+  const date = new Date(dateStr);
+  return date.toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+};
+
+// Helper function to format time to 12-hour
+const formatTime12 = (timeStr) => {
+  if (!timeStr) return "";
+  const [hourStr, min] = timeStr.split(":");
+  let hour = parseInt(hourStr, 10);
+  const ampm = hour >= 12 ? "PM" : "AM";
+  hour = hour % 12 || 12;
+  return `${hour}:${min} ${ampm}`;
+};
+
+// GET endpoint for tutors to fetch their requests
+router.get(
+  "/post-requests/tutor",
+  verifyToken,
+  requireRole("Tutor"),
+  async (req, res) => {
+    const tutorId = req.user.user_id;
+    const { status } = req.query || {};
+
+    try {
+      let query = `
+        SELECT 
+          pr.request_id,
+          pr.post_id,
+          pr.status AS request_status,
+          pr.created_at,
+          tp.department,
+          tp.course_no,
+          tp.professor,
+          tp.location,
+          tp.session_type,
+          student.user_id AS student_id,
+          student.name AS student_name,
+          student.profile_pic AS student_image,
+          s.weekday,
+          s.start_time,
+          s.end_time
+        FROM post_requests pr
+        JOIN tutor_posts tp ON pr.post_id = tp.post_id
+        JOIN users student ON student.user_id = pr.student_id
+        LEFT JOIN schedule s ON s.post_id = tp.post_id
+        WHERE tp.tutor_id = ?
+      `;
+
+      const params = [tutorId];
+
+      // Filter by status if provided
+      if (status && ["Pending", "Accepted", "Denied"].includes(status)) {
+        query += ` AND pr.status = ?`;
+        params.push(status);
+      }
+
+      query += ` ORDER BY pr.created_at DESC`;
+
+      const [rows] = await pool.execute(query, params);
+
+      // Aggregate requests by request_id
+      const requestsMap = {};
+      for (const row of rows) {
+        if (!requestsMap[row.request_id]) {
+          requestsMap[row.request_id] = {
+            id: row.request_id,
+            post_id: row.post_id,
+            subject: `${row.department || ""} ${row.course_no || ""}`.trim(),
+            professor: row.professor,
+            location: row.location || "TBD",
+            session_type: row.session_type || "TBD",
+            studentName: row.student_name,
+            image: row.student_image || "/public/default.png",
+            status: row.request_status.toLowerCase(),
+            date: formatDateLong(row.created_at),
+            message: "", // Post requests don't have messages in the initial request
+            schedule: [],
+          };
+        }
+        if (row.weekday && row.start_time && row.end_time) {
+          requestsMap[row.request_id].schedule.push(
+            `${row.weekday} ${formatTime12(row.start_time)}–${formatTime12(row.end_time)}`
+          );
+        }
+      }
+
+      res.json(Object.values(requestsMap));
+    } catch (err) {
+      console.error("Error fetching tutor requests:", err);
+      res.status(500).json({ error: "Database error" });
+    }
+  }
+);
 
 router.patch(
   "/post-requests/:id/decision",
@@ -258,5 +358,97 @@ router.patch(
     }
   }
 );
+
+
+// GET endpoint for students to fetch their outgoing requests
+router.get(
+  "/post-requests/student",
+  verifyToken, // Ensure the user is authenticated
+  async (req, res) => {
+    // 1. Get the authenticated student ID and optional status filter
+    const studentId = req.user.user_id;
+    const { status } = req.query || {};
+
+    try {
+      // 2. Construct SQL query to fetch requests made by this student
+      // Join tutor_posts to get the tutor's post info
+      // Join users to get tutor's user details
+      // Left join schedule to get all associated schedule entries
+      let query = `
+        SELECT 
+          pr.request_id,
+          pr.post_id,
+          pr.status AS request_status,
+          pr.created_at,
+          tp.department,
+          tp.course_no,
+          tp.professor,
+          tp.location,
+          tp.session_type,
+          tutor.user_id AS tutor_id,
+          tutor.name AS tutor_name,
+          tutor.profile_pic AS tutor_image,
+          s.weekday,
+          s.start_time,
+          s.end_time
+        FROM post_requests pr
+        JOIN tutor_posts tp ON pr.post_id = tp.post_id
+        JOIN users tutor ON tutor.user_id = tp.tutor_id
+        LEFT JOIN schedule s ON s.post_id = tp.post_id
+        WHERE pr.student_id = ?
+      `;
+
+      const params = [studentId];
+
+      // Apply status filter if provided
+      if (status && ["Pending", "Accepted", "Denied"].includes(status)) {
+        query += ` AND pr.status = ?`;
+        params.push(status);
+      }
+
+      query += ` ORDER BY pr.created_at DESC`;
+
+      // Execute the query
+      const [rows] = await pool.execute(query, params);
+
+      // 3. Aggregate rows into structured requests
+      const requestsMap = {};
+      for (const row of rows) {
+        // Initialize request entry if it doesn't exist yet
+        if (!requestsMap[row.request_id]) {
+          requestsMap[row.request_id] = {
+            id: row.request_id,
+            post_id: row.post_id,
+            subject: `${row.department || ""} ${row.course_no || ""}`.trim(),
+            professor: row.professor,
+            location: row.location || "TBD",
+            session_type: row.session_type || "TBD",
+            tutorName: row.tutor_name,
+            image: row.tutor_image || "/public/default.png",
+            status: row.request_status.toLowerCase(),
+            date: formatDateLong(row.created_at),
+            message: "",       // Placeholder if messages are added later
+            schedule: [],      // Will be populated below
+          };
+        }
+
+        // Add schedule entries if available
+        if (row.weekday && row.start_time && row.end_time) {
+          requestsMap[row.request_id].schedule.push(
+            `${row.weekday} ${formatTime12(row.start_time)}–${formatTime12(row.end_time)}`
+          );
+        }
+      }
+
+      // 4. Send the aggregated requests as JSON
+      res.json(Object.values(requestsMap));
+
+    } catch (err) {
+      console.error("Error fetching student requests:", err);
+      res.status(500).json({ error: "Database error" });
+    }
+  }
+);
+
 
 module.exports = router;

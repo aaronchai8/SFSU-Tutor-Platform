@@ -2,6 +2,7 @@
 import { ref, onMounted } from 'vue';
 import TutorRequestList from '../../cards/RequestList/TutorRequestList.vue';
 import TutorPostsSection from '../../cards/TutorPostsSection.vue';
+import { getTutorRequests, decidePostRequest } from '../../../services/api.js';
 
 const tutorPosts = ref([
     {
@@ -46,53 +47,9 @@ const tutorPosts = ref([
     }
 ]);
 
-const requests = ref([
-    {
-        id: 1,
-        studentName: 'Alice Chen',
-        subject: 'Mathematics',
-        message: 'I need help with calculus homework. Can we schedule a session?',
-        date: '2024-01-15',
-        status: 'pending',
-        image: "/public/female.png"
-    },
-    {
-        id: 2,
-        studentName: 'Bob Wilson',
-        subject: 'World History',
-        message: 'Looking for tutoring on European history topics.',
-        date: '2024-01-14',
-        status: 'accepted',
-        image: "/public/boy3.png"
-    },
-    {
-        id: 3,
-        studentName: 'Carol Davis',
-        subject: 'Mathematics',
-        message: 'Need assistance with algebra concepts.',
-        date: '2024-01-13',
-        status: 'denied',
-        image: "/public/boy2.png"
-    },
-    {
-        id: 4,
-        studentName: 'Carol Davis',
-        subject: 'Mathematics',
-        message: 'Need assistance with algebra concepts.',
-        date: '2024-01-13',
-        status: 'denied',
-        image: "/public/boy2.png"
-    },
-    {
-        id: 5,
-        studentName: 'Carol Davis',
-        subject: 'Mathematics',
-        message: 'Need assistance with algebra concepts.',
-        date: '2024-01-13',
-        status: 'denied',
-        image: "/public/boy2.png"
-    }
-]);
+const requests = ref([]);
+const loading = ref(false);
+const error = ref(null);
 
 const selectedPost = ref(tutorPosts.value.find(p => p.selected) || null);
 
@@ -137,14 +94,47 @@ const handleUpdatePost = (postData) => {
     }
 };
 
-const handleRequestAction = ({ request, action }) => {
-    const index = requests.value.findIndex(r => r.id === request.id);
-    if (index !== -1) {
-        requests.value[index].status = action === 'accept' ? 'accepted' : 'denied';
-        console.log(`Request ${action}ed:`, requests.value[index]);
-        // TODO: Send to API
+// Fetch requests from API
+const fetchRequests = async () => {
+    loading.value = true;
+    error.value = null;
+    try {
+        const data = await getTutorRequests();
+        requests.value = data || [];
+    } catch (err) {
+        console.error('Error fetching tutor requests:', err);
+        error.value = 'Failed to load requests. Please try again.';
+        requests.value = [];
+    } finally {
+        loading.value = false;
     }
 };
+
+// Handle accept/deny actions
+const handleRequestAction = async ({ request, action }) => {
+    const decision = action === 'accept' ? 'Accepted' : 'Denied';
+    
+    try {
+        await decidePostRequest(request.id, decision);
+        
+        // Update local state
+        const index = requests.value.findIndex(r => r.id === request.id);
+        if (index !== -1) {
+            requests.value[index].status = action === 'accept' ? 'accepted' : 'denied';
+        }
+        
+        // Refresh requests to get updated data
+        await fetchRequests();
+    } catch (err) {
+        console.error(`Error ${action}ing request:`, err);
+        alert(`Failed to ${action} request. Please try again.`);
+    }
+};
+
+// Fetch requests on mount
+onMounted(() => {
+    fetchRequests();
+});
 
 const handleNewPostClick = () => {
     // Unselect all posts
@@ -156,10 +146,7 @@ const handleNewPostClick = () => {
 <template>
     <div class="tutor-dashboard">
         <div class="dashboard-container">
-
-            <!-- Main Content Area -->
             <div class="main-content">
-                <!-- Request Section (Left) -->
                 <TutorRequestList 
                     :requests="requests"
                     @request-action="handleRequestAction"

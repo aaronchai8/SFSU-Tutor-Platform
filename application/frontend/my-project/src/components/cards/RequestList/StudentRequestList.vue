@@ -147,6 +147,8 @@ const requestTutors = computed(() => props.tutors.filter(t => t.status === "pend
     align-items: center;
     padding-bottom: 12px;
     border-bottom: 2px solid #253D2C;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 .request-header h2 {
@@ -187,6 +189,38 @@ const requestTutors = computed(() => props.tutors.filter(t => t.status === "pend
 
 .filter-btn.active:hover {
     background-color: #2E6F40;
+}
+
+/* Mobile responsive styles */
+@media (max-width: 768px) {
+    .request-section {
+        padding: 15px;
+        max-height: none;
+    }
+
+    .request-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .filter-toggle {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .request-section {
+        padding: 10px;
+    }
+
+    .filter-btn {
+        padding: 8px 10px;
+        font-size: 13px;
+        flex: 1;
+        text-align: center;
+    }
 }
 
 /* LIST */
@@ -339,5 +373,72 @@ const requestTutors = computed(() => props.tutors.filter(t => t.status === "pend
 .no-requests p {
     margin: 0;
     font-weight: 600;
+}
+
+/* Mobile responsive styles for cards */
+@media (max-width: 768px) {
+    .request-list {
+        max-height: none;
+        padding-bottom: 20px;
+    }
+
+    .request-card {
+        padding: 14px;
+    }
+
+    .request-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .student-info {
+        width: 100%;
+    }
+
+    .request-card-header h3 {
+        font-size: 18px;
+    }
+
+    .request-status-badge {
+        align-self: flex-start;
+    }
+
+    .request-card-body p {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .request-card {
+        padding: 12px;
+    }
+
+    .student-img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .request-card-header h3 {
+        font-size: 16px;
+    }
+
+    .request-status-badge {
+        padding: 4px 10px;
+        font-size: 12px;
+    }
+
+    .request-card-body p {
+        font-size: 13px;
+    }
+
+    .request-date {
+        font-size: 12px;
+    }
+
+    .no-requests {
+        padding: 30px 15px;
+        font-size: 14px;
+    }
 }
 </style>

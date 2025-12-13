@@ -129,7 +129,7 @@ const viewTutorProfile = (tutor) => {
 
 <style scoped>
 .student-dashboard {
-    max-height: calc(90vh - 80px);
+    max-height: calc(100vh - 90px);
 }
 
 .dashboard-container {
@@ -176,11 +176,54 @@ const viewTutorProfile = (tutor) => {
     .main-content {
         flex-direction: column;
     }
+
+    .placeholder-section {
+        height: auto;
+        min-height: 200px;
+    }
 }
 
 @media (max-width: 768px) {
+    .student-dashboard {
+        max-height: none;
+    }
+
     .dashboard-container {
         flex-direction: column;
+    }
+
+    .main-content {
+        flex-direction: column;
+    }
+
+    .placeholder-section {
+        height: auto;
+        min-height: 150px;
+        padding: 30px 20px;
+    }
+
+    .placeholder-content h2 {
+        font-size: 20px;
+    }
+
+    .placeholder-content p {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .placeholder-section {
+        padding: 25px 15px;
+        min-height: 120px;
+    }
+
+    .placeholder-content h2 {
+        font-size: 18px;
+        margin-bottom: 8px;
+    }
+
+    .placeholder-content p {
+        font-size: 13px;
     }
 }
 </style>

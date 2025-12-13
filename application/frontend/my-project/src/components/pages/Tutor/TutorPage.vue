@@ -35,18 +35,20 @@ const viewComponents = {
 
 <style scoped>
 .tutor-dashboard {
-    height: calc(100vh - 80px);
+    height: calc(100vh - 90px);
 }
 
 .dashboard-container {
   display: flex;
   width: 100%;
+  min-height: calc(100vh - 90px);
 }
 
 .main-content {
   flex: 1;
   background-color: white;
   padding: 20px;
+  overflow-y: auto;
 }
 
 @media (max-width: 1200px) {
@@ -56,8 +58,33 @@ const viewComponents = {
 }
 
 @media (max-width: 768px) {
+  .tutor-dashboard {
+    height: calc(100vh - 70px);
+  }
+
   .dashboard-container {
     flex-direction: column;
+    min-height: calc(100vh - 70px);
+    padding-bottom: 80px; /* Space for bottom navigation */
+  }
+
+  .main-content {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tutor-dashboard {
+    height: calc(100vh - 60px);
+  }
+
+  .dashboard-container {
+    min-height: calc(100vh - 60px);
+    padding-bottom: 70px;
+  }
+
+  .main-content {
+    padding: 10px;
   }
 }
 </style>

@@ -143,14 +143,97 @@
 }
 
 @media (max-width: 768px) {
+  .footer {
+    margin-top: 2rem;
+  }
+
+  .footer-wave {
+    height: 40px;
+  }
+
   .footer-content {
-    padding: 3rem 5vw 2rem;
+    padding: 2.5rem 5vw 1.5rem;
+    gap: 1.5rem;
+    text-align: center;
+  }
+
+  .brand-header {
+    justify-content: center;
+  }
+
+  .footer-brand h2 {
+    font-size: 20px;
+  }
+
+  .brand-tagline {
+    font-size: 13px;
+  }
+
+  .footer-column h3 {
+    font-size: 16px;
+  }
+
+  .footer-column a {
+    font-size: 13px;
+  }
+
+  .footer-bottom {
+    padding: 1.5rem 5vw;
   }
 
   .contact-info {
     flex-direction: column;
     gap: 1rem;
     text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer {
+    margin-top: 1.5rem;
+  }
+
+  .footer-wave {
+    height: 30px;
+  }
+
+  .footer-content {
+    padding: 2rem 4vw 1rem;
+    gap: 1.2rem;
+  }
+
+  .brand-logo {
+    width: 45px;
+  }
+
+  .footer-brand h2 {
+    font-size: 18px;
+  }
+
+  .brand-tagline {
+    font-size: 12px;
+    margin-bottom: 1rem;
+  }
+
+  .footer-column h3 {
+    font-size: 15px;
+    margin-bottom: 0.8rem;
+  }
+
+  .footer-column li {
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-column a {
+    font-size: 12px;
+  }
+
+  .footer-bottom {
+    padding: 1rem 4vw;
+  }
+
+  .footer-bottom p {
+    font-size: 9px;
   }
 }
 </style>

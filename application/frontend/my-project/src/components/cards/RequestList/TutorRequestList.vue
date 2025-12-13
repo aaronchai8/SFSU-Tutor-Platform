@@ -28,7 +28,7 @@ const handleAction = (request, action) => {
 <template>
     <div class="request-section">
         <div class="request-header">
-            <h2>Request</h2>
+            <h2>Incoming Student Requests</h2>
             <div class="filter-controls">
                 <div class="filter-toggle">
                     <button 

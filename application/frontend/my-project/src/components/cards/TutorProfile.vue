@@ -25,15 +25,19 @@ const emit = defineEmits(['submit-request', 'unauthenticated-click'])
                         alt="Tutor Photo"
                         class="tutor-photo"
                     />
-                    <h2>{{ tutor.name }}</h2>
+                    <h2>{{ tutor.tutorName }}</h2>
                 </div>
 
                 <p><strong>Class:</strong> {{ tutor.subject }}</p>
                 <p><strong>Location:</strong> {{ tutor.location }}</p>
-                <p><strong>Schedule:</strong> {{ tutor.schedule }}</p>
+                <p><strong>Schedule:</strong> {{ tutor.schedule?.join(', ') }}</p>
 
                 <p v-if="tutor.professor">
                     <strong>Professor:</strong> {{ tutor.professor }}
+                </p>
+
+                <p v-if="tutor.description">
+                    <strong>Description:</strong> {{ tutor.description }}   
                 </p>
             </div>
         </div>

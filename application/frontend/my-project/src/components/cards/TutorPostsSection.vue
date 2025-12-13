@@ -3,197 +3,158 @@ import { ref, computed, watch } from 'vue';
 import FillForm from '../FormsComponents/FillForm.vue';
 import TimeRangeForm from '../FormsComponents/TimeRangeForm.vue';
 import InputForm from '../FormsComponents/InputForm.vue';
+import { createTutorPost } from '../../services/api.js';
 
 const props = defineProps({
-    selectedPost: {
-        type: Object,
-        default: null
-    }
+  selectedPost: { type: Object, default: null }
 });
 
-const emit = defineEmits(['create-post', 'update-post', 'new-post-click']);
+const emit = defineEmits(['created']);
 
-const isEditing = ref(false);
 const isCreating = ref(false);
 
-watch(() => props.selectedPost, (newPost) => {
-    if (newPost && isEditing.value) {
-        isEditing.value = false;
-    }
-});
+watch(() => props.selectedPost, () => { /* no-op */ });
 
 const formData = ref({
-    subject: '',
-    professor: '',
-    availability: '',
-    notes: ''
+  department: '',
+  course_no: '',
+  professor: '',
+  description: '',
+  session_type: '',     // 'Zoom' | 'In-Person'
+  location: '',
+  start_date: '',
+  end_date: '',
+  schedule: []          // [{weekday,start_time,end_time}]
 });
 
 const resetForm = () => {
-    formData.value = {
-        subject: '',
-        professor: '',
-        availability: '',
-        notes: ''
-    };
-    isEditing.value = false;
-    isCreating.value = false;
+  formData.value = {
+    department: '',
+    course_no: '',
+    professor: '',
+    description: '',
+    session_type: '',
+    location: '',
+    start_date: '',
+    end_date: '',
+    schedule: []
+  };
+  isCreating.value = false;
 };
 
 const startCreate = () => {
+  resetForm();
+  isCreating.value = true;
+};
+
+const handleSubmit = async () => {
+  // frontend guardrails (backend also validates)
+  if (!formData.value.department || !formData.value.course_no || !formData.value.professor ||
+      !formData.value.description || !formData.value.session_type ||
+      !formData.value.start_date || !formData.value.end_date) {
+    alert('Please fill all required fields.');
+    return;
+  }
+
+  if (formData.value.session_type === 'In-Person' && !formData.value.location.trim()) {
+    alert('Location is required for In-Person sessions.');
+    return;
+  }
+
+  if (!Array.isArray(formData.value.schedule) || formData.value.schedule.length === 0) {
+    alert('Please select at least one weekday and a time range.');
+    return;
+  }
+
+  try {
+    await createTutorPost({
+      department: formData.value.department,
+      course_no: formData.value.course_no,
+      professor: formData.value.professor,
+      description: formData.value.description,
+      session_type: formData.value.session_type,
+      location: formData.value.session_type === 'Zoom' ? null : formData.value.location,
+      start_date: formData.value.start_date,
+      end_date: formData.value.end_date,
+      schedule: formData.value.schedule
+    });
+
+    alert('Post submitted for approval.');
+    emit('created');
     resetForm();
-    isCreating.value = true;
-    emit('new-post-click');
+  } catch (e) {
+    alert(e?.message || 'Failed to create post.');
+  }
 };
 
-const handleSubmit = () => {
-    if (isCreating.value) {
-        emit('create-post', { ...formData.value });
-    } else if (isEditing.value) {
-        emit('update-post', { 
-            id: props.selectedPost.id,
-            ...formData.value 
-        });
-    }
-    resetForm();
-};
+const handleCancel = () => resetForm();
 
-const handleCancel = () => {
-    resetForm();
-};
-
-// Format availability for display (e.g., "Mon,Wed:09:00-17:00" -> "Mon, Wed: 9:00 AM - 5:00 PM")
-const formatTimeRange = (availability) => {
-    if (!availability || availability === '') {
-        return 'Not specified';
-    }
-    
-    // Check if format includes days (contains colon before time)
-    let days = [];
-    let timePart = availability;
-    
-    if (availability.includes(':') && availability.match(/^[A-Za-z,]+:/)) {
-        const [daysPart, timeStr] = availability.split(':');
-        days = daysPart.split(',').filter(d => d.trim() !== '').map(d => d.trim());
-        timePart = timeStr;
-    }
-    
-    const formatTime = (timeStr) => {
-        if (!timeStr || timeStr.trim() === '') {
-            return '';
-        }
-        const [hours, minutes] = timeStr.trim().split(':');
-        const hour = parseInt(hours, 10);
-        const min = minutes || '00';
-        const period = hour >= 12 ? 'PM' : 'AM';
-        const displayHour = hour === 0 ? 12 : hour > 12 ? hour - 12 : hour;
-        return `${displayHour}:${min} ${period}`;
-    };
-    
-    const parts = timePart.split('-');
-    let timeDisplay = '';
-    
-    if (parts.length === 2) {
-        const start = formatTime(parts[0]);
-        const end = formatTime(parts[1]);
-        if (start && end) {
-            timeDisplay = `${start} - ${end}`;
-        } else if (start || end) {
-            timeDisplay = start || end;
-        }
-    } else if (timePart && timePart.trim() !== '') {
-        timeDisplay = formatTime(timePart);
-    }
-    
-    // Combine days and time
-    if (days.length > 0 && timeDisplay) {
-        return `${days.join(', ')}: ${timeDisplay}`;
-    } else if (days.length > 0) {
-        return days.join(', ');
-    } else if (timeDisplay) {
-        return timeDisplay;
-    }
-    
-    return availability;
-};
-
-// Watch for selected post changes
-const displayPost = computed(() => {
-    if (isCreating.value || isEditing.value) {
-        return null;
-    }
-    return props.selectedPost;
-});
+const displayPost = computed(() => (isCreating.value ? null : props.selectedPost));
 </script>
 
 <template>
-    <div class="posts-section">
-        <div class="posts-header">
-            <h2>Posts</h2>
-            <button 
-                v-if="currentView !== 'form'"
-                class="btn-new-post"
-                @click="startCreate"
-            >
-                New Post
-            </button>
-        </div>
-
-        <transition name="fade-slide" mode="out-in">
-            <div :key="displayPost ? 'post' : (isCreating ? 'form' : 'empty')">
-                
-                <!-- CREATE FORM ONLY -->
-                <div v-if="isCreating" class="post-form-container">
-                    <div class="post-form">
-                        <header class="form-header">
-                            <h3>Create Post</h3>
-                            <p class="sub">Describe your expertise and availability</p>
-                        </header>
-
-                        <form class="tutor-post-form" @submit.prevent="handleSubmit">
-                            <FillForm 
-                                id="subject" 
-                                placeholder="Subject"
-                                :modelValue="formData.subject"
-                                @update:modelValue="formData.subject = $event"
-                            />
-                            <FillForm 
-                                id="professor" 
-                                placeholder="Professor"
-                                :modelValue="formData.professor"
-                                @update:modelValue="formData.professor = $event"
-                            />
-                            <InputForm 
-                                id="notes" 
-                                placeholder="Notes"
-                                :modelValue="formData.notes"
-                                @update:modelValue="formData.notes = $event"
-                            />
-                            <TimeRangeForm 
-                                :modelValue="formData.availability"
-                                @update:modelValue="formData.availability = $event"
-                            />
-
-                            <div class="actions">
-                                <button type="submit" class="btn-submit">
-                                    Submit Post
-                                </button>
-                                <button type="button" class="btn-cancel" @click="handleCancel">
-                                    Cancel
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-
-                <div v-else class="empty-state">
-                    <p>Select a post from the sidebar or create a new post</p>
-                </div>
-
-            </div>
-        </transition>
+  <div class="posts-section">
+    <div class="posts-header">
+      <h2>Posts</h2>
+      <button class="btn-new-post" @click="startCreate">New Post</button>
     </div>
+
+    <div v-if="isCreating" class="post-form-container">
+      <div class="post-form">
+        <header class="form-header">
+          <h3>Create Post</h3>
+          <p class="sub">Enter course info and availability</p>
+        </header>
+
+        <form class="tutor-post-form" @submit.prevent="handleSubmit">
+          <FillForm id="department" placeholder="Department (e.g. CS)" v-model="formData.department" />
+          <FillForm id="course_no" placeholder="Course No (e.g. 210)" v-model="formData.course_no" />
+          <FillForm id="professor" placeholder="Professor" v-model="formData.professor" />
+
+          <div class="field">
+            <label>Session Type</label>
+            <select v-model="formData.session_type">
+              <option disabled value="">Select session type</option>
+              <option value="Zoom">Zoom</option>
+              <option value="In-Person">In-Person</option>
+            </select>
+          </div>
+
+          <FillForm
+            v-if="formData.session_type === 'In-Person'"
+            id="location"
+            placeholder="Location (e.g. Library Room 101)"
+            v-model="formData.location"
+          />
+
+          <div class="field">
+            <label>Start Date</label>
+            <input type="date" v-model="formData.start_date" />
+          </div>
+
+          <div class="field">
+            <label>End Date</label>
+            <input type="date" v-model="formData.end_date" />
+          </div>
+
+          <InputForm id="description" placeholder="Description / Notes" v-model="formData.description" />
+
+          <TimeRangeForm v-model="formData.schedule" />
+
+          <div class="actions">
+            <button type="submit" class="btn-submit">Submit Post</button>
+            <button type="button" class="btn-cancel" @click="handleCancel">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div v-else class="empty-state">
+      <p>Select "New Post"  to create a new post!</p>
+    </div>
+  </div>
 </template>
+
 
 
 <style scoped>

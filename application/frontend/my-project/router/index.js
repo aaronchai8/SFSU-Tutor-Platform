@@ -32,7 +32,7 @@ const routes = [
     path: '/tutor/page', 
     name: 'tutorpage', 
     component: TutorPage, 
-    meta: { requiresAuth: true, roles: ['tutor'] } 
+    meta: { requiresAuth: true, roles: ['Tutor'] } 
   },
 
   // Protect admin page
@@ -40,7 +40,7 @@ const routes = [
     path: '/admin/page', 
     name: 'adminpage', 
     component: AdminRequestPage,
-    meta: { requiresAuth: true, roles: ['admin'] }
+    meta: { requiresAuth: true, roles: ['Admin'] }
   },
 
   // Apply page (student only)
@@ -48,7 +48,7 @@ const routes = [
     path: '/apply', 
     name: 'ApplyTutor', 
     component: ApplyPage, 
-    meta: { requiresAuth: true, roles: ['student'] } 
+    meta: { requiresAuth: true, roles: ['Student'] } 
   },
   
     // Sessions (UNPROTECTED for now)
@@ -66,8 +66,25 @@ const router = createRouter(routerOptions)
 // Route protection logic
 router.beforeEach((to, from, next) => {
   const token = localStorage.getItem('token')
-  const role = (localStorage.getItem('role') || 'student').toLowerCase()
   const isAuthenticated = !!token
+
+  let role = 'guest'
+  const userString = localStorage.getItem('user')
+
+  if (userString) {
+    try {
+      const user = JSON.parse(userString)
+      if (user && user.role) { 
+        role = user.role.toLowerCase()
+      }
+    } catch (e) {
+      console.error('Failed to parse user data in router guard:', e)
+      // If data is corrupt, clear login status
+      localStorage.removeItem('token')
+      localStorage.removeItem('user')
+      return next('/login')
+    }
+  }
 
   // Cannot access login/register if already logged in
   if ((to.name === 'login' || to.name === 'register') && isAuthenticated) {

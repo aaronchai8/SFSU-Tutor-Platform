@@ -44,7 +44,7 @@ function handleLogout() {
 <template>
   <nav class="NavigationApp">
     <router-link to="/" class="app-logo">
-      <img src="../../../public/alligator-head.png" alt="EduGator Logo" class="logo-img" />
+      <img src="/alligator-head.png" alt="EduGator Logo" class="logo-img" />
       <h1>EduGator</h1>
     </router-link>
 

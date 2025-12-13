@@ -58,7 +58,7 @@ onMounted(fetchRequests);
           <section class="request-card">
             <div class="request-header">
               <div class="tutor-header">
-                <img class="tutor-avatar" src="/public/boy.png" alt="John Doe avatar" />
+                <img class="tutor-avatar" src="/boy.png" alt="John Doe avatar" />
                 <h2 class="tutor-name">John Doe</h2>
               </div>
 
@@ -80,7 +80,7 @@ onMounted(fetchRequests);
           <section class="request-card">
             <div class="request-header">
               <div class="tutor-header">
-                <img class="tutor-avatar" src="/public/female2.png" alt="Alice Lee avatar" />
+                <img class="tutor-avatar" src="/female2.png" alt="Alice Lee avatar" />
                 <h2 class="tutor-name">Alice Lee</h2>
               </div>
 

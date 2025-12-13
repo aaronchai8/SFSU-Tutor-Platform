@@ -17,7 +17,7 @@ const studentRequests = ref([
         schedule: 'Mon-Wed 2-4pm',
         professor: 'Dr. Anderson',
         status: 'free',
-        image: "/public/boy.png"
+        image: "/boy.png"
     },
     {
         id: 2,
@@ -28,7 +28,7 @@ const studentRequests = ref([
         date: 'Available Tue-Thu',
         schedule: 'Tue-Thu 3-5pm',
         status: 'free',
-        image: "/public/female3.png"
+        image: "/female3.png"
     },
     {
         id: 3,
@@ -40,7 +40,7 @@ const studentRequests = ref([
         schedule: 'Mon-Fri 1-3pm',
         professor: 'Dr. Williams',
         status: 'free',
-        image: "/public/boy3.png"
+        image: "/boy3.png"
     },
     {
         id: 4,
@@ -51,7 +51,7 @@ const studentRequests = ref([
         date: 'Available Wed-Fri',
         schedule: 'Wed-Fri 10am-12pm',
         status: 'free',
-        image: "/public/female2.png"
+        image: "/female2.png"
     },
     {
         id: 5,
@@ -62,7 +62,7 @@ const studentRequests = ref([
         date: 'Available Tue-Thu',
         schedule: 'Tue-Thu 4-6pm',
         status: 'pending',
-        image: "/public/boy2.png",
+        image: "/boy2.png",
         notes: "I can help you with essay writing and analysis."
     }
 ]);

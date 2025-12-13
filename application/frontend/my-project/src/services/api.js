@@ -1,16 +1,37 @@
 // API URL
+
+// In production, set VITE_API_BASE_URL=/api
+// In local dev, set VITE_API_BASE_URL=http://localhost:8001
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8001';
+
+// Safely parse JSON (handles HTML error pages without crashing)
+async function safeJson(response) {
+  const text = await response.text();
+  try {
+    return JSON.parse(text);
+  } catch (e) {
+    // Helpful debug info when backend returns HTML (nginx/404/etc.)
+    throw new Error(
+      `Non-JSON response (${response.status} ${response.statusText}). ` +
+      `First 200 chars: ${text.slice(0, 200)}`
+    );
+  }
+}
 
 // Send API request
 async function apiRequest(endpoint, options = {}) {
-  const url = `${API_BASE_URL}${endpoint}`;
+  // Ensure endpoint starts with a single slash
+  const path = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
+  const url = `${API_BASE_URL}${path}`;
+
   const token = localStorage.getItem('token');
 
   const config = {
+    method: options.method || 'GET',
     headers: {
-      'Content-Type': 'application/json',
-      ...(token && { Authorization: `Bearer ${token}` }),
-      ...options.headers,
+      ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...(options.headers || {}),
     },
     ...options,
   };
@@ -19,32 +40,31 @@ async function apiRequest(endpoint, options = {}) {
     config.body = JSON.stringify(config.body);
   }
 
-  try {
-    const response = await fetch(url, config);
-    const data = await response.json();
+  const response = await fetch(url, config);
+  const data = await safeJson(response);
 
-    if (!response.ok) {
-      throw new Error(data.error || `HTTP error! status: ${response.status}`);
-    }
-
-    return data;
-  } catch (error) {
-    console.error('API request error:', error);
-    throw error;
+  if (!response.ok) {
+    throw new Error(data?.error || `HTTP error! status: ${response.status}`);
   }
+
+  return data;
 }
+
+// =====================
+// Auth
+// =====================
 
 // User registration
 export async function register(name, email, password, confirmPassword, avatar) {
-  return apiRequest('/api/auth/register', {
+  return apiRequest('/auth/register', {
     method: 'POST',
     body: { name, email, password, confirmPassword, avatar },
-  })
+  });
 }
 
 // User login
 export async function login(email, password) {
-  return apiRequest('/api/auth/login', {
+  return apiRequest('/auth/login', {
     method: 'POST',
     body: { email, password },
   });
@@ -52,25 +72,20 @@ export async function login(email, password) {
 
 // Get current user data
 export async function getProfile() {
-  return apiRequest('/api/auth/me', {
-    method: 'GET',
-  });
+  return apiRequest('/auth/me', { method: 'GET' });
 }
 
 // Get all users (protected route)
 export async function getUsers() {
-  return apiRequest('/api/users', {
-    method: 'GET',
-  });
+  return apiRequest('/users', { method: 'GET' });
 }
 
 // ==========================
 // Role-Request
 // ==========================
 
-// Submit a role request
 export async function submitRoleRequest(reason) {
-  return apiRequest('/api/role-requests', {
+  return apiRequest('/role-requests', {
     method: 'POST',
     body: { reason },
   });
@@ -81,29 +96,28 @@ export async function submitRoleRequest(reason) {
 // ==========================
 export async function getActiveSessions(params = {}) {
   const query = new URLSearchParams(params).toString();
-  return apiRequest(`/api/sessions/active?${query}`, { method: 'GET' });
+  return apiRequest(`/sessions/active?${query}`, { method: 'GET' });
 }
 
 export async function getCompletedSessions(params = {}) {
   const query = new URLSearchParams(params).toString();
-  return apiRequest(`/api/sessions/completed?${query}`, { method: 'GET' });
+  return apiRequest(`/sessions/completed?${query}`, { method: 'GET' });
 }
 
 // ==========================
 // Requests (student)
 // ==========================
-
 export async function getStudentRequests(status = null) {
   const query = status ? `?status=${status}` : '';
-  return apiRequest(`/api/post-requests/student${query}`, { method: 'GET' });
+  return apiRequest(`/post-requests/student${query}`, { method: 'GET' });
 }
 
 export async function getPendingRequests() {
-  return apiRequest('/api/requests/pending', { method: 'GET' });
+  return apiRequest('/requests/pending', { method: 'GET' });
 }
 
 export async function getDeniedRequests() {
-  return apiRequest('/api/requests/denied', { method: 'GET' });
+  return apiRequest('/requests/denied', { method: 'GET' });
 }
 
 // ==========================
@@ -111,11 +125,11 @@ export async function getDeniedRequests() {
 // ==========================
 export async function getTutorRequests(status = null) {
   const query = status ? `?status=${status}` : '';
-  return apiRequest(`/api/post-requests/tutor${query}`, { method: 'GET' });
+  return apiRequest(`/post-requests/tutor${query}`, { method: 'GET' });
 }
 
 export async function decidePostRequest(requestId, decision) {
-  return apiRequest(`/api/post-requests/${requestId}/decision`, {
+  return apiRequest(`/post-requests/${requestId}/decision`, {
     method: 'PATCH',
     body: { decision },
   });
@@ -125,50 +139,55 @@ export async function decidePostRequest(requestId, decision) {
 // Tutor Posts
 // ==========================
 export async function getPendingPosts() {
-  return apiRequest('/api/posts/pending', { method: 'GET' });
+  return apiRequest('/posts/pending', { method: 'GET' });
 }
 
 export async function getDeniedPosts() {
-  return apiRequest('/api/posts/denied', { method: 'GET' });
+  return apiRequest('/posts/denied', { method: 'GET' });
 }
 
 export async function getAcceptedUnfilledPosts() {
-  return apiRequest('/api/posts/accepted-unfilled', { method: 'GET' });
+  return apiRequest('/posts/accepted-unfilled', { method: 'GET' });
+}
+
+// ==========================
+// Tutor Posts (Create)
+// ==========================
+export async function createTutorPost(payload) {
+  return apiRequest('/tutor/posts', {
+    method: 'POST',
+    body: payload,
+  });
 }
 
 // ==========================
 // Messaging
 // ==========================
-
-// GET /api/messages/:requestId
 export async function getSessionMessages(requestId) {
-  return apiRequest(`/api/messages/${requestId}`, { method: 'GET' });
+  return apiRequest(`/messages/${requestId}`, { method: 'GET' });
 }
 
-// POST /api/messages
 export async function sendMessage(requestId, content) {
-  return apiRequest('/api/messages', {
+  return apiRequest('/messages', {
     method: 'POST',
     body: { request_id: requestId, content },
   });
 }
 
 // ==========================
-// Post Requests (Student/Tutor actions)
+// Post Requests
 // ==========================
-
-// POST /api/post-requests (from the original file)
 export async function submitPostRequest(postId) {
-  return apiRequest('/api/post-requests', {
+  return apiRequest('/post-requests', {
     method: 'POST',
     body: { post_id: postId },
   });
 }
 
-// PATCH /api/post-requests/:id/decision
 export async function updateRequestDecision(requestId, decision) {
-  return apiRequest(`/api/post-requests/${requestId}/decision`, {
+  return apiRequest(`/post-requests/${requestId}/decision`, {
     method: 'PATCH',
     body: { decision },
   });
 }
+

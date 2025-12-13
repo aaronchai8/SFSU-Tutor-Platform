@@ -20,38 +20,38 @@ const routes = [
   { path: '/search', name: 'searchmain', component: SearchMain },
 
   // Protects student page
-  { 
-    path: '/student/page', 
-    name: 'studentpage', 
+  {
+    path: '/student/page',
+    name: 'studentpage',
     component: StudentPage,
     meta: { requiresAuth: true }
   },
 
   // Protects tutor page
-  { 
-    path: '/tutor/page', 
-    name: 'tutorpage', 
-    component: TutorPage, 
-    meta: { requiresAuth: true, roles: ['tutor'] } 
+  {
+    path: '/tutor/page',
+    name: 'tutorpage',
+    component: TutorPage,
+    meta: { requiresAuth: true, roles: ['tutor'] }
   },
 
   // Protect admin page
-  { 
-    path: '/admin/page', 
-    name: 'adminpage', 
+  {
+    path: '/admin/page',
+    name: 'adminpage',
     component: AdminRequestPage,
     meta: { requiresAuth: true, roles: ['admin'] }
   },
 
   // Apply page (student only)
-  { 
-    path: '/apply', 
-    name: 'ApplyTutor', 
-    component: ApplyPage, 
-    meta: { requiresAuth: true, roles: ['student'] } 
+  {
+    path: '/apply',
+    name: 'ApplyTutor',
+    component: ApplyPage,
+    meta: { requiresAuth: true, roles: ['student'] }
   },
-  
-    // Sessions (UNPROTECTED for now)
+
+  // Sessions (UNPROTECTED for now)
   { path: '/sessions/active', name: 'activesessions', component: ActiveSessions },
   { path: '/sessions/completed', name: 'completedsessions', component: CompletedSessions }
 ]
@@ -68,22 +68,13 @@ router.beforeEach((to, from, next) => {
   const token = localStorage.getItem('token')
   const isAuthenticated = !!token
 
-  let role = 'guest'
-  const userString = localStorage.getItem('user')
-
-  if (userString) {
-    try {
-      const user = JSON.parse(userString)
-      if (user && user.role) { 
-        role = user.role.toLowerCase()
-      }
-    } catch (e) {
-      console.error('Failed to parse user data in router guard:', e)
-      // If data is corrupt, clear login status
-      localStorage.removeItem('token')
-      localStorage.removeItem('user')
-      return next('/login')
-    }
+  // get role from stored user object 
+  let role = 'student'
+  try {
+    const storedUser = JSON.parse(localStorage.getItem('user') || '{}')
+    role = (storedUser.role || 'student').toLowerCase()
+  } catch (e) {
+    role = 'student'
   }
 
   // Cannot access login/register if already logged in
@@ -95,6 +86,7 @@ router.beforeEach((to, from, next) => {
   if (to.name === 'logout') {
     localStorage.removeItem('token')
     localStorage.removeItem('role')
+    localStorage.removeItem('user') // clear stored user
     return next('/login')
   }
 
@@ -112,3 +104,4 @@ router.beforeEach((to, from, next) => {
 })
 
 export default router
+

@@ -1,3 +1,4 @@
+// routes/adminRoutes.js
 const express = require('express');
 const router = express.Router();
 const pool = require('../db');
@@ -12,13 +13,13 @@ function getAdminId(req) {
   return req.user?.user_id || null;
 }
 
-// role_requests
 /**
  * GET /api/admin/role-requests
  * List tutor role requests (default: Pending)
+ * Uses Team03 tables: role_requests + users
  */
 router.get('/role-requests', async (req, res) => {
-  const status = req.query.status || 'Pending'; // Pending | Approved | Denied
+  const status = req.query.status || 'Pending';
 
   try {
     const [rows] = await pool.execute(
@@ -26,13 +27,14 @@ router.get('/role-requests', async (req, res) => {
       SELECT
         rr.role_request_id,
         rr.user_id,
-        rr.submission_date,
-        rr.status,
         rr.reason,
-        u.name  AS student_name,
-        u.email AS student_email
+        rr.status,
+        rr.submission_date,
+        u.name,
+        u.email,
+        u.profile_pic
       FROM role_requests rr
-      JOIN users u ON rr.user_id = u.user_id
+      JOIN users u ON u.user_id = rr.user_id
       WHERE rr.status = ?
       ORDER BY rr.submission_date DESC
       `,
@@ -46,7 +48,15 @@ router.get('/role-requests', async (req, res) => {
   }
 });
 
-
+/**
+ * PATCH /api/admin/role-requests/:id/decision
+ * Body: { decision: 'Approved' | 'Denied', reason?: string }
+ *
+ * tables:
+ * - role_requests (status)
+ * - users (role)  [promote to Tutor when approved]
+ * - admin_actions (log)
+ */
 router.patch('/role-requests/:id/decision', async (req, res) => {
   const requestId = req.params.id;
   const { decision, reason } = req.body || {};
@@ -60,16 +70,12 @@ router.patch('/role-requests/:id/decision', async (req, res) => {
   try {
     await conn.beginTransaction();
 
-    // 1) Lock the role_request row
+    // 1) Lock role request row
     const [reqRows] = await conn.execute(
       `
-      SELECT
-        rr.role_request_id,
-        rr.user_id,
-        rr.status,
-        rr.reason
-      FROM role_requests rr
-      WHERE rr.role_request_id = ?
+      SELECT role_request_id, user_id, status
+      FROM role_requests
+      WHERE role_request_id = ?
       FOR UPDATE
       `,
       [requestId]
@@ -81,9 +87,9 @@ router.patch('/role-requests/:id/decision', async (req, res) => {
     }
 
     const request = reqRows[0];
-    const studentId = request.user_id;
+    const userId = request.user_id;
 
-    // 2) role_requests.status
+    // 2) Update role request status
     await conn.execute(
       `
       UPDATE role_requests
@@ -93,7 +99,7 @@ router.patch('/role-requests/:id/decision', async (req, res) => {
       [decision, requestId]
     );
 
-    // 3) If Approved then promote user to Tutor
+    // 3) If Approved → promote user role to Tutor
     if (decision === 'Approved') {
       await conn.execute(
         `
@@ -101,24 +107,23 @@ router.patch('/role-requests/:id/decision', async (req, res) => {
         SET role = 'Tutor'
         WHERE user_id = ?
         `,
-        [studentId]
+        [userId]
       );
     }
 
-    // 4) Log into admin_actions
-   await conn.execute(
-  `
-  INSERT INTO admin_actions (admin_id, target_id, action_type, reason)
-  VALUES (?, ?, ?, ?)
-  `,
-  [
-    adminId,                    
-    requestId,                  
-    decision === 'Approved' ? 'Approve' : 'Deny',  
-    reason || null,
-  ]
-);
-
+    // 4) Log admin action
+    await conn.execute(
+      `
+      INSERT INTO admin_actions (admin_id, target_id, action_type, reason)
+      VALUES (?, ?, ?, ?)
+      `,
+      [
+        adminId,
+        requestId,
+        decision === 'Approved' ? 'Approve' : 'Deny',
+        reason || null,
+      ]
+    );
 
     await conn.commit();
     return res.json({ success: true, decision });
@@ -131,14 +136,14 @@ router.patch('/role-requests/:id/decision', async (req, res) => {
   }
 });
 
-// tutor_posts
-
 /**
  * GET /api/admin/tutor-posts
- * Query param: status = Pending | Approved | Denied  (mapped to approval_status)
+ * Admin review of tutor posts (Pending by default)
+ *
+ * tables: tutor_posts + users
  */
 router.get('/tutor-posts', async (req, res) => {
-  const approvalStatus = req.query.status || 'Pending';
+  const status = req.query.status || 'Pending';
 
   try {
     const [rows] = await pool.execute(
@@ -146,31 +151,26 @@ router.get('/tutor-posts', async (req, res) => {
       SELECT
         tp.post_id,
         tp.tutor_id,
-        tp.status               AS post_status,           -- Open/Filled/Closed
-        tp.approval_status,                              -- Pending/Approved/Denied
-        tp.start_date,
-        tp.end_date,
-        tp.session_type,
-        tp.location,
-        tp.description,
         tp.department,
         tp.course_no,
+        tp.session_type,
+        tp.location,
+        tp.start_date,
+        tp.end_date,
         tp.professor,
+        tp.description,
+        tp.status,
+        tp.approval_status,
         tp.created_at,
-        u.name  AS tutor_name,
+        u.name AS tutor_name,
         u.email AS tutor_email,
-
-        -- Optional: aliases to make frontend nicer if needed
-        CONCAT(tp.department, ' ', COALESCE(tp.course_no, '')) AS subject_display,
-        CONCAT(DATE_FORMAT(tp.start_date, '%Y-%m-%d'),
-               ' - ',
-               DATE_FORMAT(tp.end_date, '%Y-%m-%d'))      AS availability_display
+        u.profile_pic
       FROM tutor_posts tp
-      JOIN users u ON tp.tutor_id = u.user_id
+      JOIN users u ON u.user_id = tp.tutor_id
       WHERE tp.approval_status = ?
       ORDER BY tp.created_at DESC
       `,
-      [approvalStatus]
+      [status]
     );
 
     return res.json(rows);
@@ -183,7 +183,10 @@ router.get('/tutor-posts', async (req, res) => {
 /**
  * PATCH /api/admin/tutor-posts/:id/decision
  * Body: { decision: 'Approved' | 'Denied', reason?: string }
- * Updates approval_status ONLY. (status Open/Filled/Closed is for normal lifecycle)
+ *
+ * tables:
+ * - tutor_posts (approval_status)
+ * - admin_actions (log)
  */
 router.patch('/tutor-posts/:id/decision', async (req, res) => {
   const postId = req.params.id;
@@ -198,7 +201,7 @@ router.patch('/tutor-posts/:id/decision', async (req, res) => {
   try {
     await conn.beginTransaction();
 
-    // 1) Check post exists & lock the row
+    // 1) Lock post row
     const [postRows] = await conn.execute(
       `
       SELECT post_id
@@ -214,7 +217,7 @@ router.patch('/tutor-posts/:id/decision', async (req, res) => {
       return res.status(404).json({ error: 'Tutor post not found' });
     }
 
-    // 2) Update approval_status
+    // 2) Update approval status (and optionally admin reason if your table later adds it)
     await conn.execute(
       `
       UPDATE tutor_posts
@@ -224,20 +227,19 @@ router.patch('/tutor-posts/:id/decision', async (req, res) => {
       [decision, postId]
     );
 
-    // 3) Log into admin_actions
+    // 3) Log admin action
     await conn.execute(
-  `
-  INSERT INTO admin_actions (admin_id, target_id, action_type, reason)
-  VALUES (?, ?, ?, ?)
-  `,
-  [
-    adminId,
-    postId,
-    decision === 'Approved' ? 'Approve' : 'Deny',
-    reason || null,
-  ]
-);
-
+      `
+      INSERT INTO admin_actions (admin_id, target_id, action_type, reason)
+      VALUES (?, ?, ?, ?)
+      `,
+      [
+        adminId,
+        postId,
+        decision === 'Approved' ? 'Approve' : 'Deny',
+        reason || null,
+      ]
+    );
 
     await conn.commit();
     return res.json({ success: true, decision });

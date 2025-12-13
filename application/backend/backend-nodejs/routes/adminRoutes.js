@@ -1,4 +1,3 @@
-// routes/adminRoutes.js
 const express = require('express');
 const router = express.Router();
 const pool = require('../db');
@@ -16,7 +15,6 @@ function getAdminId(req) {
 /**
  * GET /api/admin/role-requests
  * List tutor role requests (default: Pending)
- * Uses Team03 tables: role_requests + users
  */
 router.get('/role-requests', async (req, res) => {
   const status = req.query.status || 'Pending';
@@ -48,15 +46,6 @@ router.get('/role-requests', async (req, res) => {
   }
 });
 
-/**
- * PATCH /api/admin/role-requests/:id/decision
- * Body: { decision: 'Approved' | 'Denied', reason?: string }
- *
- * tables:
- * - role_requests (status)
- * - users (role)  [promote to Tutor when approved]
- * - admin_actions (log)
- */
 router.patch('/role-requests/:id/decision', async (req, res) => {
   const requestId = req.params.id;
   const { decision, reason } = req.body || {};
@@ -70,7 +59,7 @@ router.patch('/role-requests/:id/decision', async (req, res) => {
   try {
     await conn.beginTransaction();
 
-    // 1) Lock role request row
+    // Lock role request row
     const [reqRows] = await conn.execute(
       `
       SELECT role_request_id, user_id, status
@@ -89,7 +78,7 @@ router.patch('/role-requests/:id/decision', async (req, res) => {
     const request = reqRows[0];
     const userId = request.user_id;
 
-    // 2) Update role request status
+    // Update role request status
     await conn.execute(
       `
       UPDATE role_requests
@@ -99,7 +88,7 @@ router.patch('/role-requests/:id/decision', async (req, res) => {
       [decision, requestId]
     );
 
-    // 3) If Approved → promote user role to Tutor
+    // If Approved then promote user role to Tutor
     if (decision === 'Approved') {
       await conn.execute(
         `
@@ -111,7 +100,7 @@ router.patch('/role-requests/:id/decision', async (req, res) => {
       );
     }
 
-    // 4) Log admin action
+    // Log admin action
     await conn.execute(
       `
       INSERT INTO admin_actions (admin_id, target_id, action_type, reason)
@@ -140,7 +129,7 @@ router.patch('/role-requests/:id/decision', async (req, res) => {
  * GET /api/admin/tutor-posts
  * Admin review of tutor posts (Pending by default)
  *
- * tables: tutor_posts + users
+ * tutor_posts + users
  */
 router.get('/tutor-posts', async (req, res) => {
   const status = req.query.status || 'Pending';
@@ -201,7 +190,7 @@ router.patch('/tutor-posts/:id/decision', async (req, res) => {
   try {
     await conn.beginTransaction();
 
-    // 1) Lock post row
+    // Lock post row
     const [postRows] = await conn.execute(
       `
       SELECT post_id
@@ -217,7 +206,7 @@ router.patch('/tutor-posts/:id/decision', async (req, res) => {
       return res.status(404).json({ error: 'Tutor post not found' });
     }
 
-    // 2) Update approval status (and optionally admin reason if your table later adds it)
+    // Update approval status 
     await conn.execute(
       `
       UPDATE tutor_posts
@@ -227,7 +216,7 @@ router.patch('/tutor-posts/:id/decision', async (req, res) => {
       [decision, postId]
     );
 
-    // 3) Log admin action
+    // Log admin action
     await conn.execute(
       `
       INSERT INTO admin_actions (admin_id, target_id, action_type, reason)

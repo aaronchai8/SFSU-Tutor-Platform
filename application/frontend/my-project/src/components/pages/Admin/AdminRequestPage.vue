@@ -151,7 +151,7 @@ onMounted(fetchRequests);
           No new requests available.
         </div>
 
-        <!-- Tutor Posts section (same styling/classes) -->
+        <!-- Tutor Posts section -->
         <h1 class="page-title">Tutor Posts</h1>
 
         <div v-if="loading" class="empty-state">Loading...</div>

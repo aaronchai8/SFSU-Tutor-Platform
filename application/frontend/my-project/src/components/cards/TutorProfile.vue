@@ -209,5 +209,87 @@ const emit = defineEmits(['submit-request', 'unauthenticated-click'])
         transform: scale(1);
     }
 }
+
+/* Mobile responsive styles */
+@media (max-width: 768px) {
+    .profile-page {
+        padding: 15px;
+    }
+
+    .profile-content {
+        gap: 15px;
+    }
+
+    .card {
+        padding: 16px;
+        gap: 10px;
+    }
+
+    .tutor-name-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .tutor-photo {
+        width: 60px;
+        height: 60px;
+    }
+
+    .card h2 {
+        font-size: 20px;
+        padding-bottom: 10px;
+    }
+
+    .card p {
+        font-size: 14px;
+    }
+
+    .card-title {
+        font-size: 18px;
+    }
+
+    .confirmation-popup {
+        margin: 0 20px;
+        padding: 18px 24px;
+    }
+
+    .confirmation-popup p {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-page {
+        padding: 10px;
+    }
+
+    .card {
+        padding: 14px;
+        border-radius: 6px;
+    }
+
+    .tutor-photo {
+        width: 50px;
+        height: 50px;
+    }
+
+    .card h2 {
+        font-size: 18px;
+    }
+
+    .card p {
+        font-size: 13px;
+    }
+
+    .card-title {
+        font-size: 16px;
+    }
+
+    .submit-btn {
+        padding: 8px 14px;
+        font-size: 13px;
+    }
+}
 </style>
 

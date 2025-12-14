@@ -110,4 +110,104 @@ p {
   font-weight: 600;
   margin: 0;
 }
+
+/* Tablet styles */
+@media (max-width: 1024px) {
+  .how-container {
+    padding: 2.5rem 4vw;
+  }
+
+  .how-header h2 {
+    font-size: 34px;
+  }
+
+  .how-grid {
+    gap: 1.5rem;
+  }
+
+  .how-card {
+    width: 220px;
+    padding: 1.5rem 1rem;
+  }
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
+  .how-container {
+    padding: 2rem 5vw;
+  }
+
+  .how-header {
+    margin-bottom: 2rem;
+  }
+
+  .how-header h2 {
+    font-size: 28px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+  }
+
+  .how-grid {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .how-card {
+    width: 100%;
+    max-width: 320px;
+    padding: 1.5rem;
+  }
+
+  .icon-wrap img {
+    width: 50px;
+    height: 50px;
+  }
+
+  h3 {
+    font-size: 20px;
+  }
+
+  p {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .how-container {
+    padding: 1.5rem 4vw;
+  }
+
+  .how-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .how-header h2 {
+    font-size: 24px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+  }
+
+  .how-card {
+    padding: 1.2rem;
+  }
+
+  .icon-wrap img {
+    width: 45px;
+    height: 45px;
+    margin-bottom: 0.8rem;
+  }
+
+  h3 {
+    font-size: 18px;
+  }
+
+  p {
+    font-size: 13px;
+  }
+}
 </style>

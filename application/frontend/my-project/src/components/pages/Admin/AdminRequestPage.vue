@@ -72,8 +72,6 @@ onMounted(fetchRequests);
     <Nav />
 
     <div class="admin-layout">
-      <!-- Left admin sidebar -->
-      <AdminUserSideDashboard />
 
       <!-- admin requests content -->
       <div class="admin-dashboard">

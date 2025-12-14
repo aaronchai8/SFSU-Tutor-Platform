@@ -73,14 +73,64 @@ if (user.value && user.value.profile_pic) {
   flex-direction: column;
   gap: 24px;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .UserSideDashboardApp img {
   width: 100px;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .role-selection {
   display: flex;
   flex-direction: column;
+}
+
+/* Tablet styles */
+@media (max-width: 1024px) {
+  .UserSideDashboardApp {
+    width: 100px;
+    padding: 30px 0px;
+  }
+
+  .UserSideDashboardApp img {
+    width: 80px;
+  }
+}
+
+/* Mobile styles - convert to bottom navigation */
+@media (max-width: 768px) {
+  .UserSideDashboardApp {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 8px 0;
+    gap: 0;
+    background-color: #F5F9F1;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 900;
+  }
+
+  .UserSideDashboardApp img {
+    display: none;
+  }
+
+  .role-selection {
+    flex-direction: row;
+    width: 100%;
+    justify-content: space-around;
+  }
+}
+
+@media (max-width: 480px) {
+  .UserSideDashboardApp {
+    padding: 6px 0;
+  }
 }
 </style>

@@ -34,6 +34,9 @@ defineProps({
   padding: 10px 0px;
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.2s ease;
 }
 
 .btn:hover {
@@ -53,5 +56,65 @@ defineProps({
 .btn img {
   width: 60px;
   height: 60px;
+}
+
+/* Tablet styles */
+@media (max-width: 1024px) {
+  .btn {
+    height: 100px;
+    width: 100px;
+    font-size: 14px;
+    padding: 8px 0;
+  }
+
+  .btn img {
+    width: 45px;
+    height: 45px;
+  }
+}
+
+/* Mobile styles - horizontal compact layout */
+@media (max-width: 768px) {
+  .btn {
+    height: auto;
+    width: auto;
+    min-width: 70px;
+    padding: 10px 8px;
+    font-size: 11px;
+    gap: 4px;
+    flex: 1;
+    background-color: transparent;
+    border-radius: 8px;
+  }
+
+  .btn:hover {
+    background-color: rgba(37, 61, 44, 0.1);
+  }
+
+  .btn.active {
+    background-color: rgba(37, 61, 44, 0.15);
+  }
+
+  .btn.active:hover {
+    background-color: rgba(37, 61, 44, 0.15);
+  }
+
+  .btn img {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .btn {
+    min-width: 60px;
+    padding: 8px 4px;
+    font-size: 10px;
+  }
+
+  .btn img {
+    width: 24px;
+    height: 24px;
+  }
 }
 </style>

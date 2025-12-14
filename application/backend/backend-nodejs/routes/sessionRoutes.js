@@ -322,10 +322,13 @@ router.get("/posts/denied", verifyToken, async (req, res) => {
     Tutor: accepted-but-unfilled posts (FIXED SQL)
     ============================================================ */
 router.get("/posts/accepted-unfilled", verifyToken, async (req, res) => {
+   if (req.user.role !== 'Tutor') {
+    return res.status(403).json({ error: 'Forbidden' });
+  }
   const tutorId = req.user.user_id;
   try {
     const [rows] = await pool.execute(
-      `SELECT tp.post_id, tp.department, tp.course_no, tp.professor, tp.location, tp.session_type,
+      `SELECT tp.post_id, tp.department, tp.course_no, tp.professor, tp.description, tp.location, tp.session_type,
              tp.start_date AS start_date_str, tp.end_date AS end_date_str,
              s.weekday, s.start_time, s.end_time
        FROM tutor_posts tp
@@ -348,6 +351,7 @@ router.get("/posts/accepted-unfilled", verifyToken, async (req, res) => {
           department: row.department,
           course_no: row.course_no,
           professor: row.professor,
+          description: row.description || "",
           location: row.location,
           session_type: row.session_type,
           date_range: `${formatDateLong(row.start_date_str)} - ${formatDateLong(row.end_date_str)}`,

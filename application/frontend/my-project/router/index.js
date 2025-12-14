@@ -10,6 +10,7 @@ import ActiveSessions from '../src/components/pages/Sessions/ActiveSession.vue'
 import CompletedSessions from '../src/components/pages/Sessions/CompletedSession.vue'
 import SearchMain from '../src/components/pages/NonUsers/NewUser.vue'
 import AboutPage from '../src/components/pages/AboutPage.vue'
+import TutorOpenPosts from '../src/components/pages/Tutor/TutorOpenPosts.vue'
 
 const routes = [
   { path: '/', name: 'home', component: HomePage },
@@ -34,6 +35,15 @@ const routes = [
     component: TutorPage,
     meta: { requiresAuth: true, roles: ['tutor'] }
   },
+
+  // Protects tutor open posts page
+  {
+  path: '/tutor/open-posts',
+  name: 'tutoropenposts',
+  component: TutorOpenPosts,
+  meta: { requiresAuth: true, roles: ['tutor'] }
+  },
+
 
   // Protect admin page
   {

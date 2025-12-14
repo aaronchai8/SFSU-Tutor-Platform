@@ -22,23 +22,34 @@ async function loadSessionForUser(conn, req, res, requestId, userId) {
   );
 
   if (rows.length === 0) {
-    res.status(404).json({ error: "Session (post_request) not found" });
+    res.status(404).json({ error: "Post request not found" });
     return null;
   }
 
   const row = rows[0];
 
-  // Must be accepted and approved → this is our "session"
-  if (row.request_status !== "Accepted" || row.approval_status !== "Approved") {
-    res
-      .status(400)
-      .json({ error: "Messages allowed only for accepted, approved sessions" });
+  // Allow messaging for Pending OR Accepted
+  if (!["Pending", "Accepted"].includes(row.request_status)) {
+    res.status(400).json({
+      error: "Messages allowed only for pending or accepted requests",
+    });
     return null;
   }
 
-  // Only tutor or student in this request can access
+  // If accepted, tutor post must still be approved
+  if (
+    row.request_status === "Accepted" &&
+    row.approval_status !== "Approved"
+  ) {
+    res.status(400).json({
+      error: "Session is not approved",
+    });
+    return null;
+  }
+
+  // Only tutor or student involved
   if (userId !== row.tutor_id && userId !== row.student_id) {
-    res.status(403).json({ error: "You are not part of this session" });
+    res.status(403).json({ error: "You are not part of this request" });
     return null;
   }
 
@@ -46,8 +57,10 @@ async function loadSessionForUser(conn, req, res, requestId, userId) {
     request_id: row.request_id,
     tutor_id: row.tutor_id,
     student_id: row.student_id,
+    request_status: row.request_status,
   };
 }
+
 
 
 router.post("/messages", verifyToken, async (req, res) => {

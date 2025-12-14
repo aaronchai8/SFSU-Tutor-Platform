@@ -10,12 +10,14 @@ router.post(
   async (req, res) => {
     const studentId = req.user.user_id;
     const userRole = req.user.role;
-    const { post_id } = req.body || {};
+    const { post_id, message } = req.body || {};
 
     if (userRole !== 'Student' && userRole !== 'Tutor') {
-        return res.status(403).json({ error: "Forbidden: Only active users (Students/Tutors) can submit requests." });
+      return res.status(403).json({
+        error: "Forbidden: Only active users (Students/Tutors) can submit requests."
+      });
     }
-    
+
     if (!post_id) {
       return res.status(400).json({ error: "post_id is required" });
     }
@@ -25,7 +27,7 @@ router.post(
       conn = await pool.getConnection();
       await conn.beginTransaction();
 
-      // 1) Lock the tutor post row for safety
+      // 1) Lock tutor post
       const [postRows] = await conn.execute(
         `
         SELECT post_id, tutor_id, status, approval_status
@@ -43,33 +45,25 @@ router.post(
 
       const post = postRows[0];
 
-      // Must be approved & open
       if (post.approval_status !== "Approved") {
         await conn.rollback();
-        return res
-          .status(400)
-          .json({ error: "Tutor post is not approved yet" });
+        return res.status(400).json({ error: "Tutor post is not approved yet" });
       }
 
       if (post.status !== "Open") {
         await conn.rollback();
-        return res
-          .status(400)
-          .json({ error: "Tutor post is not open for new requests" });
+        return res.status(400).json({ error: "Tutor post is not open for new requests" });
       }
 
-      // Student cannot request their own post
       if (post.tutor_id === studentId) {
         await conn.rollback();
-        return res
-          .status(400)
-          .json({ error: "You cannot request your own tutor post" });
+        return res.status(400).json({ error: "You cannot request your own tutor post" });
       }
 
-      // 2) Prevent duplicate active requests from the same student
+      // 2) Prevent duplicate active requests
       const [existing] = await conn.execute(
         `
-        SELECT request_id, status
+        SELECT request_id
         FROM post_requests
         WHERE post_id = ? AND student_id = ?
           AND status IN ('Pending', 'Accepted')
@@ -80,12 +74,11 @@ router.post(
       if (existing.length > 0) {
         await conn.rollback();
         return res.status(400).json({
-          error:
-            "You already have a pending or accepted request for this tutor post",
+          error: "You already have a pending or accepted request for this tutor post",
         });
       }
 
-      // 3) Insert new post_request (status defaults to 'Pending')
+      // 3) Create post request
       const [insertResult] = await conn.execute(
         `
         INSERT INTO post_requests (post_id, student_id)
@@ -95,6 +88,17 @@ router.post(
       );
 
       const requestId = insertResult.insertId;
+
+      // 4) OPTIONAL initial message
+      if (message && typeof message === "string" && message.trim() !== "") {
+        await conn.execute(
+          `
+          INSERT INTO messages (sender_id, recipient_id, request_id, content)
+          VALUES (?, ?, ?, ?)
+          `,
+          [studentId, post.tutor_id, requestId, message.trim()]
+        );
+      }
 
       await conn.commit();
       return res.status(201).json({
@@ -156,6 +160,7 @@ router.get(
           student.user_id AS student_id,
           student.name AS student_name,
           student.profile_pic AS student_image,
+          m.content AS message,
           s.weekday,
           s.start_time,
           s.end_time
@@ -163,6 +168,9 @@ router.get(
         JOIN tutor_posts tp ON pr.post_id = tp.post_id
         JOIN users student ON student.user_id = pr.student_id
         LEFT JOIN schedule s ON s.post_id = tp.post_id
+        LEFT JOIN messages m
+          ON m.request_id = pr.request_id
+          AND m.sender_id = pr.student_id
         WHERE tp.tutor_id = ?
       `;
 
@@ -193,10 +201,15 @@ router.get(
             image: row.student_image || "/public/default.png",
             status: row.request_status.toLowerCase(),
             date: formatDateLong(row.created_at),
-            message: "", // Post requests don't have messages in the initial request
+            message: null,
             schedule: [],
           };
         }
+
+        if (row.message && !requestsMap[row.request_id].message) {
+          requestsMap[row.request_id].message = row.message;
+        }
+
         if (row.weekday && row.start_time && row.end_time) {
           requestsMap[row.request_id].schedule.push(
             `${row.weekday} ${formatTime12(row.start_time)}–${formatTime12(row.end_time)}`

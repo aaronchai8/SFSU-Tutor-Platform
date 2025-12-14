@@ -177,10 +177,13 @@ export async function sendMessage(requestId, content) {
 // ==========================
 // Post Requests
 // ==========================
-export async function submitPostRequest(postId) {
+export async function submitPostRequest(postId, message = "") {
   return apiRequest('/post-requests', {
     method: 'POST',
-    body: { post_id: postId },
+    body: {
+      post_id: postId,
+      message,
+    },
   });
 }
 

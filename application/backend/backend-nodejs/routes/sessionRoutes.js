@@ -65,6 +65,7 @@ const getSessions = async ({
   // Important: require post to be approved by admin and request to be accepted.
   let query = `
   SELECT
+    pr.request_id AS request_id,
     tp.post_id AS id,
     tp.department,
     tp.course_no,
@@ -87,8 +88,13 @@ const getSessions = async ({
     s.end_time
   FROM tutor_posts tp
   JOIN post_requests pr 
-    ON pr.post_id = tp.post_id 
-    AND pr.status = 'Accepted'
+  ON pr.request_id = (
+    SELECT pr2.request_id
+    FROM post_requests pr2
+    WHERE pr2.post_id = tp.post_id
+      AND pr2.status = 'Accepted'
+    LIMIT 1
+  )
   JOIN users tutor 
     ON tutor.user_id = tp.tutor_id
   JOIN users student 
@@ -136,13 +142,14 @@ const getSessions = async ({
   // aggregate schedules under one session object
   const sessions = {};
   for (const row of rows) {
-    if (!sessions[row.id]) {
+    if (!sessions[row.request_id]) {
       // Consistent use of _str aliases
       const startDate = row.start_date_str;
       const endDate = row.end_date_str;
 
-      sessions[row.id] = {
-        id: row.id,
+      sessions[row.request_id] = {
+        id: row.request_id,
+         post_id: row.post_id,
         tutor: {
           id: row.tutor_id,
           name: row.tutor_name,
@@ -165,7 +172,7 @@ const getSessions = async ({
     }
 
     if (row.weekday && row.start_time && row.end_time) {
-      sessions[row.id].schedule.push(
+      sessions[row.request_id].schedule.push(
         `${row.weekday} ${formatTime12(row.start_time)}–${formatTime12(row.end_time)}`
       );
     }

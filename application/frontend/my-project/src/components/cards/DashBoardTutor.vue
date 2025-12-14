@@ -66,29 +66,26 @@ watch([searchQuery, selectedSessionType, selectedWeekday], fetchTutors);
 // =======================================================
 // Request Submission Handler (Called by TutorProfile)
 // =======================================================
-const handleRequestSubmit = async (tutor) => { // Expects the full tutor object
+const handleRequestSubmit = async (tutor, message = "") => {
     const post_id = tutor.id;
-    
-    if (!isAuthenticated.value) { return; } // Should be caught by the unauth handler
 
-    // Error state management is handled by the useRequest composable
-    
+    if (!isAuthenticated.value) return;
+
     try {
-        await postSubmitRequest(post_id); // Call the composable function
+        await postSubmitRequest(post_id, message);
         console.log(`Request submitted for Post ID ${post_id}`);
-        
     } catch (error) {
-      console.error("API call failed, re-throwing:", error);
+        const apiMessage =
+            error?.response?.data?.error ||
+            error?.response?.data?.message ||
+            error?.message ||
+            "Unknown error submitting request";
 
-      const apiMessage =
-          error?.response?.data?.error ||
-          error?.response?.data?.message ||
-          error?.message ||
-          "Unknown error submitting request";
-
-      throw new Error(apiMessage); 
+        throw new Error(apiMessage);
     }
 };
+
+
 
 // =======================================================
 // Auth Prompt Handlers

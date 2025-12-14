@@ -1,44 +1,70 @@
 <script setup>
 import Nav from '../../Nav.vue';
 import AdminUserSideDashboard from '../../SideComponents/AdminUserSideDashboard.vue';
-import { ref } from 'vue';
+import { ref, computed, onMounted } from 'vue';
 import axios from 'axios';
-import { onMounted } from 'vue';
 
 const requests = ref([]);
 const loading = ref(true);
 const error = ref(null);
 
+const token = localStorage.getItem('token');
+
+// attach JWT to every request 
+const authHeaders = computed(() => ({
+  headers: {
+    Authorization: token ? `Bearer ${token}` : ''
+  }
+}));
+
 const fetchRequests = async () => {
-    try {
-        const response = await axios.get('/api/admin/requests');
-        requests.value = response.data;
-    } catch (err) {
-        console.error("Error fetching requests:");
-        error.value = 'Failed to load requests.';
-    } finally {
-        loading.value = false;
-    }
+  loading.value = true;
+  error.value = null;
+
+  try {
+    // endpoint based on adminRoutes.js + schema
+    const response = await axios.get(
+      '/api/admin/role-requests?status=Pending',
+      authHeaders.value
+    );
+    requests.value = response.data || [];
+  } catch (err) {
+    console.error("Error fetching requests:", err);
+    error.value = 'Failed to load requests.';
+    requests.value = [];
+  } finally {
+    loading.value = false;
+  }
 };
 
 const acceptRequest = async (requestId) => {
-    try {
-        await axios.post(`/api/admin/requests/${requestId}/accept`);
-    } catch (err) {
-        console.error("Error accepting request:", err);
-    }
+  try {
+    await axios.patch(
+      `/api/admin/role-requests/${requestId}/decision`,
+      { decision: 'Approved' },
+      authHeaders.value
+    );
+    // refresh list after decision
+    await fetchRequests();
+  } catch (err) {
+    console.error("Error accepting request:", err);
+  }
 };
 
 const denyRequest = async (requestId) => {
-    try {
-        await axios.post(`/api/admin/requests/${requestId}/deny`);
-    } catch (err) {
-        console.error("Error denying request:", err);
-    }
+  try {
+    await axios.patch(
+      `/api/admin/role-requests/${requestId}/decision`,
+      { decision: 'Denied' },
+      authHeaders.value
+    );
+    await fetchRequests();
+  } catch (err) {
+    console.error("Error denying request:", err);
+  }
 };
 
 onMounted(fetchRequests);
-              
 </script>
 
 <template>
@@ -46,58 +72,44 @@ onMounted(fetchRequests);
     <Nav />
 
     <div class="admin-layout">
+      <!-- Left admin sidebar -->
+      <AdminUserSideDashboard />
 
       <!-- admin requests content -->
       <div class="admin-dashboard">
         <h1 class="page-title">Tutor Applications</h1>
 
+        <!-- loading / error -->
+        <div v-if="loading" class="empty-state">Loading...</div>
+        <div v-else-if="error" class="empty-state">{{ error }}</div>
+
         <!-- cards will show only if requests exists -->
-        <div v-if="requests.length > 0" class="request-grid">
-
-        <!-- card 1 -->
-          <section class="request-card">
+        <div v-else-if="requests.length > 0" class="request-grid">
+          <section
+            v-for="req in requests"
+            :key="req.role_request_id"
+            class="request-card"
+          >
             <div class="request-header">
               <div class="tutor-header">
-                <img class="tutor-avatar" src="/boy.png" alt="John Doe avatar" />
-                <h2 class="tutor-name">John Doe</h2>
+                <!-- optional: if you later store profile_pic, use it here -->
+                <img class="tutor-avatar" src="/public/boy.png" alt="Tutor avatar" />
+                <h2 class="tutor-name">{{ req.name || 'Unknown User' }}</h2>
               </div>
 
               <div class="actions">
-                <button class="btn-accept">Accept</button>
-                <button class="btn-deny">Deny</button>
+                <button class="btn-accept" @click="acceptRequest(req.role_request_id)">Accept</button>
+                <button class="btn-deny" @click="denyRequest(req.role_request_id)">Deny</button>
               </div>
             </div>
 
             <div class="request-info">
-              <p><strong>Email:</strong> johndoe@example.com</p>
-              <p><strong>Subject Expertise:</strong> Database Systems</p>
-              <p><strong>Professors Taken:</strong> John Smith</p>
-              <p><strong>Reason:</strong> I’ve been tutoring peers and want to help more students succeed.</p>
+              <p><strong>Email:</strong> {{ req.email || 'N/A' }}</p>
+              <p><strong>Status:</strong> {{ req.status }}</p>
+              <p><strong>Reason:</strong> {{ req.reason || 'N/A' }}</p>
+              <p><strong>Submitted:</strong> {{ req.submission_date }}</p>
             </div>
           </section>
-
-          <!-- card 2 -->
-          <section class="request-card">
-            <div class="request-header">
-              <div class="tutor-header">
-                <img class="tutor-avatar" src="/female2.png" alt="Alice Lee avatar" />
-                <h2 class="tutor-name">Alice Lee</h2>
-              </div>
-
-              <div class="actions">
-                <button class="btn-accept" @click="acceptRequest">Accept</button>
-                <button class="btn-deny" @click ="denyRequest">Deny</button>
-              </div>
-            </div>
-
-            <div class="request-info">
-              <p><strong>Email:</strong> alicelee@example.com</p>
-              <p><strong>Subject Expertise:</strong> Algorithms</p>
-              <p><strong>Professors Taken:</strong> David Kim</p>
-              <p><strong>Reason:</strong> I want to help students understand algorithm fundamentals.</p>
-            </div>
-          </section>
-
         </div>
 
         <!-- message if no requests available -->
@@ -111,7 +123,6 @@ onMounted(fetchRequests);
 </template>
 
 <style scoped>
-
 .admin-layout {
   display: flex;
   padding: 20px;

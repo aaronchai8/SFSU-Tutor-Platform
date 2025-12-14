@@ -1,12 +1,11 @@
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue';
-import Nav from '../../Nav.vue';
-import UserSideDashboard from '../../SideComponents/UserSideDashboard.vue';
 import { useAuth } from '../../../composables/useAuth.js';
 import { useSessions } from '../../../composables/useSessions.js';
 
 // Get the authenticated user data (specifically for user.value.id)
 const { user } = useAuth();
+const isTutor = computed(() => user.value?.role === 'Tutor');
 
 const {
     completedSessions: apiSessions, // The sessions array (renamed for clarity below)
@@ -23,6 +22,16 @@ const selectedRole = ref('all');
 const selectedSessionType = ref('all');
 const selectedWeekday = ref('all');
 const sortOrder = ref('newest');
+
+watch(
+  () => user.value,
+  (u) => {
+    if (u && u.role !== 'Tutor' && selectedRole.value === 'tutor') {
+      selectedRole.value = 'all';
+    }
+  },
+  { immediate: true }
+);
 
 const availableWeekdays = [
     { label: 'All Days', value: 'all' },
@@ -163,6 +172,7 @@ const formatDate = (dateRangeStr) => {
                                         All
                                     </button>
                                     <button 
+                                        v-if="isTutor"
                                         class="filter-btn"
                                         :class="{ active: selectedRole === 'tutor' }"
                                         @click="selectedRole = 'tutor'"

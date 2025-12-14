@@ -14,7 +14,7 @@ function getAdminId(req) {
 
 /**
  * GET /api/admin/role-requests
- * List tutor role requests (default: Pending)
+ * List role requests by status 
  */
 router.get('/role-requests', async (req, res) => {
   const status = req.query.status || 'Pending';
@@ -32,7 +32,7 @@ router.get('/role-requests', async (req, res) => {
         u.email,
         u.profile_pic
       FROM role_requests rr
-      JOIN users u ON u.user_id = rr.user_id
+      JOIN users u ON rr.user_id = u.user_id
       WHERE rr.status = ?
       ORDER BY rr.submission_date DESC
       `,
@@ -46,9 +46,13 @@ router.get('/role-requests', async (req, res) => {
   }
 });
 
+/**
+ * PATCH /api/admin/role-requests/:id/decision
+ * Body: { decision: 'Approved' | 'Denied', reason?: string }
+ */
 router.patch('/role-requests/:id/decision', async (req, res) => {
   const requestId = req.params.id;
-  const { decision, reason } = req.body || {};
+  const { decision } = req.body || {};
   const adminId = getAdminId(req);
 
   if (!['Approved', 'Denied'].includes(decision)) {
@@ -59,7 +63,7 @@ router.patch('/role-requests/:id/decision', async (req, res) => {
   try {
     await conn.beginTransaction();
 
-    // Lock role request row
+    // lock request
     const [reqRows] = await conn.execute(
       `
       SELECT role_request_id, user_id, status
@@ -75,10 +79,13 @@ router.patch('/role-requests/:id/decision', async (req, res) => {
       return res.status(404).json({ error: 'Role request not found' });
     }
 
-    const request = reqRows[0];
-    const userId = request.user_id;
+    const roleReq = reqRows[0];
+    if (roleReq.status !== 'Pending') {
+      await conn.rollback();
+      return res.status(400).json({ error: 'Role request is not Pending' });
+    }
 
-    // Update role request status
+    // update role_requests status
     await conn.execute(
       `
       UPDATE role_requests
@@ -88,7 +95,7 @@ router.patch('/role-requests/:id/decision', async (req, res) => {
       [decision, requestId]
     );
 
-    // If Approved then promote user role to Tutor
+    // if approved -> promote user role to Tutor
     if (decision === 'Approved') {
       await conn.execute(
         `
@@ -96,23 +103,23 @@ router.patch('/role-requests/:id/decision', async (req, res) => {
         SET role = 'Tutor'
         WHERE user_id = ?
         `,
-        [userId]
+        [roleReq.user_id]
       );
     }
 
-    // Log admin action
-    await conn.execute(
-      `
-      INSERT INTO admin_actions (admin_id, target_id, action_type, reason)
-      VALUES (?, ?, ?, ?)
-      `,
-      [
-        adminId,
-        requestId,
-        decision === 'Approved' ? 'Approve' : 'Deny',
-        reason || null,
-      ]
-    );
+    // optional admin action log 
+    try {
+      await conn.execute(
+        `
+        INSERT INTO admin_actions (admin_id, action_type, target_id, target_table, created_at)
+        VALUES (?, ?, ?, ?, NOW())
+        `,
+        [adminId, decision === 'Approved' ? 'Approve' : 'Deny', requestId, 'role_requests']
+      );
+    } catch (logErr) {
+      // don't fail the whole request if logging table is different
+      console.warn('admin_actions log skipped:', logErr.message);
+    }
 
     await conn.commit();
     return res.json({ success: true, decision });
@@ -127,9 +134,7 @@ router.patch('/role-requests/:id/decision', async (req, res) => {
 
 /**
  * GET /api/admin/tutor-posts
- * Admin review of tutor posts (Pending by default)
- *
- * tutor_posts + users
+ * Admin review of tutor posts by approval_status (default: Pending)
  */
 router.get('/tutor-posts', async (req, res) => {
   const status = req.query.status || 'Pending';
@@ -140,22 +145,21 @@ router.get('/tutor-posts', async (req, res) => {
       SELECT
         tp.post_id,
         tp.tutor_id,
-        tp.department,
         tp.course_no,
+        tp.department,
         tp.session_type,
-        tp.location,
         tp.start_date,
         tp.end_date,
-        tp.professor,
+        tp.location,
         tp.description,
         tp.status,
         tp.approval_status,
         tp.created_at,
         u.name AS tutor_name,
         u.email AS tutor_email,
-        u.profile_pic
+        u.profile_pic AS tutor_profile_pic
       FROM tutor_posts tp
-      JOIN users u ON u.user_id = tp.tutor_id
+      JOIN users u ON tp.tutor_id = u.user_id
       WHERE tp.approval_status = ?
       ORDER BY tp.created_at DESC
       `,
@@ -171,15 +175,11 @@ router.get('/tutor-posts', async (req, res) => {
 
 /**
  * PATCH /api/admin/tutor-posts/:id/decision
- * Body: { decision: 'Approved' | 'Denied', reason?: string }
- *
- * tables:
- * - tutor_posts (approval_status)
- * - admin_actions (log)
+ * Body: { decision: 'Approved' | 'Denied' }
  */
 router.patch('/tutor-posts/:id/decision', async (req, res) => {
   const postId = req.params.id;
-  const { decision, reason } = req.body || {};
+  const { decision } = req.body || {};
   const adminId = getAdminId(req);
 
   if (!['Approved', 'Denied'].includes(decision)) {
@@ -190,10 +190,10 @@ router.patch('/tutor-posts/:id/decision', async (req, res) => {
   try {
     await conn.beginTransaction();
 
-    // Lock post row
+    // lock post
     const [postRows] = await conn.execute(
       `
-      SELECT post_id
+      SELECT post_id, approval_status
       FROM tutor_posts
       WHERE post_id = ?
       FOR UPDATE
@@ -206,7 +206,12 @@ router.patch('/tutor-posts/:id/decision', async (req, res) => {
       return res.status(404).json({ error: 'Tutor post not found' });
     }
 
-    // Update approval status 
+    if (postRows[0].approval_status !== 'Pending') {
+      await conn.rollback();
+      return res.status(400).json({ error: 'Tutor post is not Pending' });
+    }
+
+    // update approval_status
     await conn.execute(
       `
       UPDATE tutor_posts
@@ -216,19 +221,18 @@ router.patch('/tutor-posts/:id/decision', async (req, res) => {
       [decision, postId]
     );
 
-    // Log admin action
-    await conn.execute(
-      `
-      INSERT INTO admin_actions (admin_id, target_id, action_type, reason)
-      VALUES (?, ?, ?, ?)
-      `,
-      [
-        adminId,
-        postId,
-        decision === 'Approved' ? 'Approve' : 'Deny',
-        reason || null,
-      ]
-    );
+    // optional admin action log 
+    try {
+      await conn.execute(
+        `
+        INSERT INTO admin_actions (admin_id, action_type, target_id, target_table, created_at)
+        VALUES (?, ?, ?, ?, NOW())
+        `,
+        [adminId, decision === 'Approved' ? 'Approve' : 'Deny', postId, 'tutor_posts']
+      );
+    } catch (logErr) {
+      console.warn('admin_actions log skipped:', logErr.message);
+    }
 
     await conn.commit();
     return res.json({ success: true, decision });

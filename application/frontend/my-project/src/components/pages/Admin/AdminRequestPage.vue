@@ -5,12 +5,14 @@ import { ref, computed, onMounted } from 'vue';
 import axios from 'axios';
 
 const requests = ref([]);
+const posts = ref([]);
+
 const loading = ref(true);
 const error = ref(null);
 
 const token = localStorage.getItem('token');
 
-// attach JWT to every request 
+// attach JWT to every request
 const authHeaders = computed(() => ({
   headers: {
     Authorization: token ? `Bearer ${token}` : ''
@@ -22,16 +24,24 @@ const fetchRequests = async () => {
   error.value = null;
 
   try {
-    // endpoint based on adminRoutes.js + schema
-    const response = await axios.get(
+    // Role requests 
+    const roleRes = await axios.get(
       '/api/admin/role-requests?status=Pending',
       authHeaders.value
     );
-    requests.value = response.data || [];
+    requests.value = roleRes.data || [];
+
+    // Tutor posts 
+    const postRes = await axios.get(
+      '/api/admin/tutor-posts?status=Pending',
+      authHeaders.value
+    );
+    posts.value = postRes.data || [];
   } catch (err) {
-    console.error("Error fetching requests:", err);
+    console.error("Error fetching admin data:", err);
     error.value = 'Failed to load requests.';
     requests.value = [];
+    posts.value = [];
   } finally {
     loading.value = false;
   }
@@ -44,7 +54,6 @@ const acceptRequest = async (requestId) => {
       { decision: 'Approved' },
       authHeaders.value
     );
-    // refresh list after decision
     await fetchRequests();
   } catch (err) {
     console.error("Error accepting request:", err);
@@ -61,6 +70,33 @@ const denyRequest = async (requestId) => {
     await fetchRequests();
   } catch (err) {
     console.error("Error denying request:", err);
+  }
+};
+
+// Tutor post decisions 
+const acceptPost = async (postId) => {
+  try {
+    await axios.patch(
+      `/api/admin/tutor-posts/${postId}/decision`,
+      { decision: 'Approved' },
+      authHeaders.value
+    );
+    await fetchRequests();
+  } catch (err) {
+    console.error("Error accepting tutor post:", err);
+  }
+};
+
+const denyPost = async (postId) => {
+  try {
+    await axios.patch(
+      `/api/admin/tutor-posts/${postId}/decision`,
+      { decision: 'Denied' },
+      authHeaders.value
+    );
+    await fetchRequests();
+  } catch (err) {
+    console.error("Error denying tutor post:", err);
   }
 };
 
@@ -111,8 +147,49 @@ onMounted(fetchRequests);
         </div>
 
         <!-- message if no requests available -->
-        <div v-else class="empty-state">
+        <div v-else-if="!loading && !error" class="empty-state">
           No new requests available.
+        </div>
+
+        <!-- Tutor Posts section (same styling/classes) -->
+        <h1 class="page-title">Tutor Posts</h1>
+
+        <div v-if="loading" class="empty-state">Loading...</div>
+        <div v-else-if="error" class="empty-state">{{ error }}</div>
+
+        <div v-else-if="posts.length > 0" class="request-grid">
+          <section
+            v-for="p in posts"
+            :key="p.post_id"
+            class="request-card"
+          >
+            <div class="request-header">
+              <div class="tutor-header">
+                <img class="tutor-avatar" src="/public/boy.png" alt="Tutor avatar" />
+                <h2 class="tutor-name">{{ p.tutor_name || p.name || 'Unknown User' }}</h2>
+              </div>
+
+              <div class="actions">
+                <button class="btn-accept" @click="acceptPost(p.post_id)">Accept</button>
+                <button class="btn-deny" @click="denyPost(p.post_id)">Deny</button>
+              </div>
+            </div>
+
+            <div class="request-info">
+              <p><strong>Email:</strong> {{ p.tutor_email || p.email || 'N/A' }}</p>
+              <p><strong>Approval:</strong> {{ p.approval_status || 'Pending' }}</p>
+              <p><strong>Class:</strong> {{ (p.department || 'N/A') }} {{ (p.course_no || '') }}</p>
+              <p><strong>Session Type:</strong> {{ p.session_type || 'N/A' }}</p>
+              <p><strong>Start Date:</strong> {{ p.start_date || 'N/A' }}</p>
+              <p><strong>End Date:</strong> {{ p.end_date || 'N/A' }}</p>
+              <p><strong>Status:</strong> {{ p.status || 'N/A' }}</p>
+              <p><strong>Created:</strong> {{ p.created_at || 'N/A' }}</p>
+            </div>
+          </section>
+        </div>
+
+        <div v-else-if="!loading && !error" class="empty-state">
+          No pending tutor posts available.
         </div>
 
       </div>

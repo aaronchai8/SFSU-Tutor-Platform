@@ -5,6 +5,7 @@ import TutorUserSideDashboard from '../../SideComponents/TutorUserSideDashboard.
 import TutorDashboard from './TutorDashboard.vue';
 import CompletedSession from '../Sessions/CompletedSession.vue';
 import ActiveSession from '../Sessions/ActiveSession.vue';
+import PageTutorPosts from './TutorOpenPosts.vue';
 
 const currentView = ref('Dashboard');
 
@@ -14,6 +15,7 @@ const changeView = (viewName) => {
 
 const viewComponents = {
     Dashboard: TutorDashboard,
+    Posts: PageTutorPosts,
     Completed: CompletedSession,
     Active: ActiveSession
 };

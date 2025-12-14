@@ -15,7 +15,7 @@ const setActive = (buttonName) => {
 
   const viewMap = {
     dashboard: 'Dashboard',
-    inbox: 'Inbox',
+    posts: 'Posts',
     active: 'Active',
     complete: 'Completed'
   };
@@ -41,6 +41,14 @@ if (user.value && user.value.profile_pic) {
         @click="setActive('dashboard')"
       >
         Dashboard
+      </SideDashboardButton>
+
+      <SideDashboardButton 
+        imageSrc="/inbox.png"
+        :isActive="activeButton === 'posts'"
+        @click="setActive('posts')"
+      >
+        Posts
       </SideDashboardButton>
 
       <SideDashboardButton 

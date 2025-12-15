@@ -83,7 +83,15 @@ function closeMessageModal() {
 
         <p><strong>Class:</strong> {{ tutor.subject }}</p>
         <p><strong>Location:</strong> {{ tutor.location }}</p>
-        <p><strong>Schedule:</strong> {{ tutor.schedule }}</p>
+        
+        <div class="schedule-section">
+          <p class="schedule-title"><strong>Schedule:</strong></p>
+          <ol class="schedule-list">
+            <li v-for="(item, index) in tutor.schedule" :key="index" class="schedule-item">
+              {{ item }}
+            </li>
+          </ol>
+        </div>
         <p><strong>Notes:</strong> {{ tutor.description }}</p>
 
         <button class="submit-btn" @click="handleButtonClick">
@@ -91,48 +99,8 @@ function closeMessageModal() {
         </button>
       </div>
     </div>
-
-    <div v-if="showMessageModal" class="confirmation-overlay">
-      <div class="confirmation-popup message-modal">
-        <p class="modal-title">Optional message (1 total)</p>
-
-        <textarea
-          v-model="optionalMessage"
-          rows="4"
-          class="modal-textarea"
-          placeholder="This message will count as your 1 permitted message for the session"
-        />
-
-        <div class="modal-actions">
-          <button class="submit-btn" @click="handleSubmitRequest">
-            Send Request
-          </button>
-          <button
-            class="submit-btn cancel-btn"
-            @click="closeMessageModal"
-          >
-            Cancel
-          </button>
-        </div>
-      </div>
+    
     </div>
-
-    <div
-      v-if="popupMessage"
-      class="confirmation-overlay"
-      @click="popupMessage = null"
-    >
-      <div
-        class="confirmation-popup"
-        :class="{
-          success: popupMessage.includes('successfully sent'),
-          failure: !popupMessage.includes('successfully sent')
-        }"
-      >
-        <p>{{ popupMessage }}</p>
-      </div>
-    </div>
-  </div>
 </template>
 
 <style scoped>
@@ -144,8 +112,9 @@ function closeMessageModal() {
 .profile-content {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  max-width: 600px;
+  gap: 15px;
+  max-height: 350px;
+  
 }
 
 .card {
@@ -159,6 +128,32 @@ function closeMessageModal() {
   flex-direction: column;
   gap: 12px;
 }
+
+.schedule-section {
+  /* Use text-align: left if the parent form had text-align: center; */
+  text-align: left; 
+}
+
+.schedule-title {
+  /* Reduce margin from the default paragraph style for a tighter look */
+  margin-bottom: 0px; 
+}
+
+.schedule-list {
+  /* Reset default list styles and align the list to the content */
+  margin-top: 5px;
+  margin-left: 20px; /* Adjust for padding on the list markers */
+  padding-left: 0;
+  list-style-type: decimal; /* Use numbers for an ordered list */
+}
+
+.schedule-item {
+  color: white;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 2px;
+} 
 
 .tutor-name-container {
   display: flex;

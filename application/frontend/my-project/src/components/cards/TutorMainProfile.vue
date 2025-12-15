@@ -86,20 +86,61 @@ function closeMessageModal() {
         
         <div class="schedule-section">
           <p class="schedule-title"><strong>Schedule:</strong></p>
-          <ol class="schedule-list">
+          <ul class="schedule-list">
             <li v-for="(item, index) in tutor.schedule" :key="index" class="schedule-item">
               {{ item }}
             </li>
-          </ol>
+          </ul>
         </div>
+        
         <p><strong>Notes:</strong> {{ tutor.description }}</p>
-
+        
         <button class="submit-btn" @click="handleButtonClick">
           Submit Request
         </button>
       </div>
     </div>
     
+    <div v-if="showMessageModal" class="confirmation-overlay">
+      <div class="confirmation-popup message-modal">
+        <p class="modal-title">Optional message (1 total)</p>
+
+        <textarea
+          v-model="optionalMessage"
+          rows="4"
+          class="modal-textarea"
+          placeholder="This message will count as your 1 permitted message for the session"
+        />
+
+        <div class="modal-actions">
+          <button class="submit-btn" @click="handleSubmitRequest">
+            Send Request
+          </button>
+          <button
+            class="submit-btn cancel-btn"
+            @click="closeMessageModal"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      v-if="popupMessage"
+      class="confirmation-overlay"
+      @click="popupMessage = null"
+    >
+      <div
+        class="confirmation-popup"
+        :class="{
+          success: popupMessage.includes('successfully sent'),
+          failure: !popupMessage.includes('successfully sent')
+        }"
+      >
+        <p>{{ popupMessage }}</p>
+      </div>
+    </div>
     </div>
 </template>
 
@@ -198,7 +239,7 @@ function closeMessageModal() {
   background-color: #68ba7f;
   color: #253d2c;
   border: none;
-  width: 100px;
+  width: 200px;
   padding: 6px 12px;
   border-radius: 6px;
   font-weight: 700;

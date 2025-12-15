@@ -29,7 +29,7 @@ watch(searchQuery, (newQuery) => {
     <input
       type="text"
       v-model="searchQuery"
-      placeholder="Search Tutor Assistant"
+      placeholder="Search Department, Course, or Tutor Assistant"
       class="search-input"
     />
   </div>

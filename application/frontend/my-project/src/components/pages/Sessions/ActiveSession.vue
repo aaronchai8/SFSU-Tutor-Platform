@@ -483,16 +483,6 @@ const canSendMessage = computed(() => {
                           <p class="message-content">
                             {{ message.content }}
                           </p>
-                          <span class="message-time">
-                            {{
-                              new Date(
-                                message.created_at
-                              ).toLocaleTimeString('en-US', {
-                                hour: '2-digit',
-                                minute: '2-digit'
-                              })
-                            }}
-                          </span>
                         </div>
                       </div>
 

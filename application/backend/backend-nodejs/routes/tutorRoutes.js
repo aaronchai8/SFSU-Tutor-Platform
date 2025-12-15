@@ -39,17 +39,39 @@ const getTutorPosts = async (searchQuery = "", sessionType = "", weekdayFilter =
 
   // Search filter
   if (searchQuery) {
-    const like = `%${searchQuery.toLowerCase()}%`;
-    query += `
-      AND (
-        LOWER(u.name) LIKE ? OR
-        LOWER(tp.department) LIKE ? OR
-        LOWER(tp.course_no) LIKE ? OR
-        LOWER(tp.professor) LIKE ?
-      )
-    `;
-    params.push(like, like, like, like);
+    const terms = searchQuery
+      .toLowerCase()
+      .split(/\s+/)
+      .filter(Boolean);
+
+  terms.forEach(term => {
+    if (/^\d+$/.test(term)) {
+      // numeric term
+      query += `
+        AND (
+          tp.course_no = ? OR
+          CAST(tp.course_no AS CHAR) LIKE ?
+        )
+      `;
+      params.push(
+        Number(term),
+        `${term}%`
+      );
+    } else {
+      // text term
+      const like = `%${term}%`;
+      query += `
+        AND (
+          LOWER(u.name) LIKE ? OR
+          LOWER(tp.department) LIKE ? OR
+          LOWER(tp.professor) LIKE ?
+        )
+      `;
+      params.push(like, like, like);
+    }
+  });
   }
+
 
   // Session type filter
   if (sessionType) {

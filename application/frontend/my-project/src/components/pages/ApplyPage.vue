@@ -1,7 +1,8 @@
 <template>
-  <Nav />
+  <div>
+    <Nav />
 
-  <div class="apply-page">
+    <div class="apply-page">
     <h1>Apply to Become a Tutor</h1>
 
     <form @submit.prevent="handleApply">
@@ -34,6 +35,7 @@
     <p class="footnote">
       Already a tutor? <router-link to="/login">Log in</router-link>
     </p>
+    </div>
   </div>
 </template>
 

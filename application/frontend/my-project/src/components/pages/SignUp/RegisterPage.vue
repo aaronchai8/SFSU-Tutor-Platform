@@ -1,6 +1,7 @@
 <template>
-  <Nav />
-  <div class="register-page">
+  <div>
+    <Nav />
+    <div class="register-page">
     <h1>Create your account</h1>
     <p class="subtitle">Sign up with your SFSU email to get started.</p>
     <div class="register-content">
@@ -98,6 +99,7 @@
         <router-link to="/login">Login</router-link>
       </p>
     </form>
+    </div>
     </div>
   </div>
 </template>
@@ -227,6 +229,7 @@ label.floating {
   max-width: 100%;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 10px;
 }
 

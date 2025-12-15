@@ -247,6 +247,7 @@ import Search from '../FilterTutors/SearchTutorBar.vue';
 
   .hero-actions {
     flex-direction: column;
+    align-items: center;
     width: 100%;
     margin-bottom: 2.5rem;
   }

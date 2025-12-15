@@ -152,17 +152,15 @@ function closeMessageModal() {
 
 .profile-content {
   display: flex;
-  flex-direction: column;
-  gap: 15px;
-  max-height: 350px;
-  
+  justify-content: center;
+  padding: 20px 0;
 }
 
 .card {
   background-color: #a4d3a1;
   color: #cfffdd;
   width: 300px;
-  height: 500px;
+  height: 420px;
   padding: 20px;
   border-radius: 8px;
   display: flex;
@@ -245,6 +243,8 @@ function closeMessageModal() {
   font-weight: 700;
   cursor: pointer;
   margin-top: 12px;
+  margin-top: auto;
+  align-self: center
 }
 
 .confirmation-overlay {

@@ -162,7 +162,7 @@ function closeMessageModal() {
   background-color: #a4d3a1;
   color: #cfffdd;
   width: 300px;
-  height: 350px;
+  height: 500px;
   padding: 20px;
   border-radius: 8px;
   display: flex;

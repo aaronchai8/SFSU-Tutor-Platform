@@ -4,177 +4,195 @@ import { useAuth } from '../../../composables/useAuth.js';
 import { useSessions } from '../../../composables/useSessions.js';
 import { useMessages } from '../../../composables/useMessages.js';
 
-// Auth
+// Get the authenticated user data (specifically for user.value.id)
 const { user } = useAuth();
 const isTutor = computed(() => user.value?.role === 'Tutor');
 
-// Sessions
-const {
-  activeSessions: sessions,
-  activeLoading: isLoading,
-  activeError: error,
-  fetchActiveSessions
+const { 
+    activeSessions: sessions, 
+    activeLoading: isLoading, 
+    activeError: error, 
+    fetchActiveSessions
 } = useSessions();
 
-// Messages
 const {
-  messages,
-  messagesLoading,
-  messagesError,
-  fetchMessages,
-  sendMessage,
-  resetMessagesState
+    messages,
+    messagesLoading,
+    messagesError,
+    fetchMessages,
+    sendMessage,
+    resetMessagesState
 } = useMessages();
 
 // ==========================================================
-// STATE
+// STATE FOR API QUERY PARAMETERS
 // ==========================================================
 const searchQuery = ref('');
 const selectedRole = ref('all');
 const selectedSessionType = ref('all');
 const selectedWeekday = ref('all');
-const sortOrder = ref('upcoming');
+const sortOrder = ref('upcoming'); 
 const selectedSession = ref(null);
 const newMessageContent = ref('');
 
-// Prevent non-tutors from ever being in tutor view
-watch(
-  () => user.value,
-  (u) => {
-    if (u && u.role !== 'Tutor' && selectedRole.value === 'tutor') {
-      selectedRole.value = 'all';
-    }
-  },
-  { immediate: true }
-);
-
 const availableWeekdays = [
-  { label: 'All Days', value: 'all' },
-  { label: 'Monday', value: 'Mon' },
-  { label: 'Tuesday', value: 'Tue' },
-  { label: 'Wednesday', value: 'Wed' },
-  { label: 'Thursday', value: 'Thu' },
-  { label: 'Friday', value: 'Fri' },
-  { label: 'Saturday', value: 'Sat' },
-  { label: 'Sunday', value: 'Sun' }
+    { label: 'All Days', value: 'all' },
+    { label: 'Monday', value: 'Mon' },
+    { label: 'Tuesday', value: 'Tue' },
+    { label: 'Wednesday', value: 'Wed' },
+    { label: 'Thursday', value: 'Thu' },
+    { label: 'Friday', value: 'Fri' },
+    { label: 'Saturday', value: 'Sat' },
+    { label: 'Sunday', value: 'Sun' },
 ];
 
 // ==========================================================
-// FETCH
+// API FETCH FUNCTION
 // ==========================================================
 const fetchSessions = async () => {
-  selectedSession.value = null;
+    selectedSession.value = null; // Clear detail view on new fetch
 
-  const params = {};
-  if (selectedRole.value !== 'all') params.role = selectedRole.value;
-  if (searchQuery.value) params.q = searchQuery.value;
-  if (selectedSessionType.value !== 'all')
-    params.session_type = selectedSessionType.value;
-  if (selectedWeekday.value !== 'all')
-    params.weekday = selectedWeekday.value;
+    // Construct the parameter object to send to the backend
+    const params = {};
+    if (selectedRole.value !== 'all') {
+        params.role = selectedRole.value;
+    }
+    if (searchQuery.value) {
+        params.q = searchQuery.value;
+    }
+    if (selectedSessionType.value !== 'all') {
+        params.session_type = selectedSessionType.value;
+    }
+    if (selectedWeekday.value !== 'all') {
+        params.weekday = selectedWeekday.value;
+    }
 
-  await fetchActiveSessions(params);
+    // Call the reusable method from the composable.
+    await fetchActiveSessions(params);
 };
 
 // ==========================================================
-// COMPUTED
+// CLIENT-SIDE SORTING ONLY
 // ==========================================================
 const filteredSessions = computed(() => {
-  if (!user.value) return [];
+    if (!user.value) return [];
+    const today = new Date();
+    const currentUserId = user.value.user_id;
 
-  const today = new Date();
-  const currentUserId = user.value.user_id;
+    // Map sessions with role info and determine active/upcoming
+    let mapped = sessions.value.map(s => {
+        const [startStr] = s.date_range.split(' - ');
+        const start = new Date(startStr);
 
-  let mapped = sessions.value.map((s) => {
-    const [startStr] = s.date_range.split(' - ');
-    const start = new Date(startStr);
-    const role = s.tutor.id === currentUserId ? 'tutor' : 'student';
+        const role = s.tutor.id === currentUserId ? 'tutor' : 'student';
 
-    return {
-      ...s,
-      role_of_current_user: role,
-      other_party: getOtherParty(s, role),
-      isActive: start <= today,
-      isUpcoming: start > today
-    };
-  });
+        return {
+            ...s,
+            role_of_current_user: role,
+            other_party: getOtherParty(s, role),
+            isActive: start <= today,
+            isUpcoming: start > today
+        };
+    });
 
-  mapped =
-    sortOrder.value === 'upcoming'
-      ? mapped.filter((s) => s.isUpcoming)
-      : mapped.filter((s) => s.isActive);
+    // Filter based on sortOrder (active vs upcoming)
+    if (sortOrder.value === 'upcoming') {
+        mapped = mapped.filter(s => s.isUpcoming);
+    } else {
+        mapped = mapped.filter(s => s.isActive);
+    }
 
-  mapped.sort((a, b) => {
-    const aDate = new Date(a.date_range.split(' - ')[0]);
-    const bDate = new Date(b.date_range.split(' - ')[0]);
-    return aDate - bDate;
-  });
+    // Sort by start date ascending
+    mapped.sort((a, b) => {
+        const dateA = new Date(a.date_range.split(' - ')[0]);
+        const dateB = new Date(b.date_range.split(' - ')[0]);
+        return dateA - dateB;
+    });
 
-  if (
-    selectedSession.value &&
-    !mapped.find((s) => s.id === selectedSession.value.id)
-  ) {
-    selectedSession.value = null;
-  }
+    // Clear detail view if the selected session is no longer visible
+    if (selectedSession.value && !mapped.find(s => s.id === selectedSession.value.id)) {
+        selectedSession.value = null;
+    }
 
-  return mapped;
+    return mapped;
 });
 
-// ==========================================================
-// LIFECYCLE
-// ==========================================================
-onMounted(fetchSessions);
 
-watch(
-  [selectedRole, selectedSessionType, selectedWeekday, searchQuery],
-  fetchSessions
-);
+onMounted(() => {
+    fetchSessions();
+});
 
-// ==========================================================
-// HELPERS
-// ==========================================================
+watch([selectedRole, selectedSessionType, selectedWeekday, searchQuery], () => {
+    fetchSessions();
+});
+
+// Helper to determine the 'other' party for display
 const getOtherParty = (session, role) => {
-  const other = role === 'student' ? session.tutor : session.student;
-  return {
-    id: other.id,
-    name: other.name,
-    email: other.email,
-    image: other.image
-  };
+    const other = role === 'student' ? session.tutor : session.student;
+    return {
+        id: other.id,
+        name: other.name,
+        email: other.email,
+        image: other.image
+    };
+}
+
+// Formatting helper
+const formatDate = (dateRangeStr) => {
+    const [start, end] = dateRangeStr.split(' - ');
+
+    return new Date(start).toLocaleDateString('en-US', {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+    });
 };
 
 // ==========================================================
-// MESSAGING
+// MESSAGE & SESSION INTERACTION LOGIC
 // ==========================================================
+
 const selectSession = (session) => {
-  selectedSession.value = session;
-  session ? fetchMessages(session.id) : resetMessagesState();
-};
+    selectedSession.value = session;
+    if (session) {
+        fetchMessages(session.id); // Fetch messages for the selected session
+    } else {
+        resetMessagesState();
+    }
+}
 
+// Function to handle sending a message
 const handleSendMessage = async () => {
-  if (!selectedSession.value || !newMessageContent.value.trim()) return;
+    if (!selectedSession.value || !newMessageContent.value.trim()) return;
 
-  const result = await sendMessage(
-    selectedSession.value.id,
-    newMessageContent.value.trim()
-  );
+    const content = newMessageContent.value.trim();
+    const requestId = selectedSession.value.id;
 
-  if (result.success) newMessageContent.value = '';
-  else alert(messagesError.value);
+    const result = await sendMessage(requestId, content);
+
+    if (result.success) {
+        newMessageContent.value = ''; // Clear input on success
+    } else {
+        // Alert for immediate feedback on failure.
+        alert(messagesError.value);
+    }
 };
 
+// Computed property to check if the user can send a message
 const canSendMessage = computed(() => {
-  if (!user.value || !selectedSession.value) return false;
-  const hasSent = messages.value.some(
-    (m) => m.sender_id === user.value.user_id
-  );
-  return !hasSent && messages.value.length < 2;
+    if (!user.value || !selectedSession.value) return false;
+    // Check if the current user has sent their message, and if the global limit of 2 is reached
+    const hasSent = messages.value.some(m => m.sender_id === user.value.user_id);
+    return !hasSent && messages.value.length < 2;
 });
+
 </script>
 
 <template>
   <div class="student-dashboard">
     <div class="dashboard-container">
+
       <div class="main-content">
         <div class="page-wrapper">
           <div class="active-sessions-page">
@@ -183,6 +201,7 @@ const canSendMessage = computed(() => {
               <p class="subtitle">View your scheduled sessions</p>
             </div>
 
+            <!-- FILTERS -->
             <div class="filters-section">
               <div class="search-box">
                 <input
@@ -210,7 +229,7 @@ const canSendMessage = computed(() => {
                   >
                     Tutor View
                   </button>
-
+                  
                   <button
                     class="filter-btn"
                     :class="{ active: selectedRole === 'student' }"
@@ -256,13 +275,281 @@ const canSendMessage = computed(() => {
               </div>
             </div>
 
-            <!-- rest of template unchanged -->
+            <div
+              :class="[
+                'active-sessions-grid',
+                { 'detail-open': selectedSession }
+              ]"
+            >
+              <div v-if="isLoading" class="loading-state">
+                <p>Loading sessions</p>
+              </div>
+
+              <div v-else-if="error" class="error-state">
+                <p>{{ error }}</p>
+              </div>
+
+              <div v-else class="sessions-list">
+                <div
+                  v-for="session in filteredSessions"
+                  :key="session.id"
+                  class="session-card"
+                  :class="{
+                    selected:
+                      selectedSession &&
+                      selectedSession.id === session.id
+                  }"
+                  @click="selectSession(session)"
+                >
+                  <div class="session-header">
+                    <div class="other-party-info">
+                      <img
+                        :src="session.other_party.image"
+                        :alt="session.other_party.name"
+                        class="user-img"
+                      />
+
+                      <div class="user-details">
+                        <h3>{{ session.other_party.name }}</h3>
+                        <span
+                          class="session-type-badge"
+                          :class="
+                            session.session_type
+                              .toLowerCase()
+                              .replace('-', '')
+                          "
+                        >
+                          {{ session.session_type }}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="session-body">
+                    <div class="info-row">
+                      <span class="label">Course:</span>
+                      <span class="value">{{ session.subject }}</span>
+                    </div>
+
+                    <div class="info-row">
+                      <span class="label">
+                        {{
+                          session.role_of_current_user === 'tutor'
+                            ? 'Student:'
+                            : 'Tutor:'
+                        }}
+                      </span>
+                      <span class="value">
+                        {{ session.other_party.name }}
+                      </span>
+                    </div>
+
+                    <div
+                      v-if="
+                        session.location &&
+                        session.session_type === 'In-Person'
+                      "
+                      class="info-row"
+                    >
+                      <span class="label">Location:</span>
+                      <span class="value">
+                        {{ session.location }}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  v-if="filteredSessions.length === 0"
+                  class="no-sessions"
+                >
+                  <p>No active or upcoming sessions found.</p>
+                </div>
+              </div>
+
+              <!-- DETAIL PANEL -->
+              <div
+                v-if="selectedSession"
+                class="detail-panel"
+              >
+                <div class="detail-content">
+                  <div class="detail-header-info">
+                    <img
+                      :src="selectedSession.other_party.image"
+                      :alt="selectedSession.other_party.name"
+                      class="detail-user-img"
+                    />
+
+                    <h2>{{ selectedSession.other_party.name }}</h2>
+                    <p class="detail-email">
+                      {{ selectedSession.other_party.email }}
+                    </p>
+
+                    <span
+                      class="session-type-badge"
+                      :class="
+                        selectedSession.session_type
+                          .toLowerCase()
+                          .replace('-', '')
+                      "
+                    >
+                      {{ selectedSession.session_type }}
+                    </span>
+                  </div>
+
+                  <div class="detail-grid">
+                    <div class="info-row">
+                      <span class="label">Role:</span>
+                      <span class="value">
+                        {{
+                          selectedSession.role_of_current_user === 'tutor'
+                            ? 'Tutor'
+                            : 'Student'
+                        }}
+                      </span>
+                    </div>
+
+                    <div class="info-row">
+                      <span class="label">Course:</span>
+                      <span class="value">
+                        {{ selectedSession.subject }}
+                      </span>
+                    </div>
+
+                    <div class="info-row">
+                      <span class="label">Duration:</span>
+                      <span class="value">
+                        {{ selectedSession.date_range }}
+                      </span>
+                    </div>
+
+                    <div
+                      v-if="
+                        selectedSession.location &&
+                        selectedSession.session_type === 'In-Person'
+                      "
+                      class="info-row"
+                    >
+                      <span class="label">Location:</span>
+                      <span class="value">
+                        {{ selectedSession.location }}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="detail-notes">
+                    <span class="label">Session Description:</span>
+                    <p class="value">
+                      {{
+                        selectedSession.description ||
+                        'No detailed description provided.'
+                      }}
+                    </p>
+                  </div>
+
+                  <!-- MESSAGING -->
+                  <div class="messaging-section">
+                    <h3 class="messaging-header">
+                      Session Chat (2 Message Limit)
+                    </h3>
+
+                    <div class="message-history">
+                      <p
+                        v-if="messagesLoading"
+                        class="loading-messages"
+                      >
+                        Loading chat history
+                      </p>
+
+                      <p
+                        v-else-if="messagesError"
+                        class="error-messages"
+                      >
+                         {{ messagesError }}
+                      </p>
+
+                      <div
+                        v-for="message in messages"
+                        :key="message.id"
+                        class="message-item-wrapper"
+                      >
+                        <div
+                          class="message-item"
+                          :class="{
+                            'sent-by-me':
+                              message.sender_id === user.user_id
+                          }"
+                        >
+                          <p class="message-content">
+                            {{ message.content }}
+                          </p>
+                          <span class="message-time">
+                            {{
+                              new Date(
+                                message.created_at
+                              ).toLocaleTimeString('en-US', {
+                                hour: '2-digit',
+                                minute: '2-digit'
+                              })
+                            }}
+                          </span>
+                        </div>
+                      </div>
+
+                      <p
+                        v-if="messages.length === 0 && !messagesLoading"
+                        class="no-messages-yet"
+                      >
+                        Start the conversation! Only one message
+                        per party is allowed.
+                      </p>
+                    </div>
+
+                    <div class="message-input-area">
+                      <input
+                        type="text"
+                        v-model="newMessageContent"
+                        placeholder="Type your message"
+                        :disabled="
+                          !canSendMessage || messagesLoading
+                        "
+                        @keyup.enter="handleSendMessage"
+                      />
+
+                      <button
+                        @click="handleSendMessage"
+                        :disabled="
+                          !canSendMessage ||
+                          !newMessageContent.trim() ||
+                          messagesLoading
+                        "
+                        :class="{ 'disabled-btn': !canSendMessage }"
+                      >
+                        Send
+                      </button>
+                    </div>
+
+                    <p
+                      v-if="!canSendMessage && selectedSession"
+                      class="limit-warning"
+                    >
+                       <strong>Message limit reached.</strong>
+                      Each party can send only <strong>one</strong>
+                      message.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <!-- END DETAIL -->
+            </div>
+            <!-- END GRID -->
           </div>
         </div>
       </div>
     </div>
   </div>
 </template>
+
 
 <style scoped>
 .active-sessions-page {
